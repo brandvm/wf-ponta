@@ -1,0 +1,227 @@
+/* Home page classes (Figma "FINAL Home Page", 367:2047), written as the
+   Designer can hold them. Shared pieces (Arch, buttons, cards, Era,
+   Expertise, Footer) are in new-classes.css; motion classes in motion.css.
+   Every size comes from a variable or from the 12-column grid (Layout/Grid
+   Gap). Rules the Designer can't hold carry their repo-css tag. */
+
+/* ── 01 Hero (367:2048): navy, leaf shade, centred stack, the arch ──────── */
+.home-hero { height: 100vh; height: 100svh; min-height: 40em; justify-content: flex-start; padding-bottom: 0; }
+.home-hero-content { position: relative; z-index: 1; align-items: center; gap: var(--_spacing---32); text-align: center; }
+.home-hero-text { display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---24); }
+/* Breaks after "from" as in the design: the title is held to 7em. */
+.home-hero-title { max-width: 7em; text-wrap: balance; }
+/* The arch: anchored at its base in a full-width wrapper at the foot of
+   the hero (it bleeds over the section's side padding when it opens). The
+   arch module sizes it from the content's width (1200 × 545 at 1440), cuts
+   it at the bottom edge as in the design (372 of 545 px showing), grows it
+   to the full width on scroll and places the ring. */
+.home-hero-arch-w { position: relative; z-index: 1; flex: none; height: 23.25em; margin: auto calc(-1 * var(--_layout---section--padding-h)) 0; }
+.home-hero-arch { position: absolute; left: 50%; bottom: 0; width: 75em; height: 34em; overflow: hidden; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: translateX(-50%); }
+.home-hero-arch-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+/* The video's first frame is its poster; it plays muted on a loop. */
+.arch-fade { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(180deg, #182e5000 0%, #182e501a 50%, #182e5078 75%, #182e50bf 100%); }
+.home-hero-ring { position: absolute; left: 50%; bottom: 0; width: 100%; transform: translateX(-50%); pointer-events: none; }
+/* The arch's proportion (height / width): the design's 545 / 1200 on
+   desktop, taller on portrait screens so it fills the hero. */
+.home-hero-arch { --arch-ratio: 0.4542; }
+@media screen and (max-width: 991px) { .home-hero-arch { --arch-ratio: 0.75; } }
+@media screen and (max-width: 767px) {
+  .home-hero-title { max-width: 6em; }
+  .home-hero-arch { --arch-ratio: 0.95; }
+}
+
+/* ── 02 Timeline (367:2102): cream; the header, then a pinned stage ────── */
+.home-eras { padding-bottom: 0; }
+.home-eras-head { display: grid; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); align-items: end; }
+.home-eras-title { grid-column: 1 / span 8; }
+.home-eras-hint { grid-column: 10 / -1; padding-bottom: var(--_spacing---8); }
+/* The track: one screen per era; the stage sticks for its whole length. */
+.home-eras-track { position: relative; height: 400vh; }
+.home-eras-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; flex-direction: column; justify-content: center; gap: var(--_spacing---40); }
+.home-eras-grid { display: grid; height: 38.75em; align-items: stretch; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: var(--_layout---grid--gap); border-top: 1px solid var(--_colors---navy-tint--navy-10); }
+.home-eras-index { grid-column: 1 / span 2; grid-row: 1; padding-top: var(--_spacing---64); }
+.home-eras-count { display: flex; grid-column: 1 / span 2; grid-row: 3; align-items: baseline; gap: var(--_spacing---12); padding-bottom: calc(var(--_spacing---64) + var(--_spacing---16)); }
+.home-eras-of { opacity: 0.4; }
+.home-eras-texts { position: relative; min-height: 0; grid-column: 3 / span 5; grid-row: 1 / -1; overflow: hidden; }
+.home-eras-list { position: absolute; top: 0; left: 0; right: 0; padding-top: var(--_spacing---64); }
+/* One era: label, title, subtitle, text. Every block is the same height, so
+   the next era's title sits at the same place below the active one. */
+.home-era { display: flex; height: 23.25em; flex-direction: column; align-items: flex-start; }
+.home-era-label { display: flex; align-items: center; gap: calc(var(--_spacing---10) / 0.75); margin-bottom: calc(var(--_spacing---48) / 0.75); }
+.home-era-label .era-dot { background-color: var(--_colors---brand--navy); box-shadow: 0 0 0 0.1875em var(--_colors---brand--cream), 0 0 0 0.25em var(--_colors---brand--navy); }
+/* Gaps sit on the small text, divided by its size (em on the 72px title
+   would scale with it). */
+.home-era-subtitle { margin-top: calc(var(--_spacing---40) / 1.125); }
+.home-era-text { max-width: 22em; margin-top: calc(var(--_spacing---14) / 0.9375); opacity: 0.6; }
+/* Not the active era: only the title shows, faded (the next one peeks in). */
+.home-era > * { transition: opacity 0.8s cubic-bezier(0.64, 0.05, 0, 1); }
+.home-era:not(.is-active) > :not(.home-era-title) { opacity: 0; }
+.home-era:not(.is-active) > .home-era-title { opacity: 0.4; }
+.home-era:not(.is-active):not(.is-next) > .home-era-title { opacity: 0; }
+/* The photos: stacked on one spot, fanned by the module. */
+.home-eras-photos { position: relative; min-height: 0; grid-column: 9 / -1; grid-row: 1 / -1; }
+.home-era-photo { position: absolute; left: 8%; top: 14.5%; width: 82%; aspect-ratio: 320 / 420; overflow: hidden; border-radius: var(--_radius---4); transform-origin: 50% 100%; }
+.home-era-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-eras-progress { width: 100%; }
+.home-eras-progress .progress-bar, .home-eras-hint .progress-bar { transform: scaleX(0.25); transition: transform 0.3s linear; }
+@media screen and (max-width: 991px) {
+  .home-eras-title { grid-column: 1 / -1; }
+  .home-eras-hint { grid-column: 1 / span 4; padding-top: var(--_spacing---24); }
+  .home-eras-texts { grid-column: 3 / span 4; }
+  .home-eras-photos { grid-column: 7 / -1; }
+  .home-era-title { font-size: var(--_typography-role---size--h3); }
+}
+@media screen and (max-width: 767px) {
+  .home-eras-hint { grid-column: 1 / -1; }
+  .home-eras-grid { height: 34em; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .home-eras-index { display: none; }
+  .home-eras-count { grid-column: 1 / -1; grid-row: 3; padding-bottom: var(--_spacing---24); }
+  .home-eras-texts { grid-column: 1 / span 3; grid-row: 1 / 3; }
+  .home-eras-photos { grid-column: 3 / -1; grid-row: 1 / 3; }
+  .home-era { height: 22em; }
+}
+
+/* ── 04 Two models (367:2185): cream with the shade; title and the facade
+      arch, the two compare cards, the call to meet the partners ─────────── */
+.home-models { padding-top: var(--_spacing---100); }
+/* The shade fades in from the top (Figma: a cream gradient over the leaves). */
+.home-models::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 0; height: 16.875em; background-image: linear-gradient(180deg, var(--_colors---brand--cream), #f3f2ed00); pointer-events: none; }
+.home-models-grid { display: grid; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); row-gap: var(--_spacing---64); align-items: center; }
+.home-models-title { grid-column: 1 / span 6; }
+.home-models-photo { position: relative; grid-column: 7 / -1; aspect-ratio: 564 / 420; overflow: hidden; border-radius: 18.75em 18.75em var(--_radius---10) var(--_radius---10); }
+.home-models-cards { position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); align-items: stretch; }
+.home-models-cards > .compare-card:first-child { grid-column: 1 / span 6; }
+.home-models-cards > .compare-card:last-of-type { grid-column: 7 / -1; }
+/* "vs": a round badge over the gap between the cards (the grid's 20 px gap
+   has no room for the word between them). */
+.home-models-vs { position: absolute; left: 50%; top: 50%; z-index: 3; display: flex; width: 1.5em; height: 1.5em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); transform: translate(-50%, -50%); }
+.home-models .compare-card { min-height: 21.1875em; }
+.home-models .compare-card { position: relative; }
+.home-models .compare-logo { position: absolute; right: var(--_spacing---28); top: var(--_spacing---26); z-index: 1; width: 5.1875em; height: auto; }
+.home-models .compare-row { padding: var(--_spacing---32) 0; }
+.home-models .compare-icon { width: 3em; height: 3em; }
+.compare-card.is-brand > :not(.s-texture) { position: relative; z-index: 1; }
+.compare-card.is-brand > .compare-logo { position: absolute; }
+.home-models-cta { display: flex; grid-column: 1 / -1; justify-content: center; }
+@media screen and (max-width: 991px) {
+  .home-models-cards > .compare-card:first-child { grid-column: 1 / span 4; }
+  .home-models-cards > .compare-card:last-of-type { grid-column: 5 / -1; }
+  .home-models .compare-row .d4 { font-size: var(--_typography-role---size--h5); }
+  .home-models-title, .home-models-photo { grid-column: 1 / -1; }
+  .home-models-photo { max-width: 36em; }
+}
+@media screen and (max-width: 767px) {
+  .home-models-cards { row-gap: var(--_spacing---40); }
+  .home-models-cards > .compare-card:first-child, .home-models-cards > .compare-card:last-of-type { grid-column: 1 / -1; }
+  .home-models .compare-row .d4 { font-size: var(--_typography-role---size--h5); }
+}
+
+/* ── 05 What we do (367:2252): the image band (640 at 1440) and the four
+      service columns across the 1440 frame (Motion › What we do) ───────── */
+.home-wwd { padding: 0; background-color: var(--_colors---brand--white); }
+.motion-band.home-band { height: 40em; }
+.home-band .motion-band-title { bottom: calc(var(--_spacing---64) + var(--_spacing---8)); }
+@media screen and (max-width: 767px) { .motion-band.home-band { height: 30em; } }
+
+/* ── 06 Partners (367:2332): white; heading and pill, four cards offset
+      0 / 40 / 80 / 0 ──────────────────────────────────────────────────── */
+.home-partners { padding-top: calc(var(--_spacing---100) + var(--_spacing---48)); padding-bottom: calc(var(--_spacing---100) + var(--_spacing---64)); }
+.home-partners-grid { display: grid; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); row-gap: var(--_spacing---56); align-items: end; }
+.home-partners-title { grid-column: 1 / span 8; }
+.home-partners-cta { grid-column: 10 / -1; justify-self: end; margin-bottom: var(--_spacing---8); }
+.partner-grid.home-partners-cards { grid-column: 1 / -1; column-gap: var(--_layout---grid--gap); align-self: start; }
+.home-partners-cards > :nth-child(2) { margin-top: 2.5em; }
+.home-partners-cards > :nth-child(3) { margin-top: 5em; }
+@media screen and (max-width: 991px) {
+  .home-partners-title { grid-column: 1 / -1; }
+  .home-partners-cta { grid-column: 1 / -1; justify-self: start; }
+  .partner-grid.home-partners-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--_layout---grid--gap); }
+  .home-partners-cards > :nth-child(3) { margin-top: 0; }
+  .home-partners-cards > :nth-child(4) { margin-top: 2.5em; }
+}
+@media screen and (max-width: 479px) {
+  .partner-grid.home-partners-cards { grid-template-columns: minmax(0, 1fr); }
+  .home-partners-cards > :nth-child(n) { margin-top: 0; }
+}
+
+/* ── 07 Our home (367:2369): the aerial (parallax) under a navy fade; the
+      render card draws in from a line (Line to card); the text ─────────── */
+.home-place { min-height: 40em; justify-content: center; }
+.home-place-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.home-place-grade { position: absolute; inset: 0; background-image: linear-gradient(180deg, #182e5000 0%, #182e500d 17%, #182e5040 47%, #182e50f5 89%); }
+.home-place-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); align-items: start; }
+/* The render card: cream with a 40 px grid of faint lines, the site plan in
+   the middle (darken, so its white drops out). */
+.home-place-card { position: relative; grid-column: 1 / span 5; aspect-ratio: 520 / 440; overflow: hidden; border-radius: var(--_radius---8); background-color: var(--_colors---brand--cream); background-image: linear-gradient(90deg, #2b425a0f 1px, #2b425a00 1px), linear-gradient(180deg, #2b425a0f 1px, #2b425a00 1px); background-size: 2.5em 2.5em; box-shadow: 0 1.875em 3.75em #00081466; }
+.home-place-card > .label-text { position: absolute; left: var(--_spacing---24); top: var(--_spacing---22); }
+.home-place-plan { position: absolute; left: 50%; top: calc(50% + 0.625em); width: 59%; height: auto; mix-blend-mode: darken; transform: translate(-50%, -50%); }
+.home-place-text { display: flex; grid-column: 8 / -1; flex-direction: column; align-items: flex-start; gap: var(--_spacing---24); padding-top: var(--_spacing---10); }
+@media screen and (max-width: 991px) {
+  .home-place-card { grid-column: 1 / span 4; }
+  .home-place-text { grid-column: 5 / -1; }
+}
+@media screen and (max-width: 767px) {
+  .home-place-grid { row-gap: var(--_spacing---40); }
+  .home-place-card, .home-place-text { grid-column: 1 / -1; }
+}
+
+/* ── 08 Contact (367:2408): navy with the shade; the invitation, the
+      contact card, the office drawing rising from the foot ────────────── */
+.home-contact { min-height: 62.5em; padding-top: calc(var(--_spacing---100) + var(--_spacing---48)); }
+.home-contact-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); align-items: start; }
+.home-contact-text { display: flex; grid-column: 1 / span 5; flex-direction: column; align-items: flex-start; gap: var(--_spacing---24); }
+.home-contact-card { grid-column: 7 / -1; box-shadow: 0 2.5em 5em #182e501a; }
+/* The office drawing: 827 px square, its foot below the section's edge. */
+.home-contact-drawing { position: absolute; left: calc(50% - 44.1875em); bottom: -13.1875em; z-index: 0; width: 51.6875em; height: auto; pointer-events: none; }
+@media screen and (max-width: 991px) {
+  .home-contact-text { grid-column: 1 / -1; margin-bottom: var(--_spacing---48); }
+  .home-contact-card { grid-column: 1 / span 6; }
+  .home-contact-drawing { opacity: 0.5; }
+}
+@media screen and (max-width: 767px) {
+  .home-contact-card { grid-column: 1 / -1; }
+}
+
+/* ── 03 Client → Owner, the bridge (367:2149): navy, pinned; the arc draws
+      on scroll (motion: The model) ──────────────────────────────────────── */
+.home-bridge { padding-right: 0; padding-left: 0; padding-bottom: var(--_spacing---100); }
+.home-bridge-glow { position: absolute; left: 3.5%; top: 18%; z-index: 0; width: 93%; height: auto; pointer-events: none; }
+.home-bridge-track { position: relative; z-index: 1; height: 300vh; }
+.home-bridge-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; flex-direction: column; justify-content: center; gap: var(--_spacing---56); padding: var(--_spacing---40) var(--_layout---section--padding-h) 0; box-sizing: border-box; }
+.home-bridge-head { align-items: center; gap: var(--_spacing---30); text-align: center; }
+.home-bridge-head > .label-text { margin-bottom: calc(var(--_spacing---24) / 0.75 - var(--_spacing---30) / 0.75); }
+.home-bridge-title { max-width: 13.3em; }
+.home-bridge-lede { max-width: 38em; }
+/* The arc: 1140 × 330 at 1440 (the container less 30 px a side), from the
+   fee coin to the partnership photo, both centred on the deck line. */
+.home-bridge-arc { position: relative; width: 100%; max-width: var(--_layout---container--max-width); margin: 0 auto; padding-bottom: var(--_spacing---100); }
+/* The deck line: from the arc's base across the whole window (the section clips it). */
+.home-bridge-deck { position: absolute; left: -50vw; right: -50vw; top: 100%; height: 1px; background-color: var(--_colors---cream-tint--cream-20); }
+.arc.home-arc { width: 95%; aspect-ratio: 1140 / 330; margin: 0 auto; }
+.home-arc .arc-path { stroke: var(--_colors---brand--cream); stroke-width: 2px; stroke-linecap: round; }
+.home-arc .arc-path.is-dotted { stroke-dasharray: 1 7; stroke-dashoffset: 0; opacity: 0.4; }
+.home-arc-start, .home-arc-end { gap: var(--_spacing---24); }
+.home-arc .arc-start { left: 0; top: 100%; translate: -50% calc(-1 * 3.625em); }
+.home-arc .arc-end { translate: -50% calc(-1 * 4.375em); }
+.home-arc-coin { display: flex; width: 7.25em; height: 7.25em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); }
+.home-arc-coin img { width: 1.344em; height: auto; }
+.home-arc-photo { width: 8.75em; height: 8.75em; border-radius: var(--_radius---pill); object-fit: cover; box-shadow: none; }
+.home-arc .arc-step { width: 14.375em; gap: var(--_spacing---8); translate: -50% -0.5em; }
+.home-arc .arc-dot { position: relative; width: 1em; height: 1em; margin-bottom: var(--_spacing---20); box-shadow: 0 0 0 1.25em var(--_colors---brand--navy-600); }
+.home-arc-text { opacity: 0.65; }
+.home-arc .arc-step.is-on .home-arc-text { opacity: 0.65; }
+.home-bridge-close { position: relative; z-index: 1; align-items: center; padding-top: var(--_spacing---64); text-align: center; }
+.home-bridge-earned { max-width: 9.1em; }
+@media screen and (max-width: 991px) {
+  .home-arc .arc-step { width: 11em; }
+  .home-arc-text { display: none; }
+}
+@media screen and (max-width: 767px) {
+  .home-bridge-stage { gap: var(--_spacing---32); }
+  .home-arc-coin { width: 4.5em; height: 4.5em; }
+  .home-arc .arc-start { translate: -50% -2.25em; }
+  .home-arc-photo { width: 5em; height: 5em; }
+  .home-arc .arc-end { translate: -50% -2.5em; }
+  .home-arc .arc-step { width: 6.5em; }
+  .home-arc .arc-step .d6 { font-size: var(--_typography-role---size--body-small); }
+}

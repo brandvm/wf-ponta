@@ -21,22 +21,242 @@
   <div class="g-main-w">
     <main class="g-main" id="main">
 
-      <!-- Section structure (conventions.md §2) -->
-      <section class="section is-hero" id="top" data-hero>
-        <div class="s-bg" aria-hidden="true">
-          <!-- S Bg Media: <img class="s-bg-media" src="/assets/hero.jpg" alt=""> or a <video> -->
-          <div class="s-bg-overlay"></div>
+      <!-- 01 Hero (Figma 367:2048): navy with the leaf shade; the title
+           rises letter by letter, the rest comes into focus; the arch grows
+           in, then opens to the full width as the hero scrolls away. -->
+      <section class="section is-hero is-dark home-hero" id="top">
+        <div class="s-shade is-dark" data-leaf-shade="/images/textures/leaf-shade-hd.webp"></div>
+        <div class="s-wrapper home-hero-content" data-arch-frame>
+          <div class="home-hero-text">
+            <p class="label-text" data-reveal="blur">Winter Park, Florida</p>
+            <h1 class="d1 home-hero-title" data-reveal="chars" data-reveal-delay="0.1">The Bridge from Client to Partner</h1>
+            <p class="body-m" data-reveal="blur" data-reveal-delay="0.2">[Intro line TBC — independent wealth management, one sentence]</p>
+          </div>
+          <a class="pill-button is-cream" href="#the-model" data-reveal="blur" data-reveal-delay="0.3" data-hover-dir><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">See how ownership works</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">See how ownership works</span></span></span></a>
         </div>
-        <div class="s-wrapper">
-          <h1 class="d1" data-reveal="chars">Page heading</h1>
-          <p class="body-l">One line that says what the page is for.</p>
+        <div class="home-hero-arch-w">
+          <div class="home-hero-arch" data-arch-expand data-arch-width="1200" data-arch-height="545" data-arch-crop="0.3174" data-reveal-delay="0.4">
+            <video class="home-hero-arch-media" src="/videos/hero-bridge.mp4" poster="/images/photos/hero-bridge-poster.webp" width="1920" height="1080" autoplay="true" muted="true" loop="true" playsinline="true" preload="auto" aria-hidden="true" data-arch-media></video>
+            <div class="arch-fade"></div>
+          </div>
+          <img class="home-hero-ring" src="/images/brand/arch-outline.svg" alt="" width="1307" height="594" data-arch-ring>
         </div>
       </section>
 
-      <section class="section" id="about">
-        <div class="s-wrapper">
-          <h2 class="chip">About</h2>
-          <p class="d2">The section's statement.</p>
+      <!-- 02 Timeline (Figma 367:2102): the header, then a pinned stage the
+           scroll moves through the four eras. Copy for eras 2–4 (beyond the
+           second title) and the era 4 photo are TBC. -->
+      <section class="section is-cream home-eras" id="eras">
+        <div class="s-wrapper home-eras-head">
+          <h2 class="d2 home-eras-title" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>The Wealth Management</span></span><span class="line-mask"><span class="line-inner" data-line>model is broken.</span></span></h2>
+          <div class="scroll-hint home-eras-hint" data-reveal="up">
+            <p class="button-text">Scroll to move through the eras</p>
+            <div class="progress-track"><div class="progress-bar" data-era-bar></div></div>
+          </div>
+        </div>
+        <div class="home-eras-track" data-era-scroll>
+          <div class="home-eras-stage">
+            <div class="s-wrapper home-eras-grid">
+              <div class="era-nav home-eras-index">
+                <div class="era-track"><div class="era-progress" data-era-progress></div></div>
+                <div class="era-list" aria-label="Eras">
+                  <button class="era-item is-active" type="button" data-era-tab><span class="era-dot"></span>1950s–80s</button>
+                  <button class="era-item" type="button" data-era-tab><span class="era-dot"></span>1990s–2020s</button>
+                  <button class="era-item" type="button" data-era-tab><span class="era-dot"></span>Today</button>
+                  <button class="era-item" type="button" data-era-tab><span class="era-dot"></span>Next</button>
+                </div>
+              </div>
+              <div class="home-eras-texts">
+                <div class="home-eras-list" data-era-list>
+                  <article class="home-era is-active" data-era-panel>
+                    <p class="label-text home-era-label"><span class="era-dot"></span>1950s–80s</p>
+                    <h3 class="d2 home-era-title">The Old Guard</h3>
+                    <p class="d6 home-era-subtitle">Stockbrokers and Banks</p>
+                    <p class="body-m home-era-text">Defined by proprietary products, high commissions, and lack of transparency.</p>
+                  </article>
+                  <article class="home-era is-next" data-era-panel>
+                    <p class="label-text home-era-label"><span class="era-dot"></span>1990s–2020s</p>
+                    <h3 class="d2 home-era-title">The Rise of Independents</h3>
+                    <p class="d6 home-era-subtitle">[Subtitle TBC]</p>
+                    <p class="body-m home-era-text">[Era copy TBC]</p>
+                  </article>
+                  <article class="home-era" data-era-panel>
+                    <p class="label-text home-era-label"><span class="era-dot"></span>Today</p>
+                    <h3 class="d2 home-era-title">[Title TBC]</h3>
+                    <p class="d6 home-era-subtitle">[Subtitle TBC]</p>
+                    <p class="body-m home-era-text">[Era copy TBC]</p>
+                  </article>
+                  <article class="home-era" data-era-panel>
+                    <p class="label-text home-era-label"><span class="era-dot"></span>Next</p>
+                    <h3 class="d2 home-era-title">[Title TBC]</h3>
+                    <p class="d6 home-era-subtitle">[Subtitle TBC]</p>
+                    <p class="body-m home-era-text">[Era copy TBC]</p>
+                  </article>
+                </div>
+              </div>
+              <div class="home-eras-count" aria-hidden="true"><span class="d2" data-era-count>01</span><span class="label-text home-eras-of">/ 04</span></div>
+              <div class="home-eras-photos" aria-hidden="true">
+                <div class="home-era-photo" data-era-photo><img src="/images/photos/era-1.webp" alt="" width="1024" height="725"></div>
+                <div class="home-era-photo" data-era-photo><img src="/images/photos/era-2.webp" alt="" width="1024" height="725" loading="lazy"></div>
+                <div class="home-era-photo" data-era-photo><img src="/images/photos/era-3.webp" alt="" width="1024" height="725" loading="lazy"></div>
+                <!-- Era 4 photo TBC: stand-in -->
+                <div class="home-era-photo" data-era-photo><img src="/images/photos/contact-interior.webp" alt="" width="1024" height="725" loading="lazy"></div>
+              </div>
+            </div>
+            <div class="s-wrapper">
+              <div class="progress-track home-eras-progress"><div class="progress-bar" data-era-bar></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Client → Owner, the bridge (Figma 367:2149): navy, pinned; the
+           arc draws from the fee to the partnership as the page scrolls
+           (Figma: "Bridge — draws on scroll"). -->
+      <section class="section is-dark home-bridge" id="the-model">
+        <div class="s-shade is-dark" data-leaf-shade="/images/textures/leaf-shade-hd.webp"></div>
+        <img class="home-bridge-glow" src="/images/textures/model-glow.svg" alt="" width="1338" height="860">
+        <div class="home-bridge-track" data-arc-scroll>
+          <div class="home-bridge-stage">
+            <div class="s-wrapper home-bridge-head">
+              <p class="label-text">The model</p>
+              <h2 class="d2 home-bridge-title" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>Your management fees give you a share</span></span><span class="line-mask"><span class="line-inner" data-line>of the enterprise value of the firm</span></span></h2>
+              <p class="body-m home-bridge-lede" data-reveal="up">Becoming an owner requires no additional investment. Your management fees serve as your capital contribution, earning you ownership units in the firm. This provides you with a direct investment in a high-growth business.</p>
+            </div>
+            <div class="home-bridge-arc">
+              <div class="arc home-arc" data-arc>
+                <div class="home-bridge-deck"></div>
+                <span class="arc-head" data-arc-head></span>
+                <svg class="arc-svg" viewBox="0 0 1140 330" preserveAspectRatio="none" aria-hidden="true"><path class="arc-path is-dotted" d="M0 330 C 280 -110, 860 -110, 1140 330" vector-effect="non-scaling-stroke"/><path class="arc-path" d="M0 330 C 280 -110, 860 -110, 1140 330" vector-effect="non-scaling-stroke" data-arc-path/></svg>
+                <div class="arc-start home-arc-start"><span class="home-arc-coin"><img src="/images/brand/dollar.svg" alt="" width="22" height="60"></span><span class="d5">Fees</span></div>
+                <div class="arc-step" data-arc-step="0.2621"><span class="arc-dot" data-arc-dot></span><span class="d5">01</span><span class="d6">Client Engagement</span><span class="body-s home-arc-text">Portfolio Engineering · Insurance · Tax Prep</span></div>
+                <div class="arc-step" data-arc-step="0.5"><span class="arc-dot" data-arc-dot></span><span class="d5">02</span><span class="d6">Revenue Generated</span><span class="body-s home-arc-text">All sources of revenue with the firm are calculated to determine your units</span></div>
+                <div class="arc-step" data-arc-step="0.7379"><span class="arc-dot" data-arc-dot></span><span class="d5">03</span><span class="d6">Your Partnership Units</span><span class="body-s home-arc-text">[Supporting line TBC]</span></div>
+                <div class="arc-end home-arc-end" data-arc-end><img class="home-arc-photo" src="/images/photos/partnership-unit.webp" alt="" width="560" height="560"><span class="d5">Partnership</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-wrapper home-bridge-close">
+          <p class="d2 home-bridge-earned" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>Your Partnership is Earned,</span></span><span class="line-mask"><span class="line-inner" data-line>Not Purchased.</span></span></p>
+        </div>
+      </section>
+
+      <!-- 04 Two models (Figma 367:2185): the facade drifts (parallax), the
+           cards lean towards the cursor (Card tilt). -->
+      <section class="section is-cream home-models" id="two-models">
+        <div class="s-shade" data-leaf-shade="/images/textures/leaf-shade-hd.webp"></div>
+        <div class="s-wrapper home-models-grid">
+          <h2 class="d2 home-models-title" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>Two Models.</span></span><span class="line-mask"><span class="line-inner" data-line>A Clear Choice.</span></span></h2>
+          <div class="home-models-photo" data-reveal="unveil"><img class="motion-media" src="/images/photos/facade.webp" alt="" width="1024" height="577" data-parallax="6"></div>
+          <div class="home-models-cards" data-reveal="stagger">
+            <div class="compare-card" data-tilt="8">
+              <p class="label-text compare-label">Traditional firm</p>
+              <div class="compare-row"><span class="compare-icon"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></span><span class="d4">Transactional Relationship</span></div>
+              <div class="compare-row"><span class="compare-icon"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></span><span class="d4">Opaque Structure</span></div>
+            </div>
+            <div class="compare-card is-brand" data-tilt="8">
+              <div class="s-texture" aria-hidden="true"><img class="s-texture-media" src="/images/textures/leaf-shadows.webp" alt="" loading="lazy"></div>
+              <p class="label-text compare-label">Ponta Wealth Partners</p><img class="compare-logo" src="/images/brand/logo.svg" alt="" width="116" height="60">
+              <div class="compare-row"><span class="compare-icon"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="d4">True Partnership</span></div>
+              <div class="compare-row"><span class="compare-icon"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="d4">Full Transparency</span></div>
+            </div>
+            <p class="d4 home-models-vs" aria-hidden="true">vs</p>
+          </div>
+          <div class="home-models-cta">
+            <a class="pill-button" href="#our-team" data-hover-dir><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label is-icon-end">Meet the people behind it <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-icon-end is-hover">Meet the people behind it <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span></span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 What we do (Figma 367:2252): the band opens from below with the
+           heading; the service icons draw in; a column opens when its plus
+           is pressed (Motion › What we do). The columns span the 1440 frame. -->
+      <section class="section home-wwd" id="what-we-do">
+        <div class="motion-band home-band" data-reveal="unveil">
+          <img class="motion-media" src="/images/photos/what-we-do-band.webp" alt="" data-unveil-media>
+          <div class="photo-grade is-navy-fade"></div>
+          <div class="motion-band-title"><p class="label-text">What we do</p><h2 class="d2" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>Our Ownership Model is Paired</span></span><span class="line-mask"><span class="line-inner" data-line>with Comprehensive Expertise.</span></span></h2></div>
+        </div>
+        <div class="motion-grid-w">
+        <div class="expertise-grid is-on-grid" data-grid-exempt data-expand-group>
+          <article class="expertise-col" data-expand><div class="expertise-fill" data-expand-fill></div><span class="d5">01</span><svg class="expertise-icon service-icon is-portfolio" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" data-icon-draw aria-hidden="true"><g class="ic-orbit"><path d="M36.51 6.39C41.4622 7.26057 46.0558 9.54843 49.7343 12.9765C53.4128 16.4045 56.0183 20.8256 57.2353 25.7043C58.4524 30.583 58.2286 35.7099 56.5913 40.464C54.9539 45.2181 51.9731 49.3954 48.01 52.49" pathLength="1" data-draw data-at="0"/><path d="M43.4 55.37C39.2283 57.4059 34.5876 58.2878 29.9599 57.9241C25.3322 57.5604 20.8863 55.9644 17.0838 53.3019C13.2814 50.6394 10.2611 47.0074 8.33658 42.7831C6.41211 38.5589 5.65366 33.8964 6.14 29.28" pathLength="1" data-draw data-at="0.12"/><path d="M7.27 23.97C8.91877 18.8954 12.0889 14.4509 16.3502 11.2398C20.6115 8.02861 25.7575 6.20625 31.09 6.02" pathLength="1" data-draw data-at="0.24"/><path d="M46.68 54.05C46.68 54.5471 46.2771 54.95 45.78 54.95C45.2829 54.95 44.88 54.5471 44.88 54.05C44.88 53.5529 45.2829 53.15 45.78 53.15C46.2771 53.15 46.68 53.5529 46.68 54.05Z" pathLength="1" data-pop data-at="0.9"/><path d="M7.47 26.59C7.47 27.0871 7.06706 27.49 6.57 27.49C6.07294 27.49 5.67 27.0871 5.67 26.59C5.67 26.0929 6.07294 25.69 6.57 25.69C7.06706 25.69 7.47 26.0929 7.47 26.59Z" pathLength="1" data-pop data-at="0.9500000000000001"/><path d="M34.71 6.06C34.71 6.55706 34.3071 6.96 33.81 6.96C33.3129 6.96 32.91 6.55706 32.91 6.06C32.91 5.56294 33.3129 5.16 33.81 5.16C34.3071 5.16 34.71 5.56294 34.71 6.06Z" pathLength="1" data-pop data-at="1.0"/></g><g class="ic-petals"><path d="M32 28.5C36.2667 23.3333 36.2667 18.1667 32 13C27.7333 18.1667 27.7333 23.3333 32 28.5ZM32 28.5V18.89" pathLength="1" data-draw data-at="0.45" data-origin="32 32"/><path d="M35.5 32C40.6667 36.2667 45.8333 36.2667 51 32C45.8333 27.7333 40.6667 27.7333 35.5 32ZM35.5 32H45.11" pathLength="1" data-draw data-at="0.53" data-origin="32 32"/><path d="M32 35.5C27.7333 40.6667 27.7333 45.8333 32 51C36.2667 45.8333 36.2667 40.6667 32 35.5ZM32 35.5V45.11" pathLength="1" data-draw data-at="0.61" data-origin="32 32"/><path d="M28.5 32C23.3333 27.7333 18.1667 27.7333 13 32C18.1667 36.2667 23.3333 36.2667 28.5 32ZM28.5 32H18.89" pathLength="1" data-draw data-at="0.69" data-origin="32 32"/><path d="M39.78 24.22C42.3933 24.2467 43.69 22.95 43.67 20.33C41.05 20.31 39.7533 21.6067 39.78 24.22Z" pathLength="1" data-pop data-at="0.85" data-origin="32 32"/><path d="M39.78 39.78C39.7533 42.3933 41.05 43.69 43.67 43.67C43.69 41.05 42.3933 39.7533 39.78 39.78Z" pathLength="1" data-pop data-at="0.9" data-origin="32 32"/><path d="M24.22 39.78C21.6067 39.7533 20.31 41.05 20.33 43.67C22.95 43.69 24.2467 42.3933 24.22 39.78Z" pathLength="1" data-pop data-at="0.95" data-origin="32 32"/><path d="M24.22 24.22C24.2467 21.6067 22.95 20.31 20.33 20.33C20.31 22.95 21.6067 24.2467 24.22 24.22Z" pathLength="1" data-pop data-at="1.0" data-origin="32 32"/></g></svg><h3 class="d4 expertise-title">Portfolio Engineering</h3><p class="body-m expertise-text">Customized asset allocation, to achieve your specific goals.</p><ul class="body-s expertise-more" id="home-more-1" data-expand-more hidden><li>[Detail TBC]</li><li>[Detail TBC]</li><li>[Detail TBC]</li></ul><button class="icon-button" type="button" aria-expanded="false" aria-controls="home-more-1" aria-label="More about Portfolio Engineering" data-expand-toggle><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button></article>
+          <article class="expertise-col" data-expand><div class="expertise-fill" data-expand-fill></div><span class="d5">02</span><svg class="expertise-icon service-icon is-planning" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" data-icon-draw aria-hidden="true"><g class="ic-ground"><path d="M7 53H57" pathLength="1" data-draw data-at="0"/><path d="M13 53C25.6667 39.6667 38.3333 39.6667 51 53" pathLength="1" data-draw data-at="0.15"/><path d="M18 53C27.3333 44 36.6667 44 46 53" pathLength="1" data-draw data-at="0.22"/></g><g class="ic-plant"><path d="M32 43V14" pathLength="1" data-draw data-at="0.4"/><path d="M32 38C30.3 32.2667 26.4667 29.2667 20.5 29C22.2 34.7333 26.0333 37.7333 32 38ZM32 38L25.68 33.05" pathLength="1" data-pop data-at="0.75" data-origin="32 38"/><path d="M32 38C37.9667 37.7333 41.8 34.7333 43.5 29C37.5333 29.2667 33.7 32.2667 32 38ZM32 38L38.33 33.05" pathLength="1" data-pop data-at="0.82" data-origin="32 38"/><path d="M32 28C31 23.76 28.3333 21.4267 24 21C25 25.24 27.6667 27.5733 32 28Z" pathLength="1" data-pop data-at="0.95" data-origin="32 28"/><path d="M32 28C36.3333 27.5733 39 25.24 40 21C35.6667 21.4267 33 23.76 32 28Z" pathLength="1" data-pop data-at="1.02" data-origin="32 28"/><path d="M32 14C34.9333 11.1667 34.9333 8.33333 32 5.5C29.0667 8.33333 29.0667 11.1667 32 14Z" pathLength="1" data-pop data-at="1.15" data-origin="32 14"/></g></svg><h3 class="d4 expertise-title">Advanced Planning</h3><p class="body-m expertise-text">Strategic guidance for estate planning and wealth transfer.</p><ul class="body-s expertise-more" id="home-more-2" data-expand-more hidden><li>[Detail TBC]</li><li>[Detail TBC]</li><li>[Detail TBC]</li></ul><button class="icon-button" type="button" aria-expanded="false" aria-controls="home-more-2" aria-label="More about Advanced Planning" data-expand-toggle><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button></article>
+          <article class="expertise-col" data-expand><div class="expertise-fill" data-expand-fill></div><span class="d5">03</span><svg class="expertise-icon service-icon is-tax" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" data-icon-draw aria-hidden="true"><g class="ic-cycle"><path d="M54.95 18.75C57.4915 23.1525 58.713 28.1931 58.469 33.2707C58.225 38.3483 56.5258 43.2485 53.5739 47.3871C50.6219 51.5256 46.542 54.7278 41.8205 56.6117C37.0991 58.4956 31.9354 58.9818 26.9453 58.0123C21.9552 57.0427 17.3492 54.6583 13.6767 51.1435C10.0042 47.6287 7.42016 43.1317 6.23271 38.1889C5.04527 33.2461 5.30454 28.066 6.97962 23.2665C8.6547 18.467 11.6749 14.2505 15.68 11.12" pathLength="1" data-draw data-at="0"/><path d="M58.8 20.22L54.65 18.23L54.3 22.82" pathLength="1" data-pop data-at="0.85" data-origin="54.6 20"/><path d="M37.96 5.99C37.96 6.48706 37.5571 6.89 37.06 6.89C36.5629 6.89 36.16 6.48706 36.16 5.99C36.16 5.49294 36.5629 5.09 37.06 5.09C37.5571 5.09 37.96 5.49294 37.96 5.99Z" pathLength="1" data-pop data-at="1.0"/></g><g class="ic-percent"><path d="M19.5 44.5C31.04 39.3733 39.3733 31.04 44.5 19.5C32.96 24.6267 24.6267 32.96 19.5 44.5Z" pathLength="1" data-draw data-at="0.45"/><path d="M25.7 21.5C25.7 23.8196 23.8196 25.7 21.5 25.7C19.1804 25.7 17.3 23.8196 17.3 21.5C17.3 19.1804 19.1804 17.3 21.5 17.3C23.8196 17.3 25.7 19.1804 25.7 21.5Z" pathLength="1" data-pop data-at="0.65" data-origin="21.5 21.5"/><path d="M46.7 42.5C46.7 44.8196 44.8196 46.7 42.5 46.7C40.1804 46.7 38.3 44.8196 38.3 42.5C38.3 40.1804 40.1804 38.3 42.5 38.3C44.8196 38.3 46.7 40.1804 46.7 42.5Z" pathLength="1" data-pop data-at="0.75" data-origin="42.5 42.5"/><path d="M22.5 21.5C22.5 22.0523 22.0523 22.5 21.5 22.5C20.9477 22.5 20.5 22.0523 20.5 21.5C20.5 20.9477 20.9477 20.5 21.5 20.5C22.0523 20.5 22.5 20.9477 22.5 21.5Z" pathLength="1" data-pop data-at="0.9" data-origin="21.5 21.5"/><path d="M43.5 42.5C43.5 43.0523 43.0523 43.5 42.5 43.5C41.9477 43.5 41.5 43.0523 41.5 42.5C41.5 41.9477 41.9477 41.5 42.5 41.5C43.0523 41.5 43.5 41.9477 43.5 42.5Z" pathLength="1" data-pop data-at="0.95" data-origin="42.5 42.5"/></g></svg><h3 class="d4 expertise-title">Tax Preparation &amp; Strategy</h3><p class="body-m expertise-text">Integrated tax advice, preparation, and exit strategies.</p><ul class="body-s expertise-more" id="home-more-3" data-expand-more hidden><li>[Detail TBC]</li><li>[Detail TBC]</li><li>[Detail TBC]</li></ul><button class="icon-button" type="button" aria-expanded="false" aria-controls="home-more-3" aria-label="More about Tax Preparation and Strategy" data-expand-toggle><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button></article>
+          <article class="expertise-col" data-expand><div class="expertise-fill" data-expand-fill></div><span class="d5">04</span><svg class="expertise-icon service-icon is-risk" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" data-icon-draw aria-hidden="true"><g class="ic-shield"><path d="M32 6C40 11 48 12.5 54 12.5V30C54 44 44 53 32 58.5C20 53 10 44 10 30V12.5C16 12.5 24 11 32 6Z" pathLength="1" data-draw data-at="0"/><path d="M32 11.25C38.4 15.25 44.8 16.45 49.6 16.45V30.45C49.6 41.65 41.6 48.85 32 53.25C22.4 48.85 14.4 41.65 14.4 30.45V16.45C19.2 16.45 25.6 15.25 32 11.25Z" pathLength="1" data-draw data-at="0.2"/></g><g class="ic-bloom"><path d="M32 28.8C34.8 25.8667 34.8 22.9333 32 20C29.2 22.9333 29.2 25.8667 32 28.8Z" pathLength="1" data-pop data-at="0.6" data-origin="32 31"/><path d="M34.2 31C37.1333 33.8 40.0667 33.8 43 31C40.0667 28.2 37.1333 28.2 34.2 31Z" pathLength="1" data-pop data-at="0.6699999999999999" data-origin="32 31"/><path d="M32 33.2C29.2 36.1333 29.2 39.0667 32 42C34.8 39.0667 34.8 36.1333 32 33.2Z" pathLength="1" data-pop data-at="0.74" data-origin="32 31"/><path d="M29.8 31C26.8667 28.2 23.9333 28.2 21 31C23.9333 33.8 26.8667 33.8 29.8 31Z" pathLength="1" data-pop data-at="0.81" data-origin="32 31"/><path d="M37.3 25.7C39.1867 25.7 40.13 24.7567 40.13 22.87C38.2433 22.87 37.3 23.8133 37.3 25.7Z" pathLength="1" data-pop data-at="0.95" data-origin="32 31"/><path d="M37.3 36.3C37.3 38.1867 38.2433 39.13 40.13 39.13C40.13 37.2433 39.1867 36.3 37.3 36.3Z" pathLength="1" data-pop data-at="1.0" data-origin="32 31"/><path d="M26.7 36.3C24.8133 36.3 23.87 37.2433 23.87 39.13C25.7567 39.13 26.7 38.1867 26.7 36.3Z" pathLength="1" data-pop data-at="1.05" data-origin="32 31"/><path d="M26.7 25.7C26.7 23.8133 25.7567 22.87 23.87 22.87C23.87 24.7567 24.8133 25.7 26.7 25.7Z" pathLength="1" data-pop data-at="1.1" data-origin="32 31"/></g></svg><h3 class="d4 expertise-title">Risk Management</h3><p class="body-m expertise-text">Implementation of defensive insurance and to protect your wealth from others.</p><ul class="body-s expertise-more" id="home-more-4" data-expand-more hidden><li>[Detail TBC]</li><li>[Detail TBC]</li><li>[Detail TBC]</li></ul><button class="icon-button" type="button" aria-expanded="false" aria-controls="home-more-4" aria-label="More about Risk Management" data-expand-toggle><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button></article>
+        </div>
+        </div>
+      </section>
+
+      <!-- 06 Partners (Figma 367:2332): white; four partner cards, offset
+           0 / 40 / 80 / 0 (CMS: Partners). Names, positions, bios and
+           headshots TBC from the client. -->
+      <section class="section is-white home-partners" id="our-team">
+        <div class="s-wrapper home-partners-grid">
+          <h2 class="d2 home-partners-title" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>An innovative model</span></span><span class="line-mask"><span class="line-inner" data-line>backed by a proven team.</span></span></h2>
+          <a class="pill-button is-outline home-partners-cta" href="/about" data-reveal="up" data-hover-dir><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label is-icon-end">Meet the partners <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-icon-end is-hover">Meet the partners <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span></span></a>
+          <div class="partner-grid home-partners-cards" data-collection="Partners" data-reveal="stagger">
+            <article class="partner-card" data-bio-card data-component="C | Partner Card">
+                <div class="partner-card-head"><p class="d4" data-field="Name">Full Name</p><p data-field="Position">Position</p><p class="body-m partner-card-bio" id="home-bio-1" data-bio data-field="Bio">Lorem ipsum dolor sit amet consectetur. Elementum nisl lorem viverra mi donec blandit faucibus velit.</p></div>
+                <button class="bio-pill" type="button" aria-expanded="false" aria-controls="home-bio-1" data-bio-toggle><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span></span></button>
+              </article>
+            <article class="partner-card" data-bio-card data-component="C | Partner Card">
+                <div class="partner-card-head"><p class="d4" data-field="Name">Full Name</p><p data-field="Position">Position</p><p class="body-m partner-card-bio" id="home-bio-2" data-bio data-field="Bio">Lorem ipsum dolor sit amet consectetur. Elementum nisl lorem viverra mi donec blandit faucibus velit.</p></div>
+                <button class="bio-pill" type="button" aria-expanded="false" aria-controls="home-bio-2" data-bio-toggle><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span></span></button>
+              </article>
+            <article class="partner-card" data-bio-card data-component="C | Partner Card">
+                <div class="partner-card-head"><p class="d4" data-field="Name">Full Name</p><p data-field="Position">Position</p><p class="body-m partner-card-bio" id="home-bio-3" data-bio data-field="Bio">Lorem ipsum dolor sit amet consectetur. Elementum nisl lorem viverra mi donec blandit faucibus velit.</p></div>
+                <button class="bio-pill" type="button" aria-expanded="false" aria-controls="home-bio-3" data-bio-toggle><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span></span></button>
+              </article>
+            <article class="partner-card" data-bio-card data-component="C | Partner Card">
+                <div class="partner-card-head"><p class="d4" data-field="Name">Full Name</p><p data-field="Position">Position</p><p class="body-m partner-card-bio" id="home-bio-4" data-bio data-field="Bio">Lorem ipsum dolor sit amet consectetur. Elementum nisl lorem viverra mi donec blandit faucibus velit.</p></div>
+                <button class="bio-pill" type="button" aria-expanded="false" aria-controls="home-bio-4" data-bio-toggle><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span></span></button>
+              </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 Our home (Figma 367:2369): the aerial drifts (parallax); the
+           render card draws in from a line. Headline, copy and the
+           building render TBC from the client. -->
+      <section class="section is-dark home-place" id="our-home">
+        <div class="home-place-media" aria-hidden="true"><img class="motion-media" src="/images/photos/aerial-winter-park.webp" alt="" width="1784" height="1272" loading="lazy" data-parallax="6"><div class="home-place-grade"></div></div>
+        <div class="s-wrapper home-place-grid">
+          <div class="home-place-card" data-reveal="line-card">
+            <p class="label-text">Building render — from client</p>
+            <img class="home-place-plan" src="/images/brand/site-plan.webp" alt="Site plan of the new Winter Park building" width="2000" height="1740" loading="lazy">
+          </div>
+          <div class="home-place-text">
+            <p class="label-text" data-reveal="up">Winter Park, Florida</p>
+            <h2 class="d3" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>[Headline TBC —</span></span><span class="line-mask"><span class="line-inner" data-line>our new home]</span></span></h2>
+            <p class="body-l" data-reveal="up">[1–2 lines TBC — building status, address]</p>
+            <a class="pill-button is-cream" href="https://maps.google.com/?q=300+Garfield+Ave+Suite+200+Winter+Park+FL+32789" target="_blank" rel="noopener" data-reveal="up" data-hover-dir><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label is-icon-end">Get directions <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-icon-end is-hover">Get directions <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span></span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 Contact (Figma 367:2408): navy with the shade; the contact card
+           (C | Contact Card) and the office drawing. -->
+      <section class="section is-dark home-contact" id="contact">
+        <div class="s-shade is-dark" data-leaf-shade="/images/textures/leaf-shade-hd.webp"></div>
+        <img class="home-contact-drawing" src="/images/brand/office-drawing.svg" alt="" width="827" height="827" loading="lazy">
+        <div class="s-wrapper home-contact-grid">
+          <div class="home-contact-text">
+            <h2 class="d2" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>Let’s continue</span></span><span class="line-mask"><span class="line-inner" data-line>the conversation.</span></span></h2>
+            <p class="body-l" data-reveal="up">[One line TBC — for prospects who already met the team]</p>
+            <a class="pill-button is-outline home-contact-cta" href="#the-model" data-reveal="up" data-hover-dir><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label is-icon-end">See how ownership works <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-icon-end is-hover">See how ownership works <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span></span></a>
+          </div>
+          <div class="contact-card home-contact-card" data-reveal="up" data-component="C | Contact Card">
+              <p class="label-text label-head">Contact</p>
+              <a class="contact-row" href="mailto:info@pontawealth.com"><span class="contact-row-body"><span class="label-text">General inbox</span><span class="d5"><span class="link-line">info@pontawealth.com</span></span></span><i class="icon-glyph ph ph-arrow-up-right contact-row-arrow" aria-hidden="true">&nbsp;</i></a>
+              <a class="contact-row" href="tel:+14074904820"><span class="contact-row-body"><span class="label-text">Main office line</span><span class="d5"><span class="link-line">407.490.4820</span></span></span><i class="icon-glyph ph ph-arrow-up-right contact-row-arrow" aria-hidden="true">&nbsp;</i></a>
+              <a class="contact-row" href="https://maps.google.com/?q=300+Garfield+Ave+Suite+200+Winter+Park+FL+32789" target="_blank" rel="noopener"><span class="contact-row-body"><span class="label-text">Office</span><span class="d5"><span class="link-line">300 Garfield Ave. Suite 200</span><br><span class="link-line is-line-2">Winter Park, FL 32789</span></span></span><i class="icon-glyph ph ph-arrow-up-right contact-row-arrow" aria-hidden="true">&nbsp;</i></a>
+              <div class="button-row">
+                <a class="pill-button" href="mailto:info@pontawealth.com"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">Email us</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">Email us</span></span></span></a>
+                <a class="pill-button is-outline" href="tel:+14074904820"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">Call the office</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">Call the office</span></span></span></a>
+              </div>
+              <p class="body-s">Existing client?&nbsp; <a class="text-link" href="#cards"><span class="link-line">Client Login</span> <i class="icon-glyph ph ph-arrow-up-right text-link-icon" aria-hidden="true">&nbsp;</i></a></p>
+            </div>
         </div>
       </section>
 

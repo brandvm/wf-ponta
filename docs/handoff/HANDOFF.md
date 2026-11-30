@@ -26,7 +26,7 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 
 | URL | Design source | Webflow page | Notes |
 | --- | --- | --- | --- |
-| `/` | <prototype file> · <Figma frame link> | Home | |
+| `/` | `prototype/index.html` · Figma 367:2047 (FINAL Home Page) | Home | Built 2026-11-30, awaiting approval. Sections: hero (video arch), eras (pinned), the bridge (pinned arc), two models, what we do, partners (CMS), our home, contact. |
 | `/<page>` | | | |
 | `/<collection>/<item>` | | <Collection> template | CMS template |
 | `/design/style-guide` | | Style guide (folder `design`) | first page built; excluded from search |
@@ -73,4 +73,12 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 
 ## Stand-in assets and placeholders
 
-- <Images, copy and `#` links still to replace, with an owner.>
+- Home: hero intro line; eras 2–4 subtitle/copy, eras 3–4 titles and the era 4 photo (stand-in: contact interior); "Your Partnership Units" supporting line; partner names, positions, bios and headshots; Our home headline, copy and the building render; contact intro line. All marked [TBC] on the page. Owner: client.
+- Home: the facade photo exports at 1024 px wide (soft on large screens): a larger original is needed.
+- Home: "Get directions" and the office row open a Google Maps search for 300 Garfield Ave. Suite 200: confirm the link.
+
+## Video list
+
+| Video | Where | Source | Delivered as |
+| --- | --- | --- | --- |
+| Hero, steel bridge over the river (15 s loop, no audio) | Home › hero arch | Client, `Assets/video/hero-video-original.mp4` (4K) | `prototype/public/videos/hero-bridge.mp4` (1920, H.264, 4.7 MB, muted loop) + first-frame poster `hero-bridge-poster.webp` |

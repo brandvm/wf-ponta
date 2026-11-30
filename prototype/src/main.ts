@@ -13,7 +13,7 @@ import { initPageTransition } from './modules/motion/transition';
 import { initLineReveal, initCharReveal, initFadeUp, initUnveil, initCounters, initBlurIn, initRise, initGrow, initLineCard } from './modules/motion/reveal';
 import { initParallax, initBgShift, initNavHide, initScrollCue } from './modules/motion/scroll';
 import { initMenuMotion, initEra, initMarquee, initHoverDir, initFormDemo, initTilt, initExpand, initIconDraw } from './modules/motion/components';
-import { initArc } from './modules/motion/sections';
+import { initArc, initArchExpand, initEraScroll } from './modules/motion/sections';
 import { initSgStages, initSgBleed, initSgReplay } from './modules/style-guide-motion';
 
 function run(name: string, init: () => void) {
@@ -61,6 +61,8 @@ function boot() {
   run('expand', initExpand);
   run('icon-draw', () => initIconDraw());
   run('arc', initArc);
+  run('arch-expand', initArchExpand);
+  run('era-scroll', initEraScroll);
   run('scroll-to', initScrollTo);
   run('chip-groups', initChipGroups);
   run('bio-cards', initBioCards);

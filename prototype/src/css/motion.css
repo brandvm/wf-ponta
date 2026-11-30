@@ -82,10 +82,10 @@ html.is-arriving .transition__logo { opacity: 1; }
 .era-item.is-active .era-dot { background-color: var(--_colors---brand--navy); box-shadow: 0 0 0 0.25em var(--_colors---brand--cream), 0 0 0 0.3125em var(--_colors---brand--navy); }
 .era-item.is-active { font-weight: var(--_typography-scale---weight--semibold); }
 /* Solid colours, not opacity: a translucent dot lets the line show through. */
-.era .era-item { opacity: 1; color: var(--_colors---brand--navy-200); transition: color 0.6s cubic-bezier(0.64, 0.05, 0, 1); }
-.era .era-item.is-active { color: var(--_colors---brand--navy); }
+.era-nav .era-item { opacity: 1; color: var(--_colors---brand--navy-200); transition: color 0.6s cubic-bezier(0.64, 0.05, 0, 1); }
+.era-nav .era-item.is-active { color: var(--_colors---brand--navy); }
 .era-item.is-past .era-dot { background-color: var(--_colors---brand--navy); }
-.era .era-item:not(.is-active) .era-dot { border-color: var(--_colors---brand--navy); }
+.era-nav .era-item:not(.is-active) .era-dot { border-color: var(--_colors---brand--navy); }
 .era-panels { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
 .era-panel { display: grid; grid-area: 1 / 1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto; gap: var(--_spacing---40); align-items: end; }
 .era-panel-text { display: flex; flex-direction: column; gap: var(--_spacing---16); padding-bottom: var(--_spacing---8); }
