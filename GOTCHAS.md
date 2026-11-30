@@ -63,3 +63,12 @@ collected from client repos into those files.
 - Fix: Spacing on a wrapper at the normal font size; only the font size on the type element.
 - Status: open
 - Found by: claude
+
+### 2026-11-30 · Tweening clip-path strings makes the shape lurch
+- Area: js
+- Scope: template-candidate
+- Symptom: The hero arch reveal started as a thin rounded strip and shifted sideways as it grew.
+- Cause: GSAP tweens clip-path by pairing the numbers in the start and end strings. The browser shortened the start inset() to three values, so they paired with the wrong sides of the four-value end. An inset() with round corners is also not an arch at small sizes.
+- Fix: Tween one number and write the whole clip-path each frame (onUpdate). For an arch, clip with ellipse(50%·s 100%·s at 50% 100%): the same shape at every size. Hold the start clip in CSS under html.is-loading so the first paint never shows the full image.
+- Status: open
+- Found by: human
