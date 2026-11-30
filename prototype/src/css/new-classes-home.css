@@ -30,15 +30,19 @@
   .home-hero-arch { --arch-ratio: 0.95; }
 }
 
-/* ── 02 Timeline (367:2102): cream; the header, then a pinned stage ────── */
-.home-eras { padding-bottom: 0; }
+/* ── 02 Timeline (367:2102): cream; a pinned stage holds the header and the
+   timeline, so the title stays while the eras change ──────────────────── */
+.home-eras { padding-top: 0; padding-bottom: 0; }
 .home-eras-head { display: grid; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); align-items: end; }
 .home-eras-title { grid-column: 1 / span 8; }
 .home-eras-hint { grid-column: 10 / -1; padding-bottom: var(--_spacing---8); }
 /* The track: one screen per era; the stage sticks for its whole length. */
 .home-eras-track { position: relative; height: 400vh; }
-.home-eras-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; box-sizing: border-box; padding-top: var(--_spacing---48); flex-direction: column; justify-content: flex-start; gap: var(--_spacing---40); }
-.home-eras-grid { display: grid; height: 38.75em; align-items: stretch; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: var(--_layout---grid--gap); border-top: 1px solid var(--_colors---navy-tint--navy-10); }
+/* The section's top padding moves onto the stage. It gives way first on a
+   short screen (down to 40 px: 51.9375em is the header, gap, timeline and
+   bottom space); after that the timeline shrinks from its Figma height. */
+.home-eras-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; box-sizing: border-box; padding-top: clamp(var(--_spacing---40), calc(100svh - 51.9375em), var(--_layout---section--padding-v)); padding-bottom: var(--_spacing---20); flex-direction: column; justify-content: flex-start; gap: var(--_spacing---40); }
+.home-eras-grid { display: grid; flex: 1 1 auto; min-height: 0; max-height: 38.75em; align-items: stretch; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: var(--_layout---grid--gap); border-top: 1px solid var(--_colors---navy-tint--navy-10); }
 .home-eras-index { grid-column: 1 / span 2; grid-row: 1; margin-top: var(--_spacing---64); }
 /* Figma: 14 px, 22 px apart; the line runs from the first dot to the last. */
 .home-eras-index .era-list { gap: calc(var(--_spacing---22) / 0.875); }
@@ -79,7 +83,7 @@
 }
 @media screen and (max-width: 767px) {
   .home-eras-hint { grid-column: 1 / -1; }
-  .home-eras-grid { height: 34em; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .home-eras-grid { max-height: 34em; grid-template-rows: auto minmax(0, 1fr) auto; }
   .home-eras-index { display: none; }
   .home-eras-count { grid-column: 1 / -1; grid-row: 3; padding-bottom: var(--_spacing---24); }
   .home-eras-texts { grid-column: 1 / span 3; grid-row: 1 / 3; }
@@ -181,18 +185,20 @@
 /* The office drawing: 827 px square, its foot below the section's edge. */
 .home-contact-drawing { position: absolute; left: calc(50% - 44.1875em); bottom: -13.1875em; z-index: 0; width: 51.6875em; pointer-events: none; }
 .home-contact-drawing-img { display: block; width: 100%; height: auto; }
-/* Shimmer: a bright white band sweeps across the drawing's lines (added
-   light, plus-lighter, so the lines glow as it passes), left to
-   right, 5 s on the Ponta curve, repeating straight away (a 5 s loop),
-   only while the drawing is on screen (is-shimmering, the shimmer module).
+/* Shimmer: a narrow band of light glints across the drawing's lines (added
+   light, plus-lighter: a soft halo with a bright core, so the lines catch
+   the light as it passes). 2.4 s across on the Ponta curve, then 3.6 s of
+   stillness (a 6 s loop): long enough apart to read as a glint, not a
+   conveyor. The first one starts 0.6 s after the drawing comes on screen;
+   it runs only while on screen (is-shimmering, the shimmer module).
    repo-css: designer-cant — mask-image (the band shows only on the lines)
    and @keyframes. In Webflow the mask URL is the drawing's asset URL. */
-.shimmer { position: absolute; inset: 0; background-image: linear-gradient(100deg, #ffffff00 28%, #ffffff 44%, #ffffff 56%, #ffffff00 72%); mix-blend-mode: plus-lighter; background-size: 300% 100%; background-position: 150% 0; background-repeat: no-repeat; -webkit-mask-image: url(/images/brand/office-drawing.svg); mask-image: url(/images/brand/office-drawing.svg); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; pointer-events: none; }
+.shimmer { position: absolute; inset: 0; background-image: linear-gradient(110deg, #ffffff00 38%, #ffffff40 45%, #ffffff 50%, #ffffff40 55%, #ffffff00 62%); mix-blend-mode: plus-lighter; background-size: 300% 100%; background-position: 150% 0; background-repeat: no-repeat; -webkit-mask-image: url(/images/brand/office-drawing.svg); mask-image: url(/images/brand/office-drawing.svg); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; pointer-events: none; }
 @keyframes shimmer-sweep {
   0% { background-position: 150% 0; animation-timing-function: cubic-bezier(0.64, 0.05, 0, 1); }
-  100% { background-position: -50% 0; }
+  40%, 100% { background-position: -50% 0; }
 }
-[data-shimmer].is-shimmering .shimmer { animation: shimmer-sweep 5s infinite; }
+[data-shimmer].is-shimmering .shimmer { animation: shimmer-sweep 6s 0.6s infinite; }
 @media (prefers-reduced-motion: reduce) { .shimmer { display: none; } }
 @media screen and (max-width: 991px) {
   .home-contact-text { grid-column: 1 / -1; margin-bottom: var(--_spacing---48); }

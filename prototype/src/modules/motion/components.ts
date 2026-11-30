@@ -267,7 +267,7 @@ export function initIconDraw(root: ParentNode = document) {
 }
 
 // Shimmer. [data-shimmer] on a drawing with a .shimmer layer inside: the
-// sweep (CSS keyframes: 5 s, repeating straight away) runs only while on screen
+// glint (CSS keyframes: 2.4 s across, 3.6 s still) runs only while on screen
 // (is-shimmering), so it costs nothing off screen. Reduced motion: none.
 export function initShimmer() {
   if (reducedMotion()) return;
