@@ -23,7 +23,7 @@
   <div class="sg-hero-inner">
     <p class="label-text">Design system · 04</p>
     <div class="sg-hero-row">
-      <h1 class="sg-hero-title" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>Motion &amp; interaction</span></span></h1>
+      <h1 class="sg-hero-title" data-reveal="chars">Motion &amp; interaction</h1>
       <div class="sg-hero-side">
         <p class="sg-hero-lede" data-reveal="blur" data-reveal-delay="0.2">Slow and architectural. Things settle rather than bounce, and every transition shares one curve. Each pattern below is live; the full sections at the end come from the motion studies.</p>
       </div>
@@ -126,6 +126,7 @@
         <dt>Trigger</dt><dd>Once, when 30% of the heading is on screen</dd>
         <dt>Animates</dt><dd>Each line from 110% below its mask to 0; 1.2s, 90ms between lines</dd>
         <dt>Setup</dt><dd>data-reveal="lines" on the heading. Each line is written in the markup: a span Line Mask holding a span Line Inner with data-line. Edit the words in the Designer; keep one Line Mask per line as it breaks on desktop.</dd>
+        <dt>Letters</dt><dd>For page titles (this page’s header): data-reveal="chars" on a heading of plain text. Each letter rises from behind its word’s edge, 0.9s each, the starts spread evenly over 0.3s across the whole title, so any title, long or short, lands in the same 1.2s as a line reveal. The script splits the letters in the browser, so the Designer keeps plain, editable text; screen readers read the words (aria-label).</dd>
         <dt>Reduced</dt><dd>The heading shows as it is</dd>
       </dl>
     </section>

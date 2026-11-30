@@ -10,7 +10,7 @@ import { initGridOverlay } from './modules/grid-overlay';
 import { initScrollTo } from './modules/motion/core';
 import { initChipGroups, initBioCards } from './modules/motion/ui';
 import { initPageTransition } from './modules/motion/transition';
-import { initLineReveal, initFadeUp, initUnveil, initCounters, initBlurIn, initRise, initGrow, initLineCard } from './modules/motion/reveal';
+import { initLineReveal, initCharReveal, initFadeUp, initUnveil, initCounters, initBlurIn, initRise, initGrow, initLineCard } from './modules/motion/reveal';
 import { initParallax, initBgShift, initNavHide, initScrollCue } from './modules/motion/scroll';
 import { initMenuMotion, initEra, initMarquee, initHoverDir, initFormDemo, initTilt, initExpand, initIconDraw } from './modules/motion/components';
 import { initArc } from './modules/motion/sections';
@@ -40,6 +40,7 @@ function boot() {
   run('page-transition', initPageTransition);
   run('leaf-shade', initLeafShade);
   run('line-reveal', () => initLineReveal());
+  run('char-reveal', () => initCharReveal());
   run('fade-up', () => initFadeUp());
   run('blur-in', () => initBlurIn());
   run('rise', () => initRise());

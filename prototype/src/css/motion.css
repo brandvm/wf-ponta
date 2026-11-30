@@ -277,3 +277,8 @@ html.is-loading [data-reveal="grow"] { clip-path: ellipse(10% 20% at 50% 100%); 
 .expertise-grid.is-on-grid > .expertise-col::before { left: 0; right: 0; }
 .expertise-grid.is-on-grid > .expertise-col + .expertise-col::after { left: 0; }
 .expertise-grid.is-on-grid .expertise-fill { left: 0; right: 0; }
+
+/* Letter reveal (data-reveal="chars"): the script wraps each word (Char
+   Word: one line, clips its letters' rise) and each letter (Char). */
+.char-word { display: inline-block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; white-space: nowrap; vertical-align: top; }
+.char { display: inline-block; }

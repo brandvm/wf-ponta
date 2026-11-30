@@ -1,5 +1,5 @@
 // Motion page helpers (style guide only; nothing here goes to Webflow).
-import { initLineReveal, initFadeUp, initUnveil, initCounters, initBlurIn, initRise, initGrow, initLineCard } from './motion/reveal';
+import { initLineReveal, initCharReveal, initFadeUp, initUnveil, initCounters, initBlurIn, initRise, initGrow, initLineCard } from './motion/reveal';
 import { initParallax } from './motion/scroll';
 import { initHoverDir, initTilt } from './motion/components';
 import { initLeafShade } from './leaf-shade';
@@ -53,7 +53,7 @@ export function initSgReplay() {
       const fresh = pristine.cloneNode(true) as HTMLElement;
       current.replaceWith(fresh);
       current = fresh;
-      [initLeafShade, initParallax, initHoverDir, initTilt, initLineReveal, initFadeUp, initBlurIn, initRise, initGrow, initUnveil, initLineCard, initCounters].forEach((init) => init(fresh));
+      [initLeafShade, initParallax, initHoverDir, initTilt, initLineReveal, initCharReveal, initFadeUp, initBlurIn, initRise, initGrow, initUnveil, initLineCard, initCounters].forEach((init) => init(fresh));
     });
   });
 }

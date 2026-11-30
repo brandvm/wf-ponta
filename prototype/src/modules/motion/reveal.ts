@@ -15,6 +15,41 @@ export function initLineReveal(root: ParentNode = document) {
   onEnter(els, (el) => gsap.to($$('[data-line]', el), { yPercent: 0, duration: 1.2, ease, stagger: 0.09, delay: wait() }), 0.3);
 }
 
+// Letter reveal. [data-reveal="chars"] on a heading of plain text: each
+// letter rises from behind its word's lower edge, one after another. The
+// stagger is a fixed amount spread across all the letters (0.3s), so a long
+// title takes the same 1.2s as a short one, the same as a line reveal.
+// The split happens here, in the browser, so the Designer keeps plain,
+// editable text; the heading keeps its words for screen readers
+// (aria-label) and the letters are hidden from them.
+export function initCharReveal(root: ParentNode = document) {
+  const els = within('[data-reveal="chars"]', root);
+  if (!els.length || reducedMotion()) return;
+  els.forEach((el) => {
+    if (el.dataset.split) return;
+    const text = el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    el.setAttribute('aria-label', text);
+    el.textContent = '';
+    text.split(' ').forEach((word, i) => {
+      if (i) el.append(' ');
+      const w = document.createElement('span');
+      w.className = 'char-word';
+      w.setAttribute('aria-hidden', 'true');
+      for (const ch of word) {
+        const c = document.createElement('span');
+        c.className = 'char';
+        c.dataset.char = '';
+        c.textContent = ch;
+        w.append(c);
+      }
+      el.append(w);
+    });
+    el.dataset.split = 'true';
+    gsap.set($$('[data-char]', el), { yPercent: 110 });
+  });
+  onEnter(els, (el) => gsap.to($$('[data-char]', el), { yPercent: 0, duration: 0.9, ease, stagger: { amount: 0.3 }, delay: wait() }), 0.3);
+}
+
 // Fade-up. [data-reveal="up"]: the element rises 16px and fades in.
 // [data-reveal="stagger"]: its children do, one after another.
 export function initFadeUp(root: ParentNode = document) {
