@@ -1,7 +1,7 @@
 {
-  "name": "wf-template",
+  "name": "wf-ponta",
   "private": true,
-  "license": "MIT-0",
+  "license": "UNLICENSED",
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {
@@ -10,8 +10,6 @@
     "test": "pnpm build && playwright test && node --test tests/new-project.check.mjs tests/update-skills.check.mjs tests/loader.check.mjs tests/launch-checks.check.mjs tests/progress.check.mjs",
     "new-project": "node scripts/new-project.mjs",
     "update-skills": "node scripts/update-skills.mjs",
-    "harvest": "node scripts/harvest.mjs",
-    "clients": "node scripts/clients.mjs",
     "phosphor": "node scripts/phosphor.mjs",
     "progress": "node scripts/progress.mjs",
     "wf:compare": "node .claude/skills/webflow-build/scripts/compare.mjs",

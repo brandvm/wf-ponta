@@ -1,0 +1,13 @@
+{
+  "prototypeUrl": "http://127.0.0.1:5422",
+  "stagingUrl": "https://wf-ponta.webflow.io",
+  "repoDir": ".",
+  "bundlePattern": "brandvm\\.github\\.io/wf-ponta/(index\\.js|styles\\.css)",
+  "widths": [
+    [1440, 900],
+    [820, 1180],
+    [667, 375],
+    [390, 844]
+  ],
+  "pages": ["/"]
+}

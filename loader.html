@@ -1,6 +1,6 @@
 <!-- ============================================================
 Custom-code loading — three pieces, pasted into three different places
-in Webflow (piece 2 is two Embeds, 2a and 2b). Replace ORG and REPO (all occurrences, pieces 1 and 2). The release
+in Webflow (piece 2 is two Embeds, 2a and 2b). ORG and REPO are filled in (brandvm/wf-ponta). The release
 version lives in ONE place: RELEASE in piece 1.
 
   prod        = pinned jsDelivr tag (immutable)
@@ -37,8 +37,8 @@ published.
 <script>
   (function () {
     var RELEASE = null; // the release tag, e.g. "1.0.0" — the only version string
-    var OWNER = "ORG"; // the GitHub org or user that owns this repo
-    var SITE = "REPO"; // this repo's name
+    var OWNER = "brandvm"; // the GitHub org or user that owns this repo
+    var SITE = "wf-ponta"; // this repo's name
     var STAG = "https://" + OWNER + ".github.io/" + SITE + "/";
     // *.canvas.webflow.com is the Designer's custom-code preview: it runs
     // the staging bundle like webflow.io.
@@ -155,7 +155,7 @@ published.
 <link
   id="wfc-css"
   rel="stylesheet"
-  href="https://ORG.github.io/REPO/styles.css?v=1"
+  href="https://brandvm.github.io/wf-ponta/styles.css?v=1"
 />
 
 <!-- ============================================================
