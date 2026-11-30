@@ -37,7 +37,7 @@
 .home-eras-hint { grid-column: 10 / -1; padding-bottom: var(--_spacing---8); }
 /* The track: one screen per era; the stage sticks for its whole length. */
 .home-eras-track { position: relative; height: 400vh; }
-.home-eras-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; flex-direction: column; justify-content: center; gap: var(--_spacing---40); }
+.home-eras-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; box-sizing: border-box; padding-top: var(--_spacing---48); flex-direction: column; justify-content: flex-start; gap: var(--_spacing---40); }
 .home-eras-grid { display: grid; height: 38.75em; align-items: stretch; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: var(--_layout---grid--gap); border-top: 1px solid var(--_colors---navy-tint--navy-10); }
 .home-eras-index { grid-column: 1 / span 2; grid-row: 1; margin-top: var(--_spacing---64); }
 /* Figma: 14 px, 22 px apart; the line runs from the first dot to the last. */
@@ -52,7 +52,8 @@
    the next era's title sits at the same place below the active one. */
 .home-era { display: flex; height: 23.25em; flex-direction: column; align-items: flex-start; }
 .home-era-label { display: flex; align-items: center; gap: calc(var(--_spacing---10) / 0.75); margin-bottom: calc(var(--_spacing---48) / 0.75); }
-.home-era-label .era-dot { background-color: var(--_colors---brand--navy); box-shadow: 0 0 0 0.1875em var(--_colors---brand--cream), 0 0 0 0.25em var(--_colors---brand--navy); }
+.home-era-label .era-dot { width: 1em; height: 1em; border: 1px solid var(--_colors---brand--navy); background-color: var(--_colors---brand--navy); box-shadow: inset 0 0 0 0.1667em var(--_colors---brand--cream); }
+/* The ring is inside the 12 px dot (as in Figma): the text column clips anything outside it. */
 /* Gaps sit on the small text, divided by its size (em on the 72px title
    would scale with it). */
 .home-era-subtitle { margin-top: calc(var(--_spacing---40) / 1.125); }
