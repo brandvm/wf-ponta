@@ -1,0 +1,17 @@
+<!-- G | Grid: a layout grid over the whole page (12 columns; 8 on tablet,
+     4 on mobile), lined up with
+     S Wrapper (the section's side padding, then the 75em container), with
+     Layout/Grid Gap (1.25em = 20px at the 16px base) between columns, and
+     the edges of the 1440 design frame (90em, centred) as dashed lines.
+     A design aid: it never takes clicks. Shift + G shows or hides it; the
+     choice is remembered per browser. data-grid-overlay="on" shows it by
+     default (the prototype); in Webflow leave the value empty, so visitors
+     never see it unless they press Shift + G. -->
+  <div class="g-grid-w" data-grid-overlay="on" aria-hidden="true">
+    <div class="g-grid-frame"></div>
+    <div class="g-grid">
+      <div class="g-grid-col"></div><div class="g-grid-col"></div><div class="g-grid-col"></div><div class="g-grid-col"></div>
+      <div class="g-grid-col"></div><div class="g-grid-col"></div><div class="g-grid-col"></div><div class="g-grid-col"></div>
+      <div class="g-grid-col"></div><div class="g-grid-col"></div><div class="g-grid-col"></div><div class="g-grid-col"></div>
+    </div>
+  </div>

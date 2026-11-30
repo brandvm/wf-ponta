@@ -1,0 +1,11 @@
+/* PROTOTYPE-ONLY: /design/variables' own layout. Everything else is kit. */
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--w-bg-app); color: var(--w-text-1); font-family: var(--w-font); }
+.vr-shell { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 100dvh; }
+.vr-head { display: flex; align-items: center; gap: var(--w-s-16, 16px); padding: var(--w-s-16, 16px) var(--w-s-24, 24px); border-bottom: 1px solid var(--w-sep); }
+.vr-head > div { flex: 1; min-width: 0; }
+.vr-title { font-size: 18px; font-weight: 600; }
+.vr-note { margin: 4px 0 0; color: var(--w-text-2); font-size: 13px; }
+.vr-status { font-size: 12px; color: var(--w-text-2); white-space: nowrap; }
+.vr-status[data-status="error"] { color: var(--w-danger, #d33); }
+.vr-main { min-height: 0; padding: var(--w-s-16, 16px) var(--w-s-24, 24px) var(--w-s-24, 24px); overflow: auto; }

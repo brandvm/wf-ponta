@@ -1,0 +1,36 @@
+<!-- Sg Top: the design-reference nav on every /design/style-guide/* page.
+     Built from the site's own nav (G | Nav: glass pill, logo centred, same
+     classes), held at a fixed 16px base so its links stay 12px at every
+     width. Style-guide pages on the left, Motion on the right, and the
+     tools built on kit under one menu, "Weftly Tools" (Variables, Canvas).
+     Webflow marks the current page link (w--current); the sg-tabs module
+     does it here, and sg-tools opens the menu. -->
+<div class="g-nav-w sg-top">
+  <nav class="g-nav" aria-label="Design reference" data-sg-tabs>
+    <div class="nav-group">
+      <a class="nav-link" href="/design/style-guide">Foundations<span class="nav-link-line"></span></a>
+      <a class="nav-link" href="/design/style-guide/components">Components<span class="nav-link-line"></span></a>
+    </div>
+    <a class="nav-logo" href="/design/style-guide" aria-label="Ponta design system, foundations">
+      <img class="logo" src="/images/brand/logo.svg" width="116" height="60" alt="">
+    </a>
+    <div class="nav-group is-right">
+      <a class="nav-link" href="/design/style-guide/motion">Motion<span class="nav-link-line"></span></a>
+      <div class="sg-tools" data-sg-tools>
+        <button class="nav-link sg-tools-toggle" type="button" aria-expanded="false" aria-controls="sg-tools-menu" data-sg-tools-toggle>
+          <span class="sg-tools-brand">Weftly&nbsp;</span>Tools <i class="icon-glyph ph ph-caret-down sg-tools-caret" aria-hidden="true">&nbsp;</i><span class="nav-link-line"></span>
+        </button>
+        <div class="sg-tools-menu" id="sg-tools-menu" data-sg-tools-menu hidden>
+          <a class="sg-tools-item" href="/design/variables">
+            <span class="sg-tools-title">Variables</span>
+            <span class="sg-tools-text">Every variable as Webflow will hold it. Edit here; the prototype follows.</span>
+          </a>
+          <a class="sg-tools-item" href="/design/canvas">
+            <span class="sg-tools-title">Canvas</span>
+            <span class="sg-tools-text">Every page at desktop, tablet and mobile, live, with Inspect.</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>

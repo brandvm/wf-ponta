@@ -1,0 +1,580 @@
+/* GENERATED from design/variables.json by scripts/gen-variables.mjs — do not edit.
+   Edit the variables in /design/variables or in design/variables.json. */
+:root {
+  /* Colors */
+  --_colors---brand--navy: #182E50;
+  --_colors---brand--navy-600: #2B425A;
+  --_colors---brand--cream: #F3F2ED;
+  --_colors---brand--white: #FFFFFF;
+  --_colors---brand--navy-200: #A5AEB7;
+  --_colors---navy-tint--navy-10: #182E501A;
+  --_colors---navy-tint--navy-20: #182E5033;
+  --_colors---navy-tint--navy-45: #182E5073;
+  --_colors---cream-tint--cream-10: #F3F2ED1A;
+  --_colors---cream-tint--cream-20: #F3F2ED33;
+  --_colors---cream-tint--cream-30: #F3F2ED4D;
+  --_colors---white-tint--white-10: #FFFFFF1A;
+  --_colors---white-tint--white-20: #FFFFFF33;
+  /* Colors Semantic */
+  --_colors-semantic---background--page: var(--_colors---brand--cream);
+  --_colors-semantic---background--surface: var(--_colors---brand--white);
+  --_colors-semantic---text--primary: var(--_colors---brand--navy);
+  --_colors-semantic---text--secondary: var(--_colors---brand--navy-600);
+  --_colors-semantic---text--muted: var(--_colors---brand--navy-200);
+  --_colors-semantic---border--subtle: var(--_colors---navy-tint--navy-10);
+  --_colors-semantic---button--background: var(--_colors---brand--navy);
+  --_colors-semantic---button--text: var(--_colors---brand--cream);
+  --_colors-semantic---button--background-hover: var(--_colors---brand--navy-600);
+  --_colors-semantic---button--outline: var(--_colors---navy-tint--navy-20);
+  --_colors-semantic---form--focus: var(--_colors---brand--navy);
+  --_colors-semantic---link--hover: var(--_colors---brand--navy-600);
+  /* Typography Scale */
+  --_typography-scale---family--base: "Inter", system-ui, sans-serif;
+  --_typography-scale---family--serif: "Instrument Serif", Georgia, serif;
+  --_typography-scale---weight--light: 300;
+  --_typography-scale---weight--regular: 400;
+  --_typography-scale---weight--medium: 500;
+  --_typography-scale---weight--semibold: 600;
+  --_typography-scale---size--220: 13.75em;
+  --_typography-scale---size--160: 10em;
+  --_typography-scale---size--96: 6em;
+  --_typography-scale---size--80: 5em;
+  --_typography-scale---size--72: 4.5em;
+  --_typography-scale---size--60: 3.75em;
+  --_typography-scale---size--56: 3.5em;
+  --_typography-scale---size--44: 2.75em;
+  --_typography-scale---size--40: 2.5em;
+  --_typography-scale---size--34: 2.125em;
+  --_typography-scale---size--28: 1.75em;
+  --_typography-scale---size--24: 1.5em;
+  --_typography-scale---size--22: 1.375em;
+  --_typography-scale---size--18: 1.125em;
+  --_typography-scale---size--17: 1.0625em;
+  --_typography-scale---size--16: 1em;
+  --_typography-scale---size--15: 0.9375em;
+  --_typography-scale---size--14: 0.875em;
+  --_typography-scale---size--12: 0.75em;
+  --_typography-scale---size--11: 0.6875em;
+  --_typography-scale---size--10: 0.625em;
+  --_typography-scale---line-height--100: 1;
+  --_typography-scale---line-height--105: 1.05;
+  --_typography-scale---line-height--110: 1.1;
+  --_typography-scale---line-height--120: 1.2;
+  --_typography-scale---line-height--130: 1.3;
+  --_typography-scale---line-height--150: 1.5;
+  --_typography-scale---line-height--155: 1.55;
+  --_typography-scale---line-height--160: 1.6;
+  --_typography-scale---line-height--165: 1.65;
+  --_typography-scale---letter-spacing--tightest: -0.04em;
+  --_typography-scale---letter-spacing--tighter: -0.025em;
+  --_typography-scale---letter-spacing--tight: -0.015em;
+  --_typography-scale---letter-spacing--snug: -0.01em;
+  --_typography-scale---letter-spacing--normal: 0em;
+  --_typography-scale---letter-spacing--wide: 0.04em;
+  --_typography-scale---letter-spacing--widest: 0.18em;
+  /* Typography Role */
+  --_typography-role---family--display: var(--_typography-scale---family--serif);
+  --_typography-role---size--display: var(--_typography-scale---size--220);
+  --_typography-role---weight--display: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--display: var(--_typography-scale---line-height--100);
+  --_typography-role---letter-spacing--display: var(--_typography-scale---letter-spacing--tightest);
+  --_typography-role---family--h1: var(--_typography-scale---family--serif);
+  --_typography-role---size--h1: var(--_typography-scale---size--80);
+  --_typography-role---weight--h1: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--h1: var(--_typography-scale---line-height--100);
+  --_typography-role---letter-spacing--h1: var(--_typography-scale---letter-spacing--tighter);
+  --_typography-role---family--h2: var(--_typography-scale---family--serif);
+  --_typography-role---size--h2: var(--_typography-scale---size--72);
+  --_typography-role---weight--h2: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--h2: var(--_typography-scale---line-height--105);
+  --_typography-role---letter-spacing--h2: var(--_typography-scale---letter-spacing--tight);
+  --_typography-role---family--h3: var(--_typography-scale---family--serif);
+  --_typography-role---size--h3: var(--_typography-scale---size--56);
+  --_typography-role---weight--h3: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--h3: var(--_typography-scale---line-height--105);
+  --_typography-role---letter-spacing--h3: var(--_typography-scale---letter-spacing--snug);
+  --_typography-role---family--h4: var(--_typography-scale---family--serif);
+  --_typography-role---size--h4: var(--_typography-scale---size--40);
+  --_typography-role---weight--h4: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--h4: var(--_typography-scale---line-height--110);
+  --_typography-role---letter-spacing--h4: var(--_typography-scale---letter-spacing--normal);
+  --_typography-role---family--h5: var(--_typography-scale---family--serif);
+  --_typography-role---size--h5: var(--_typography-scale---size--28);
+  --_typography-role---weight--h5: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--h5: var(--_typography-scale---line-height--120);
+  --_typography-role---letter-spacing--h5: var(--_typography-scale---letter-spacing--normal);
+  --_typography-role---family--h6: var(--_typography-scale---family--base);
+  --_typography-role---size--h6: var(--_typography-scale---size--18);
+  --_typography-role---weight--h6: var(--_typography-scale---weight--semibold);
+  --_typography-role---line-height--h6: var(--_typography-scale---line-height--130);
+  --_typography-role---letter-spacing--h6: var(--_typography-scale---letter-spacing--snug);
+  --_typography-role---family--body-large: var(--_typography-scale---family--base);
+  --_typography-role---size--body-large: var(--_typography-scale---size--17);
+  --_typography-role---weight--body-large: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--body-large: var(--_typography-scale---line-height--160);
+  --_typography-role---letter-spacing--body-large: var(--_typography-scale---letter-spacing--normal);
+  --_typography-role---family--body: var(--_typography-scale---family--base);
+  --_typography-role---size--body: var(--_typography-scale---size--15);
+  --_typography-role---weight--body: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--body: var(--_typography-scale---line-height--155);
+  --_typography-role---letter-spacing--body: var(--_typography-scale---letter-spacing--normal);
+  --_typography-role---family--body-small: var(--_typography-scale---family--base);
+  --_typography-role---size--body-small: var(--_typography-scale---size--14);
+  --_typography-role---weight--body-small: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--body-small: var(--_typography-scale---line-height--150);
+  --_typography-role---letter-spacing--body-small: var(--_typography-scale---letter-spacing--normal);
+  --_typography-role---family--legal: var(--_typography-scale---family--base);
+  --_typography-role---size--legal: var(--_typography-scale---size--10);
+  --_typography-role---weight--legal: var(--_typography-scale---weight--regular);
+  --_typography-role---line-height--legal: var(--_typography-scale---line-height--165);
+  --_typography-role---letter-spacing--legal: var(--_typography-scale---letter-spacing--normal);
+  --_typography-role---family--link: var(--_typography-scale---family--base);
+  --_typography-role---size--link: var(--_typography-scale---size--14);
+  --_typography-role---weight--link: var(--_typography-scale---weight--semibold);
+  --_typography-role---line-height--link: var(--_typography-scale---line-height--130);
+  --_typography-role---letter-spacing--link: var(--_typography-scale---letter-spacing--normal);
+  --_typography-role---family--button: var(--_typography-scale---family--base);
+  --_typography-role---size--button: var(--_typography-scale---size--12);
+  --_typography-role---weight--button: var(--_typography-scale---weight--medium);
+  --_typography-role---line-height--button: var(--_typography-scale---line-height--120);
+  --_typography-role---letter-spacing--button: var(--_typography-scale---letter-spacing--wide);
+  --_typography-role---family--label: var(--_typography-scale---family--base);
+  --_typography-role---size--label: var(--_typography-scale---size--12);
+  --_typography-role---weight--label: var(--_typography-scale---weight--medium);
+  --_typography-role---line-height--label: var(--_typography-scale---line-height--120);
+  --_typography-role---letter-spacing--label: var(--_typography-scale---letter-spacing--widest);
+  /* Layout */
+  --_layout---section--padding-v: 6.25em;
+  --_layout---section--padding-h: 7.5em;
+  --_layout---container--max-width: 75em;
+  --_layout---content--gap: 2em;
+  --_layout---grid--gap: 1.25em;
+  --_layout---nav--height: 3.9375em;
+  --_layout---nav--top: 1.75em;
+  --_layout---button--height: 2.8125em;
+  /* Spacing */
+  --_spacing---2: 0.125em;
+  --_spacing---4: 0.25em;
+  --_spacing---6: 0.375em;
+  --_spacing---8: 0.5em;
+  --_spacing---10: 0.625em;
+  --_spacing---12: 0.75em;
+  --_spacing---14: 0.875em;
+  --_spacing---16: 1em;
+  --_spacing---18: 1.125em;
+  --_spacing---20: 1.25em;
+  --_spacing---22: 1.375em;
+  --_spacing---24: 1.5em;
+  --_spacing---26: 1.625em;
+  --_spacing---28: 1.75em;
+  --_spacing---30: 1.875em;
+  --_spacing---32: 2em;
+  --_spacing---36: 2.25em;
+  --_spacing---40: 2.5em;
+  --_spacing---48: 3em;
+  --_spacing---56: 3.5em;
+  --_spacing---64: 4em;
+  --_spacing---100: 6.25em;
+  /* Radius */
+  --_radius---4: 0.25em;
+  --_radius---8: 0.5em;
+  --_radius---10: 0.625em;
+  --_radius---16: 1em;
+  --_radius---20: 1.25em;
+  --_radius---32: 2em;
+  --_radius---pill: 999em;
+}
+@media screen and (max-width: 991px) {
+  :root, body {
+    /* Typography Role · Tablet */
+    --_typography-role---family--display: var(--_typography-scale---family--serif);
+    --_typography-role---size--display: var(--_typography-scale---size--160);
+    --_typography-role---weight--display: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--display: var(--_typography-scale---line-height--100);
+    --_typography-role---letter-spacing--display: var(--_typography-scale---letter-spacing--tightest);
+    --_typography-role---family--h1: var(--_typography-scale---family--serif);
+    --_typography-role---size--h1: var(--_typography-scale---size--60);
+    --_typography-role---weight--h1: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h1: var(--_typography-scale---line-height--100);
+    --_typography-role---letter-spacing--h1: var(--_typography-scale---letter-spacing--tighter);
+    --_typography-role---family--h2: var(--_typography-scale---family--serif);
+    --_typography-role---size--h2: var(--_typography-scale---size--56);
+    --_typography-role---weight--h2: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h2: var(--_typography-scale---line-height--105);
+    --_typography-role---letter-spacing--h2: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---family--h3: var(--_typography-scale---family--serif);
+    --_typography-role---size--h3: var(--_typography-scale---size--44);
+    --_typography-role---weight--h3: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h3: var(--_typography-scale---line-height--105);
+    --_typography-role---letter-spacing--h3: var(--_typography-scale---letter-spacing--snug);
+    --_typography-role---family--h4: var(--_typography-scale---family--serif);
+    --_typography-role---size--h4: var(--_typography-scale---size--34);
+    --_typography-role---weight--h4: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h4: var(--_typography-scale---line-height--110);
+    --_typography-role---letter-spacing--h4: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--h5: var(--_typography-scale---family--serif);
+    --_typography-role---size--h5: var(--_typography-scale---size--24);
+    --_typography-role---weight--h5: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h5: var(--_typography-scale---line-height--120);
+    --_typography-role---letter-spacing--h5: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--h6: var(--_typography-scale---family--base);
+    --_typography-role---size--h6: var(--_typography-scale---size--18);
+    --_typography-role---weight--h6: var(--_typography-scale---weight--semibold);
+    --_typography-role---line-height--h6: var(--_typography-scale---line-height--130);
+    --_typography-role---letter-spacing--h6: var(--_typography-scale---letter-spacing--snug);
+    --_typography-role---family--body-large: var(--_typography-scale---family--base);
+    --_typography-role---size--body-large: var(--_typography-scale---size--17);
+    --_typography-role---weight--body-large: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--body-large: var(--_typography-scale---line-height--160);
+    --_typography-role---letter-spacing--body-large: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--body: var(--_typography-scale---family--base);
+    --_typography-role---size--body: var(--_typography-scale---size--15);
+    --_typography-role---weight--body: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--body: var(--_typography-scale---line-height--155);
+    --_typography-role---letter-spacing--body: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--body-small: var(--_typography-scale---family--base);
+    --_typography-role---size--body-small: var(--_typography-scale---size--14);
+    --_typography-role---weight--body-small: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--body-small: var(--_typography-scale---line-height--150);
+    --_typography-role---letter-spacing--body-small: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--legal: var(--_typography-scale---family--base);
+    --_typography-role---size--legal: var(--_typography-scale---size--10);
+    --_typography-role---weight--legal: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--legal: var(--_typography-scale---line-height--165);
+    --_typography-role---letter-spacing--legal: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--link: var(--_typography-scale---family--base);
+    --_typography-role---size--link: var(--_typography-scale---size--14);
+    --_typography-role---weight--link: var(--_typography-scale---weight--semibold);
+    --_typography-role---line-height--link: var(--_typography-scale---line-height--130);
+    --_typography-role---letter-spacing--link: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--button: var(--_typography-scale---family--base);
+    --_typography-role---size--button: var(--_typography-scale---size--12);
+    --_typography-role---weight--button: var(--_typography-scale---weight--medium);
+    --_typography-role---line-height--button: var(--_typography-scale---line-height--120);
+    --_typography-role---letter-spacing--button: var(--_typography-scale---letter-spacing--wide);
+    --_typography-role---family--label: var(--_typography-scale---family--base);
+    --_typography-role---size--label: var(--_typography-scale---size--11);
+    --_typography-role---weight--label: var(--_typography-scale---weight--medium);
+    --_typography-role---line-height--label: var(--_typography-scale---line-height--120);
+    --_typography-role---letter-spacing--label: var(--_typography-scale---letter-spacing--widest);
+    /* Layout · Tablet */
+    --_layout---section--padding-v: 5em;
+    --_layout---section--padding-h: 2.5em;
+    --_layout---container--max-width: 75em;
+    --_layout---content--gap: 2em;
+    --_layout---grid--gap: 1.25em;
+    --_layout---nav--height: 3.9375em;
+    --_layout---nav--top: 1.75em;
+    --_layout---button--height: 2.8125em;
+  }
+}
+@media screen and (max-width: 767px) {
+  :root, body {
+    /* Typography Role · Mobile Landscape */
+    --_typography-role---family--display: var(--_typography-scale---family--serif);
+    --_typography-role---size--display: var(--_typography-scale---size--96);
+    --_typography-role---weight--display: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--display: var(--_typography-scale---line-height--100);
+    --_typography-role---letter-spacing--display: var(--_typography-scale---letter-spacing--tightest);
+    --_typography-role---family--h1: var(--_typography-scale---family--serif);
+    --_typography-role---size--h1: var(--_typography-scale---size--44);
+    --_typography-role---weight--h1: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h1: var(--_typography-scale---line-height--100);
+    --_typography-role---letter-spacing--h1: var(--_typography-scale---letter-spacing--tighter);
+    --_typography-role---family--h2: var(--_typography-scale---family--serif);
+    --_typography-role---size--h2: var(--_typography-scale---size--40);
+    --_typography-role---weight--h2: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h2: var(--_typography-scale---line-height--105);
+    --_typography-role---letter-spacing--h2: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---family--h3: var(--_typography-scale---family--serif);
+    --_typography-role---size--h3: var(--_typography-scale---size--34);
+    --_typography-role---weight--h3: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h3: var(--_typography-scale---line-height--105);
+    --_typography-role---letter-spacing--h3: var(--_typography-scale---letter-spacing--snug);
+    --_typography-role---family--h4: var(--_typography-scale---family--serif);
+    --_typography-role---size--h4: var(--_typography-scale---size--28);
+    --_typography-role---weight--h4: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h4: var(--_typography-scale---line-height--110);
+    --_typography-role---letter-spacing--h4: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--h5: var(--_typography-scale---family--serif);
+    --_typography-role---size--h5: var(--_typography-scale---size--22);
+    --_typography-role---weight--h5: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h5: var(--_typography-scale---line-height--120);
+    --_typography-role---letter-spacing--h5: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--h6: var(--_typography-scale---family--base);
+    --_typography-role---size--h6: var(--_typography-scale---size--16);
+    --_typography-role---weight--h6: var(--_typography-scale---weight--semibold);
+    --_typography-role---line-height--h6: var(--_typography-scale---line-height--130);
+    --_typography-role---letter-spacing--h6: var(--_typography-scale---letter-spacing--snug);
+    --_typography-role---family--body-large: var(--_typography-scale---family--base);
+    --_typography-role---size--body-large: var(--_typography-scale---size--16);
+    --_typography-role---weight--body-large: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--body-large: var(--_typography-scale---line-height--160);
+    --_typography-role---letter-spacing--body-large: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--body: var(--_typography-scale---family--base);
+    --_typography-role---size--body: var(--_typography-scale---size--15);
+    --_typography-role---weight--body: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--body: var(--_typography-scale---line-height--155);
+    --_typography-role---letter-spacing--body: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--body-small: var(--_typography-scale---family--base);
+    --_typography-role---size--body-small: var(--_typography-scale---size--14);
+    --_typography-role---weight--body-small: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--body-small: var(--_typography-scale---line-height--150);
+    --_typography-role---letter-spacing--body-small: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--legal: var(--_typography-scale---family--base);
+    --_typography-role---size--legal: var(--_typography-scale---size--10);
+    --_typography-role---weight--legal: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--legal: var(--_typography-scale---line-height--165);
+    --_typography-role---letter-spacing--legal: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--link: var(--_typography-scale---family--base);
+    --_typography-role---size--link: var(--_typography-scale---size--14);
+    --_typography-role---weight--link: var(--_typography-scale---weight--semibold);
+    --_typography-role---line-height--link: var(--_typography-scale---line-height--130);
+    --_typography-role---letter-spacing--link: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--button: var(--_typography-scale---family--base);
+    --_typography-role---size--button: var(--_typography-scale---size--12);
+    --_typography-role---weight--button: var(--_typography-scale---weight--medium);
+    --_typography-role---line-height--button: var(--_typography-scale---line-height--120);
+    --_typography-role---letter-spacing--button: var(--_typography-scale---letter-spacing--wide);
+    --_typography-role---family--label: var(--_typography-scale---family--base);
+    --_typography-role---size--label: var(--_typography-scale---size--11);
+    --_typography-role---weight--label: var(--_typography-scale---weight--medium);
+    --_typography-role---line-height--label: var(--_typography-scale---line-height--120);
+    --_typography-role---letter-spacing--label: var(--_typography-scale---letter-spacing--widest);
+    /* Layout · Mobile Landscape */
+    --_layout---section--padding-v: 4em;
+    --_layout---section--padding-h: 1.5em;
+    --_layout---container--max-width: 75em;
+    --_layout---content--gap: 2em;
+    --_layout---grid--gap: 1.25em;
+    --_layout---nav--height: 3.5em;
+    --_layout---nav--top: 0em;
+    --_layout---button--height: 2.8125em;
+  }
+}
+@media screen and (max-width: 479px) {
+  :root, body {
+    /* Typography Role · Mobile */
+    --_typography-role---family--display: var(--_typography-scale---family--serif);
+    --_typography-role---size--display: var(--_typography-scale---size--96);
+    --_typography-role---weight--display: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--display: var(--_typography-scale---line-height--100);
+    --_typography-role---letter-spacing--display: var(--_typography-scale---letter-spacing--tightest);
+    --_typography-role---family--h1: var(--_typography-scale---family--serif);
+    --_typography-role---size--h1: var(--_typography-scale---size--44);
+    --_typography-role---weight--h1: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h1: var(--_typography-scale---line-height--100);
+    --_typography-role---letter-spacing--h1: var(--_typography-scale---letter-spacing--tighter);
+    --_typography-role---family--h2: var(--_typography-scale---family--serif);
+    --_typography-role---size--h2: var(--_typography-scale---size--40);
+    --_typography-role---weight--h2: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h2: var(--_typography-scale---line-height--105);
+    --_typography-role---letter-spacing--h2: var(--_typography-scale---letter-spacing--tight);
+    --_typography-role---family--h3: var(--_typography-scale---family--serif);
+    --_typography-role---size--h3: var(--_typography-scale---size--34);
+    --_typography-role---weight--h3: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h3: var(--_typography-scale---line-height--105);
+    --_typography-role---letter-spacing--h3: var(--_typography-scale---letter-spacing--snug);
+    --_typography-role---family--h4: var(--_typography-scale---family--serif);
+    --_typography-role---size--h4: var(--_typography-scale---size--28);
+    --_typography-role---weight--h4: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h4: var(--_typography-scale---line-height--110);
+    --_typography-role---letter-spacing--h4: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--h5: var(--_typography-scale---family--serif);
+    --_typography-role---size--h5: var(--_typography-scale---size--22);
+    --_typography-role---weight--h5: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--h5: var(--_typography-scale---line-height--120);
+    --_typography-role---letter-spacing--h5: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--h6: var(--_typography-scale---family--base);
+    --_typography-role---size--h6: var(--_typography-scale---size--16);
+    --_typography-role---weight--h6: var(--_typography-scale---weight--semibold);
+    --_typography-role---line-height--h6: var(--_typography-scale---line-height--130);
+    --_typography-role---letter-spacing--h6: var(--_typography-scale---letter-spacing--snug);
+    --_typography-role---family--body-large: var(--_typography-scale---family--base);
+    --_typography-role---size--body-large: var(--_typography-scale---size--16);
+    --_typography-role---weight--body-large: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--body-large: var(--_typography-scale---line-height--160);
+    --_typography-role---letter-spacing--body-large: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--body: var(--_typography-scale---family--base);
+    --_typography-role---size--body: var(--_typography-scale---size--15);
+    --_typography-role---weight--body: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--body: var(--_typography-scale---line-height--155);
+    --_typography-role---letter-spacing--body: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--body-small: var(--_typography-scale---family--base);
+    --_typography-role---size--body-small: var(--_typography-scale---size--14);
+    --_typography-role---weight--body-small: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--body-small: var(--_typography-scale---line-height--150);
+    --_typography-role---letter-spacing--body-small: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--legal: var(--_typography-scale---family--base);
+    --_typography-role---size--legal: var(--_typography-scale---size--10);
+    --_typography-role---weight--legal: var(--_typography-scale---weight--regular);
+    --_typography-role---line-height--legal: var(--_typography-scale---line-height--165);
+    --_typography-role---letter-spacing--legal: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--link: var(--_typography-scale---family--base);
+    --_typography-role---size--link: var(--_typography-scale---size--14);
+    --_typography-role---weight--link: var(--_typography-scale---weight--semibold);
+    --_typography-role---line-height--link: var(--_typography-scale---line-height--130);
+    --_typography-role---letter-spacing--link: var(--_typography-scale---letter-spacing--normal);
+    --_typography-role---family--button: var(--_typography-scale---family--base);
+    --_typography-role---size--button: var(--_typography-scale---size--12);
+    --_typography-role---weight--button: var(--_typography-scale---weight--medium);
+    --_typography-role---line-height--button: var(--_typography-scale---line-height--120);
+    --_typography-role---letter-spacing--button: var(--_typography-scale---letter-spacing--wide);
+    --_typography-role---family--label: var(--_typography-scale---family--base);
+    --_typography-role---size--label: var(--_typography-scale---size--11);
+    --_typography-role---weight--label: var(--_typography-scale---weight--medium);
+    --_typography-role---line-height--label: var(--_typography-scale---line-height--120);
+    --_typography-role---letter-spacing--label: var(--_typography-scale---letter-spacing--widest);
+    /* Layout · Mobile */
+    --_layout---section--padding-v: 4em;
+    --_layout---section--padding-h: 1.25em;
+    --_layout---container--max-width: 75em;
+    --_layout---content--gap: 2em;
+    --_layout---grid--gap: 1.25em;
+    --_layout---nav--height: 3.5em;
+    --_layout---nav--top: 0em;
+    --_layout---button--height: 2.8125em;
+  }
+}
+/* Colors Semantic · Base */
+.contact-card {
+  --_colors-semantic---background--page: var(--_colors---brand--cream);
+  --_colors-semantic---background--surface: var(--_colors---brand--white);
+  --_colors-semantic---text--primary: var(--_colors---brand--navy);
+  --_colors-semantic---text--secondary: var(--_colors---brand--navy-600);
+  --_colors-semantic---text--muted: var(--_colors---brand--navy-200);
+  --_colors-semantic---border--subtle: var(--_colors---navy-tint--navy-10);
+  --_colors-semantic---button--background: var(--_colors---brand--navy);
+  --_colors-semantic---button--text: var(--_colors---brand--cream);
+  --_colors-semantic---button--background-hover: var(--_colors---brand--navy-600);
+  --_colors-semantic---button--outline: var(--_colors---navy-tint--navy-20);
+  --_colors-semantic---form--focus: var(--_colors---brand--navy);
+  --_colors-semantic---link--hover: var(--_colors---brand--navy-600);
+}
+/* Colors Semantic · Dark */
+.section.is-dark, .g-footer-w {
+  --_colors-semantic---background--page: var(--_colors---brand--navy);
+  --_colors-semantic---background--surface: var(--_colors---cream-tint--cream-10);
+  --_colors-semantic---text--primary: var(--_colors---brand--cream);
+  --_colors-semantic---text--secondary: var(--_colors---brand--navy-200);
+  --_colors-semantic---text--muted: var(--_colors---brand--navy-200);
+  --_colors-semantic---border--subtle: var(--_colors---cream-tint--cream-10);
+  --_colors-semantic---button--background: var(--_colors---brand--cream);
+  --_colors-semantic---button--text: var(--_colors---brand--navy);
+  --_colors-semantic---button--background-hover: var(--_colors---brand--white);
+  --_colors-semantic---button--outline: var(--_colors---cream-tint--cream-30);
+  --_colors-semantic---form--focus: var(--_colors---brand--cream);
+  --_colors-semantic---link--hover: var(--_colors---brand--white);
+}
+/* Typography Styles · Base */
+body, .body-m {
+  --_typography-styles---family: var(--_typography-role---family--body);
+  --_typography-styles---size: var(--_typography-role---size--body);
+  --_typography-styles---weight: var(--_typography-role---weight--body);
+  --_typography-styles---line-height: var(--_typography-role---line-height--body);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--body);
+}
+/* Typography Styles · Display */
+.d0 {
+  --_typography-styles---family: var(--_typography-role---family--display);
+  --_typography-styles---size: var(--_typography-role---size--display);
+  --_typography-styles---weight: var(--_typography-role---weight--display);
+  --_typography-styles---line-height: var(--_typography-role---line-height--display);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--display);
+}
+/* Typography Styles · H1 */
+.d1, h1 {
+  --_typography-styles---family: var(--_typography-role---family--h1);
+  --_typography-styles---size: var(--_typography-role---size--h1);
+  --_typography-styles---weight: var(--_typography-role---weight--h1);
+  --_typography-styles---line-height: var(--_typography-role---line-height--h1);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--h1);
+}
+/* Typography Styles · H2 */
+.d2, h2 {
+  --_typography-styles---family: var(--_typography-role---family--h2);
+  --_typography-styles---size: var(--_typography-role---size--h2);
+  --_typography-styles---weight: var(--_typography-role---weight--h2);
+  --_typography-styles---line-height: var(--_typography-role---line-height--h2);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--h2);
+}
+/* Typography Styles · H3 */
+.d3, h3 {
+  --_typography-styles---family: var(--_typography-role---family--h3);
+  --_typography-styles---size: var(--_typography-role---size--h3);
+  --_typography-styles---weight: var(--_typography-role---weight--h3);
+  --_typography-styles---line-height: var(--_typography-role---line-height--h3);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--h3);
+}
+/* Typography Styles · H4 */
+.d4, h4 {
+  --_typography-styles---family: var(--_typography-role---family--h4);
+  --_typography-styles---size: var(--_typography-role---size--h4);
+  --_typography-styles---weight: var(--_typography-role---weight--h4);
+  --_typography-styles---line-height: var(--_typography-role---line-height--h4);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--h4);
+}
+/* Typography Styles · H5 */
+.d5, h5 {
+  --_typography-styles---family: var(--_typography-role---family--h5);
+  --_typography-styles---size: var(--_typography-role---size--h5);
+  --_typography-styles---weight: var(--_typography-role---weight--h5);
+  --_typography-styles---line-height: var(--_typography-role---line-height--h5);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--h5);
+}
+/* Typography Styles · H6 */
+.d6, h6 {
+  --_typography-styles---family: var(--_typography-role---family--h6);
+  --_typography-styles---size: var(--_typography-role---size--h6);
+  --_typography-styles---weight: var(--_typography-role---weight--h6);
+  --_typography-styles---line-height: var(--_typography-role---line-height--h6);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--h6);
+}
+/* Typography Styles · Body Large */
+.body-l {
+  --_typography-styles---family: var(--_typography-role---family--body-large);
+  --_typography-styles---size: var(--_typography-role---size--body-large);
+  --_typography-styles---weight: var(--_typography-role---weight--body-large);
+  --_typography-styles---line-height: var(--_typography-role---line-height--body-large);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--body-large);
+}
+/* Typography Styles · Body Small */
+.body-s {
+  --_typography-styles---family: var(--_typography-role---family--body-small);
+  --_typography-styles---size: var(--_typography-role---size--body-small);
+  --_typography-styles---weight: var(--_typography-role---weight--body-small);
+  --_typography-styles---line-height: var(--_typography-role---line-height--body-small);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--body-small);
+}
+/* Typography Styles · Legal */
+.text-legal {
+  --_typography-styles---family: var(--_typography-role---family--legal);
+  --_typography-styles---size: var(--_typography-role---size--legal);
+  --_typography-styles---weight: var(--_typography-role---weight--legal);
+  --_typography-styles---line-height: var(--_typography-role---line-height--legal);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--legal);
+}
+/* Typography Styles · Link */
+.text-link {
+  --_typography-styles---family: var(--_typography-role---family--link);
+  --_typography-styles---size: var(--_typography-role---size--link);
+  --_typography-styles---weight: var(--_typography-role---weight--link);
+  --_typography-styles---line-height: var(--_typography-role---line-height--link);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--link);
+}
+/* Typography Styles · Button */
+.button-text {
+  --_typography-styles---family: var(--_typography-role---family--button);
+  --_typography-styles---size: var(--_typography-role---size--button);
+  --_typography-styles---weight: var(--_typography-role---weight--button);
+  --_typography-styles---line-height: var(--_typography-role---line-height--button);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--button);
+}
+/* Typography Styles · Label */
+.label-text {
+  --_typography-styles---family: var(--_typography-role---family--label);
+  --_typography-styles---size: var(--_typography-role---size--label);
+  --_typography-styles---weight: var(--_typography-role---weight--label);
+  --_typography-styles---line-height: var(--_typography-role---line-height--label);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--label);
+}

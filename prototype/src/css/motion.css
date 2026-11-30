@@ -1,0 +1,279 @@
+/* Motion — the classes the Motion page's patterns use (rules:
+   wf-ponta/docs/design-system/motion-rules.md). One curve everywhere:
+   cubic-bezier(0.64, 0.05, 0, 1). Plain class styles are Designer styles
+   (Transitions › Custom in the Designer); rules the Designer can't hold
+   carry their repo-css tag. Modules find elements by data-* hooks. */
+
+/* ── Line reveal: one mask per line, written in the markup ─────────────── */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.line-inner { display: block; }
+
+/* ── Image frames: unveil, parallax ─────────────────────────────────────── */
+.motion-frame { position: relative; width: 100%; overflow: hidden; border-radius: var(--_radius---10); }
+.motion-frame.is-sharp { border-radius: var(--_radius---4); }
+.motion-frame.is-tall { aspect-ratio: 4 / 5; }
+.motion-frame.is-wide { aspect-ratio: 16 / 9; }
+.motion-media { display: block; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+
+/* ── Section colour shift (S Shift): the wrapper takes the colour of the
+      part in the middle of the screen (is-navy / is-cream / is-white). ── */
+.s-shift { background-color: var(--_colors---brand--cream); color: var(--_colors---brand--navy); transition: background-color 1.2s cubic-bezier(0.64, 0.05, 0, 1), color 1.2s cubic-bezier(0.64, 0.05, 0, 1); }
+.s-shift.is-navy { background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
+.s-shift.is-white { background-color: var(--_colors---brand--white); }
+.s-shift-part { display: flex; min-height: 70vh; padding: var(--_spacing---100) var(--_layout---section--padding-h); flex-direction: column; justify-content: center; align-items: center; gap: var(--_spacing---24); text-align: center; }
+
+/* ── Nav hide and show (js-state on G | Nav W) ──────────────────────────── */
+/* repo-css: js-state — is-hidden / is-scrolled set by initNavHide. At rest
+   translate stays none: G | Nav W holds the fixed backdrop, and any
+   transform on it would break position: fixed. */
+.g-nav-w { transition: translate 0.9s cubic-bezier(0.64, 0.05, 0, 1); }
+.g-nav-w.is-hidden { translate: 0 calc(-100% - var(--_layout---nav--top) - 1em); }
+.g-nav { transition: background-color 0.6s cubic-bezier(0.64, 0.05, 0, 1); }
+.g-nav-w.is-scrolled .g-nav { background-color: var(--_colors---brand--navy); }
+
+/* ── Menu: the panel fades and settles, the icon morphs ─────────────────── */
+/* The panel stays laid out (visibility, not display) so it can animate. */
+.nav-menu { display: flex; overflow: hidden; visibility: hidden; opacity: 0; translate: 0 -0.5em; transition: opacity 0.5s cubic-bezier(0.64, 0.05, 0, 1), translate 0.7s cubic-bezier(0.64, 0.05, 0, 1), visibility 0s linear 0.7s; }
+.g-nav.is-open .nav-menu { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
+.nav-menu > :not(.s-shade) { position: relative; z-index: 1; }
+.s-shade.is-menu { border-radius: inherit; }
+.nav-menu-button { position: relative; }
+.nav-menu-icon { transition: opacity 0.35s cubic-bezier(0.64, 0.05, 0, 1), rotate 0.7s cubic-bezier(0.64, 0.05, 0, 1), scale 0.7s cubic-bezier(0.64, 0.05, 0, 1); }
+.nav-menu-icon.is-close { position: absolute; left: 50%; top: 50%; display: block; margin: -0.5em 0 0 -0.5em; opacity: 0; rotate: -90deg; scale: 0.6; }
+.g-nav.is-open .nav-menu-icon.is-menu { display: block; opacity: 0; rotate: 90deg; scale: 0.6; }
+.g-nav.is-open .nav-menu-icon.is-close { opacity: 1; rotate: 0deg; scale: 1; }
+@media screen and (max-width: 767px) {
+  .nav-menu { translate: 0 0; }
+  .s-shade.is-menu { --shade-light: var(--_colors---brand--navy-600); --shade-ink: var(--_colors---brand--navy); --shade-amount: 1; }
+}
+
+/* ── Page transition: Osmo Curved Wipe (classes as Osmo named them) ────── */
+.transition { position: fixed; inset: 0; z-index: 1000; overflow: clip; pointer-events: none; }
+.transition__panel { position: absolute; top: 100%; left: 0; display: flex; width: 100%; height: 100%; justify-content: center; align-items: center; background-color: currentColor; color: var(--_colors---brand--navy); }
+.transition__panel-top { position: absolute; bottom: calc(100% - 1px); left: 0; display: flex; width: 100%; height: 0%; flex-flow: column; align-items: center; overflow: hidden; transform-origin: bottom; }
+.transition__panel-bottom { position: absolute; top: calc(100% - 1px); left: 0; display: flex; width: 100%; height: 0%; flex-flow: column; justify-content: flex-end; align-items: center; overflow: hidden; transform-origin: top; }
+.transition__panel-circle { position: absolute; width: 125%; height: 500%; border-radius: 50%; background-color: currentColor; }
+.transition__logo { position: absolute; top: 50%; left: 50%; display: flex; width: 11em; flex-direction: column; gap: 0.75em; color: var(--_colors---brand--cream); opacity: 0; transform: translate(-50%, -50%); }
+.transition__logo-row { display: flex; overflow: hidden; }
+.transition__logo-row svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* repo-css: js-state — set by the head script before the first paint when
+   arriving through the transition: the page starts covered (the panel at
+   -100%, its curved bottom edge out, the logo shown). */
+html.is-arriving .transition__panel { transform: translateY(-100%); }
+html.is-arriving .transition__panel-bottom { height: 20vw; }
+html.is-arriving .transition__logo { opacity: 1; }
+
+/* ── Scroll cue ─────────────────────────────────────────────────────────── */
+.scroll-cue { display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---12); transition: opacity 0.8s cubic-bezier(0.64, 0.05, 0, 1); }
+.scroll-cue.is-gone { opacity: 0; }
+.scroll-cue-line { position: relative; width: 1px; height: 3.5em; overflow: hidden; background-color: var(--_colors---navy-tint--navy-20); }
+.scroll-cue-line::after { content: ""; position: absolute; inset: 0; background-color: currentColor; }
+/* repo-css: designer-cant — @keyframes: the line draws down, then leaves downwards. */
+@keyframes scroll-cue { 0% { transform: scaleY(0); transform-origin: 50% 0; } 45% { transform: scaleY(1); transform-origin: 50% 0; } 55% { transform: scaleY(1); transform-origin: 50% 100%; } 100% { transform: scaleY(0); transform-origin: 50% 100%; } }
+.scroll-cue-line::after { animation: scroll-cue 2.4s cubic-bezier(0.64, 0.05, 0, 1) infinite; }
+
+/* ── Era timeline ───────────────────────────────────────────────────────── */
+.era { display: grid; grid-template-columns: 13em minmax(0, 1fr); grid-template-rows: auto; gap: var(--_spacing---48); align-items: center; }
+.era-nav { position: relative; }
+.era-nav .era-list { position: relative; z-index: 1; gap: var(--_spacing---32); }
+.era-track { position: absolute; left: 0.375em; top: 0.75em; bottom: 0.75em; width: 1px; background-color: var(--_colors---navy-tint--navy-20); }
+.era-progress { position: absolute; inset: 0; background-color: var(--_colors---brand--navy); transform: scaleY(0); transform-origin: 50% 0; transition: transform 1.1s cubic-bezier(0.64, 0.05, 0, 1); }
+.era-dot { box-sizing: border-box; border: 1px solid var(--_colors---brand--navy); border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); transition: background-color 0.6s cubic-bezier(0.64, 0.05, 0, 1), box-shadow 0.6s cubic-bezier(0.64, 0.05, 0, 1); }
+.era-item.is-active .era-dot { background-color: var(--_colors---brand--navy); box-shadow: 0 0 0 0.25em var(--_colors---brand--cream), 0 0 0 0.3125em var(--_colors---brand--navy); }
+.era-item.is-active { font-weight: var(--_typography-scale---weight--semibold); }
+/* Solid colours, not opacity: a translucent dot lets the line show through. */
+.era .era-item { opacity: 1; color: var(--_colors---brand--navy-200); transition: color 0.6s cubic-bezier(0.64, 0.05, 0, 1); }
+.era .era-item.is-active { color: var(--_colors---brand--navy); }
+.era-item.is-past .era-dot { background-color: var(--_colors---brand--navy); }
+.era .era-item:not(.is-active) .era-dot { border-color: var(--_colors---brand--navy); }
+.era-panels { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+.era-panel { display: grid; grid-area: 1 / 1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto; gap: var(--_spacing---40); align-items: end; }
+.era-panel-text { display: flex; flex-direction: column; gap: var(--_spacing---16); padding-bottom: var(--_spacing---8); }
+@media screen and (max-width: 767px) {
+  .era { grid-template-columns: minmax(0, 1fr); }
+  .era-panel { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── Marquee ────────────────────────────────────────────────────────────── */
+/* repo-css: designer-cant — mask-image (the edges fade). The movement is the marquee module. */
+.marquee { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; will-change: transform; }
+.marquee-item { display: flex; flex: none; align-items: center; gap: var(--_spacing---16); padding-right: var(--_spacing---64); }
+.marquee-icon { width: 2.5em; height: 2.5em; }
+
+/* ── Partner card hover: the head lifts, the + turns ────────────────────── */
+.partner-card-head { transition: translate 0.6s cubic-bezier(0.64, 0.05, 0, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .partner-card:not(.is-open):hover .partner-card-head { translate: 0 -0.25em; }
+  .partner-card:not(.is-open):hover .bio-pill-icon { transform: rotate(90deg); }
+}
+
+/* ── Form feedback ──────────────────────────────────────────────────────── */
+/* repo-css: designer-cant — :has() and :focus-within on the field; the
+   line draws in under the input while it has focus and the label lifts. */
+.field:has(> .form-input) { position: relative; }
+.field:has(> .form-input)::after { content: ""; position: absolute; left: var(--_radius---8); right: var(--_radius---8); bottom: 0; height: 1px; background-color: var(--_colors---brand--navy); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s cubic-bezier(0.64, 0.05, 0, 1); }
+.field:has(> .form-input):focus-within::after { transform: scaleX(1); }
+.field > .label-text { transition: translate 0.5s cubic-bezier(0.64, 0.05, 0, 1); }
+.field:focus-within > .label-text { translate: 0 -0.2em; }
+.form-done { display: flex; padding: var(--_spacing---40); flex-direction: column; align-items: flex-start; gap: var(--_spacing---16); border-radius: var(--_radius---10); background-color: var(--_colors---brand--white); outline: 0; }
+.form-done[hidden] { display: none; }
+
+/* ── Card tilt: the reflection ──────────────────────────────────────────── */
+/* repo-css: designer-cant — the glare follows --glare-x / --glare-y, set by
+   the tilt module; mix-blend-mode keeps it a sheen on light and dark cards. */
+[data-tilt] { position: relative; overflow: hidden; will-change: transform; }
+.tilt-glare { position: absolute; inset: 0; z-index: 2; border-radius: inherit; background-image: radial-gradient(60% 70% at var(--glare-x, 50%) var(--glare-y, 50%), #ffffff59 0%, #ffffff14 45%, #ffffff00 70%), linear-gradient(115deg, #ffffff00 35%, #ffffff12 50%, #ffffff00 65%); mix-blend-mode: soft-light; opacity: 0; pointer-events: none; }
+
+/* ── Column expand (What we do) ─────────────────────────────────────────── */
+.expertise-col { position: relative; overflow: hidden; transition: background-color 300ms cubic-bezier(0.64, 0.05, 0, 1), color 0.5s cubic-bezier(0.64, 0.05, 0, 1); }
+.expertise-col > :not(.expertise-fill) { position: relative; z-index: 1; }
+.expertise-fill { position: absolute; inset: 0; z-index: 0; background-color: var(--_colors---brand--navy); clip-path: circle(0px at 50% 100%); pointer-events: none; }
+.expertise-col.is-open { color: var(--_colors---brand--cream); transition: background-color 300ms cubic-bezier(0.64, 0.05, 0, 1), color 0.7s cubic-bezier(0.64, 0.05, 0, 1) 0.15s; }
+.expertise-col.is-open .icon-button { border-color: var(--_colors---brand--cream); background-color: transparent; color: var(--_colors---brand--cream); }
+.expertise-col.is-open .icon-button-glyph { transform: rotate(45deg); }
+.expertise-more { display: flex; flex-direction: column; gap: var(--_spacing---8); overflow: hidden; }
+.expertise-more > :last-child { margin-bottom: var(--_spacing---24); }
+.expertise-more[hidden] { display: none; }
+
+/* ── The model arc ──────────────────────────────────────────────────────── */
+.arc { position: relative; width: 100%; aspect-ratio: 1000 / 380; margin-top: var(--_spacing---32); }
+.arc-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.arc-path { fill: none; stroke: var(--_colors---cream-tint--cream-30); stroke-dasharray: 2000; stroke-dashoffset: 2000; stroke-width: 1px; }
+.arc-start, .arc-step, .arc-end { position: absolute; display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---10); text-align: center; }
+.arc-start { left: 0; top: 100%; translate: -50% -1.75em; }
+.arc-coin { display: flex; width: 3.5em; height: 3.5em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); color: var(--_colors---brand--navy); font-family: var(--_typography-scale---family--serif); font-size: 1.25em; }
+.arc-step { width: 12em; translate: -50% -0.25em; }
+.arc-dot { width: 0.5em; height: 0.5em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); box-shadow: 0 0 0 0.375em var(--_colors---cream-tint--cream-10); }
+.arc-step-text { color: var(--_colors---brand--navy-200); }
+.arc-end { translate: -50% -2.25em; }
+.arc-photo { width: 4.5em; height: 4.5em; border-radius: var(--_radius---pill); object-fit: cover; box-shadow: 0 0 0 0.375em var(--_colors---cream-tint--cream-10); }
+
+/* ── Hero entrance, Our home, wordmark ──────────────────────────────────── */
+.motion-hero { position: relative; display: flex; height: 100vh; height: 100svh; min-height: 38em; box-sizing: border-box; overflow: hidden; padding: calc(var(--_layout---nav--top) + var(--_layout---nav--height) + var(--_spacing---48)) var(--_layout---section--padding-h) 0; flex-direction: column; align-items: center; gap: var(--_spacing---24); background-color: var(--_colors---brand--cream); color: var(--_colors---brand--navy); text-align: center; }
+.motion-hero > :not(.s-shade) { position: relative; z-index: 1; }
+.motion-hero-title { max-width: 11em; font-family: var(--_typography-scale---family--base); font-size: var(--_typography-role---size--h1); font-weight: var(--_typography-scale---weight--light); line-height: var(--_typography-role---line-height--h1); letter-spacing: var(--_typography-role---letter-spacing--h1); }
+.motion-hero .arch-w { flex: none; max-width: 56em; margin-top: auto; padding-top: var(--_spacing---40); }
+.motion-home { position: relative; overflow: hidden; background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
+.motion-home-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.motion-home-inner { position: relative; z-index: 1; display: grid; min-height: 90vh; padding: var(--_spacing---100) var(--_layout---section--padding-h); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; gap: var(--_spacing---64); align-items: center; }
+.motion-home-card { display: flex; padding: var(--_spacing---24); flex-direction: column; gap: var(--_spacing---16); border: 1px solid var(--_colors---cream-tint--cream-10); border-radius: var(--_radius---4); background-color: var(--_colors---brand--navy-600); color: var(--_colors---brand--cream); }
+.motion-home-card img { width: 100%; height: auto; }
+.motion-home-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--_spacing---20); }
+.motion-home-grade { position: absolute; inset: 0; background-image: linear-gradient(180deg, #182e5033 0%, #182e5080 55%, #182e50 100%); }
+.wordmark-w { position: relative; z-index: 1; overflow: hidden; padding: 0 var(--_layout---section--padding-h) var(--_spacing---40); }
+.wordmark { font-family: var(--_typography-scale---family--serif); font-size: min(17em, 19vw); line-height: 0.95; letter-spacing: -0.02em; white-space: nowrap; text-align: center; }
+@media screen and (max-width: 767px) { .motion-home-inner { grid-template-columns: minmax(0, 1fr); } }
+
+/* Pill Button Is Cream: the pill on navy and photos (Our home). */
+.pill-button.is-cream { --btn-bg: var(--_colors---brand--cream); --btn-color: var(--_colors---brand--navy); --btn-hover: var(--_colors---brand--white); --btn-hover-color: var(--_colors---brand--navy); --btn-focus: var(--_colors---brand--cream); }
+
+/* ── The model section ──────────────────────────────────────────────────── */
+.motion-model { position: relative; height: 320vh; overflow: clip; background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
+/* The stage stays on screen while the page scrolls through the section (sticky = the pin). */
+.motion-model-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; box-sizing: border-box; overflow: hidden; padding: calc(var(--_layout---nav--top) + var(--_layout---nav--height) + var(--_spacing---24)) var(--_layout---section--padding-h) var(--_spacing---64); align-items: center; }
+.motion-model-inner { position: relative; z-index: 1; display: flex; width: 100%; max-width: 62.5em; margin: 0 auto; flex-direction: column; align-items: center; gap: var(--_spacing---20); text-align: center; }
+.motion-model-lede { max-width: 32em; color: var(--_colors---brand--navy-200); }
+@media screen and (max-width: 767px) { .arc-step-text { display: none; } .arc-step { width: 7em; } }
+
+/* ── What we do band ────────────────────────────────────────────────────── */
+.motion-band { position: relative; height: 32em; overflow: hidden; background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
+.motion-band-title { position: absolute; left: var(--_layout---section--padding-h); bottom: var(--_spacing---40); z-index: 1; max-width: 14em; }
+
+/* ── Reduced motion ─────────────────────────────────────────────────────── */
+/* repo-css: designer-cant — prefers-reduced-motion: no transitions, no loops. */
+@media (prefers-reduced-motion: reduce) {
+  .s-shift, .g-nav-w, .g-nav, .nav-menu, .nav-menu-icon, .scroll-cue, .era-progress, .era-dot, .partner-card-head, .field > .label-text, .field::after, .expertise-col { transition: none; }
+  .scroll-cue-line::after { animation: none; transform: none; }
+  .marquee-track { flex-wrap: wrap; width: auto; }
+  .g-nav-w.is-hidden { translate: none; }
+}
+
+/* The model, scroll states: steps switch on (is-on) as the line reaches them. */
+.arc-step, .arc-end { opacity: 0; transition: opacity 0.8s cubic-bezier(0.64, 0.05, 0, 1); }
+.arc-step.is-on, .arc-end.is-on { opacity: 1; }
+.arc-dot { scale: 0; transition: scale 0.6s cubic-bezier(0.64, 0.05, 0, 1); }
+.arc-step.is-on .arc-dot { scale: 1; }
+.arc-photo { scale: 0.6; transition: scale 1s cubic-bezier(0.64, 0.05, 0, 1); }
+.arc-end.is-on .arc-photo { scale: 1; }
+.arc-head { position: absolute; z-index: 1; width: 0.625em; height: 0.625em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); box-shadow: 0 0 0.75em 0.25em var(--_colors---cream-tint--cream-30); translate: -50% -50%; opacity: 0; pointer-events: none; transition: opacity 0.4s cubic-bezier(0.64, 0.05, 0, 1); }
+.arc-head.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-model { height: auto; }
+  .motion-model-stage { position: relative; height: auto; }
+  .arc-step, .arc-end, .arc-dot, .arc-photo { transition: none; }
+}
+
+/* ── Service icons: hover moves (the draw-in is the icon module) ───────────
+   repo-css: designer-cant — inline SVG parts (an Embed in Webflow), moved
+   around the icon's own 64 × 64 box (transform-box: view-box). */
+.service-icon { display: block; overflow: visible; color: inherit; }
+.service-icon g { transform-box: view-box; transition: rotate 1.4s cubic-bezier(0.64, 0.05, 0, 1), scale 1.4s cubic-bezier(0.64, 0.05, 0, 1), translate 1.4s cubic-bezier(0.64, 0.05, 0, 1); }
+.service-icon .ic-petals, .service-icon .ic-orbit, .service-icon .ic-cycle, .service-icon .ic-bloom { transform-origin: 32px 32px; }
+.service-icon .ic-bloom { transform-origin: 32px 31px; }
+.service-icon .ic-plant { transform-origin: 32px 43px; }
+/* repo-css: designer-cant — @keyframes: the sprout sways while hovered. */
+@keyframes ic-sway { 0%, 100% { rotate: 0deg; } 30% { rotate: -5deg; } 70% { rotate: 4deg; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* 01: the allocation rebalances: petals turn a quarter, the orbit turns back. */
+  .expertise-col:hover .ic-petals { rotate: 90deg; }
+  .expertise-col:hover .ic-orbit { rotate: -40deg; }
+  /* 02: the sprout grows a little and sways in a breeze. */
+  .expertise-col:hover .ic-plant { scale: 1.06; animation: ic-sway 2.4s cubic-bezier(0.64, 0.05, 0, 1) infinite; }
+  /* 03: the cycle comes round once more. */
+  .expertise-col:hover .ic-cycle { rotate: 360deg; }
+  /* 04: the flower in the shield opens and turns; the shield holds still. */
+  .expertise-col:hover .ic-bloom { rotate: 45deg; scale: 1.08; }
+}
+
+/* repo-css: js-state — before the motion script has run (html.is-loading,
+   removed at boot or after 3s), the arch is already the small arch it grows
+   from, so the first paint never flashes the full photo. */
+html.is-loading [data-reveal="grow"] { clip-path: ellipse(10% 20% at 50% 100%); }
+
+/* ── On the layout grid (12 columns, 8 on tablet, 4 on mobile; gap
+      Layout/Grid Gap). --grid-col is one column of a block that spans the
+      container (S Wrapper's width: the box's width up to the container's
+      max width). Used where a section's content is narrower than the
+      wrapper, so it still starts and ends on column edges. */
+:root { --grid-n: 12; }
+@media screen and (max-width: 991px) { :root { --grid-n: 8; } }
+@media screen and (max-width: 767px) { :root { --grid-n: 4; } }
+.motion-hero .arch-w { width: calc((min(100%, var(--_layout---container--max-width)) - 11 * var(--_layout---grid--gap)) / 12 * 8 + 7 * var(--_layout---grid--gap)); max-width: none; }
+.motion-model-inner { width: calc((min(100%, var(--_layout---container--max-width)) - 11 * var(--_layout---grid--gap)) / 12 * 10 + 9 * var(--_layout---grid--gap)); max-width: none; }
+.motion-home-inner { box-sizing: content-box; max-width: var(--_layout---container--max-width); margin: 0 auto; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); column-gap: var(--_layout---grid--gap); }
+.motion-home-card { grid-column: 1 / span 5; }
+.motion-home-text { grid-column: 7 / span 6; }
+/* What we do: four services, three columns each, divided in the middle of
+   the gaps; the hover wash and the open fill reach half a gap each side so
+   neighbours meet at the divider, while the text sits on the column edges. */
+.motion-grid-w { padding: 0 var(--_layout---section--padding-h); border-bottom: 1px solid var(--_colors---navy-tint--navy-10); background-color: var(--_colors---brand--white); }
+.expertise-grid.is-on-grid { max-width: var(--_layout---container--max-width); margin: 0 auto; column-gap: var(--_layout---grid--gap); border-bottom: 0; }
+.expertise-grid.is-on-grid > .expertise-col { overflow: visible; padding-right: 0; padding-left: 0; border-left: 0; background-color: transparent; }
+.expertise-grid.is-on-grid > .expertise-col::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-0.5 * var(--_layout---grid--gap)); right: calc(-0.5 * var(--_layout---grid--gap)); z-index: 0; background-color: transparent; transition: background-color 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+.expertise-grid.is-on-grid > .expertise-col:hover::before { background-color: var(--_colors---brand--cream); }
+.expertise-grid.is-on-grid > .expertise-col + .expertise-col::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-0.5 * var(--_layout---grid--gap) - 0.5px); z-index: 2; width: 1px; background-color: var(--_colors---navy-tint--navy-10); }
+.expertise-grid.is-on-grid .expertise-fill { left: calc(-0.5 * var(--_layout---grid--gap)); right: calc(-0.5 * var(--_layout---grid--gap)); }
+@media screen and (max-width: 991px) {
+  .motion-hero .arch-w { width: calc((min(100%, var(--_layout---container--max-width)) - 7 * var(--_layout---grid--gap)) / 8 * 6 + 5 * var(--_layout---grid--gap)); }
+  .motion-model-inner { width: 100%; }
+  .motion-home-card { grid-column: 1 / span 4; }
+  .motion-home-text { grid-column: 5 / span 4; }
+  .expertise-grid.is-on-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 767px) {
+  .motion-hero .arch-w { width: 100%; }
+  .motion-home-card, .motion-home-text { grid-column: 1 / -1; }
+  .expertise-grid.is-on-grid { grid-template-columns: minmax(0, 1fr); }
+  .expertise-grid.is-on-grid > .expertise-col + .expertise-col::after { display: none; }
+}
+/* Expertise columns, as the design frame has them: four columns across up to
+   the 1440 frame (90em), no side padding on the wrapper, columns touching
+   with the dividers between them and the design's padding inside. A
+   deliberate exception to the 12-column grid (data-grid-exempt). */
+.motion-grid-w { padding-right: 0; padding-left: 0; }
+.expertise-grid.is-on-grid { max-width: 90em; column-gap: 0; }
+.expertise-grid.is-on-grid > .expertise-col { padding-right: var(--_spacing---40); padding-left: var(--_spacing---40); }
+.expertise-grid.is-on-grid > .expertise-col::before { left: 0; right: 0; }
+.expertise-grid.is-on-grid > .expertise-col + .expertise-col::after { left: 0; }
+.expertise-grid.is-on-grid .expertise-fill { left: 0; right: 0; }

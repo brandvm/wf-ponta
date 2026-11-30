@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Media · Ponta design system</title>
+<!-- @include partials/head.html -->
+<link rel="stylesheet" href="/src/css/sg-ponta.css">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body class="sg-body">
+<!-- @include partials/grid.html -->
+<!-- Ponta design system › Media. Bespoke replacement for the template's
+     media page: the logo, every icon and photo with where it is used and
+     its status, the frames photos sit in, grades, textures, line art, the
+     video list and the export rules. -->
+<!-- @include partials/sg-top.html -->
+
+<section class="sg-hero is-dark" id="top">
+  <div class="s-texture" aria-hidden="true"><img class="s-texture-media" src="/images/textures/leaf-shadows.webp" alt=""></div>
+  <div class="sg-hero-inner">
+    <p class="label-text">Design system · 03</p>
+    <div class="sg-hero-row">
+      <h1 class="sg-hero-title">Media</h1>
+      <div class="sg-hero-side">
+        <p class="sg-hero-lede">Architecture, water and light, always warm and calm, always under a navy grade. Photos never sit bare: they are framed (an arch, a circle, a soft card) and filtered by leaf shadows. This page lists every asset the design uses, where it goes and what is still to come from the client.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sg-layout">
+  <nav class="sg-index" aria-label="Sections" data-sg-nav>
+    <p class="sg-index-label">On this page</p>
+    <a class="sg-index-link" href="#logo">Logo</a>
+    <a class="sg-index-link" href="#icons">Icons</a>
+    <a class="sg-index-link" href="#photography">Photography</a>
+    <a class="sg-index-link" href="#frames">Frames</a>
+    <a class="sg-index-link" href="#grades">Grades</a>
+    <a class="sg-index-link" href="#textures">Textures</a>
+    <a class="sg-index-link" href="#line-art">Line art</a>
+    <a class="sg-index-link" href="#video">Video</a>
+    <a class="sg-index-link" href="#exports">Export rules</a>
+  </nav>
+
+  <div class="sg-content">
+
+    <!-- 01 Logo -->
+    <section class="sg-section" id="logo">
+      <div class="sg-section-head">
+        <span class="sg-section-num">01</span>
+        <h2 class="sg-section-title">Logo</h2>
+        <p class="sg-section-lede">The bridge arc over PONTA and WEALTH PARTNERS. Cream on navy and over photos; navy on cream and white. Never recoloured, stretched or set on a busy photo without the glass pill or a grade.</p>
+      </div>
+      <div class="sg-grid is-2">
+        <div class="sg-media-card"><div class="sg-media-frame is-navy is-contain"><img src="/images/brand/logo.svg" width="116" height="60" alt="Ponta Wealth Partners logo, cream"></div><div class="sg-media-meta"><span>Logo · cream</span><span>Nav 83px · footer 81px</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame is-contain"><img src="/images/brand/logo-navy.svg" width="116" height="60" alt="Ponta Wealth Partners logo, navy"></div><div class="sg-media-meta"><span>Logo · navy</span><span>Compare card, light backgrounds</span></div></div>
+      </div>
+      <p class="sg-note"><span class="sg-flag is-question">To supply</span> The master logo files (SVG, and a favicon/app icon). These are rebuilt from the Figma layers.</p>
+    </section>
+
+    <!-- 02 Icons -->
+    <section class="sg-section" id="icons">
+      <div class="sg-section-head">
+        <span class="sg-section-num">02</span>
+        <h2 class="sg-section-title">Icons</h2>
+        <p class="sg-section-lede">Two families. Service icons: 64px fine-line illustrations in Navy 600, one per expertise. UI icons: Phosphor (regular, and fill for the round + and ×), sized by the text around them; the few the library doesn’t have (the two-line menu, the era dots) stay as the design’s SVGs.</p>
+      </div>
+      <p class="sg-subhead">Service icons · 64px · stroke Navy 600</p>
+      <div class="sg-grid is-4">
+        <div class="sg-icon-tile"><img src="/images/icons/portfolio-engineering.svg" width="64" height="64" alt="">Portfolio Engineering</div>
+        <div class="sg-icon-tile"><img src="/images/icons/advanced-planning.svg" width="64" height="64" alt="">Advanced Planning</div>
+        <div class="sg-icon-tile"><img src="/images/icons/tax-strategy.svg" width="64" height="64" alt="">Tax Preparation &amp; Strategy</div>
+        <div class="sg-icon-tile"><img src="/images/icons/risk-management.svg" width="64" height="64" alt="">Risk Management</div>
+      </div>
+      <p class="sg-subhead">UI icons · Phosphor 2.1.2 (regular + fill), class "ph ph-&lt;name&gt;"</p>
+      <div class="sg-grid is-4">
+        <div class="sg-icon-tile is-navy"><i class="icon-glyph ph ph-user sg-icon-glyph" aria-hidden="true">&nbsp;</i>ph-user · nav Client Login</div>
+        <div class="sg-icon-tile"><i class="icon-glyph ph-fill ph-plus-circle sg-icon-glyph" aria-hidden="true">&nbsp;</i>ph-fill ph-plus-circle · bio pill</div>
+        <div class="sg-icon-tile is-navy"><i class="icon-glyph ph-fill ph-x-circle sg-icon-glyph" aria-hidden="true">&nbsp;</i>ph-fill ph-x-circle · bio open</div>
+        <div class="sg-icon-tile"><i class="icon-glyph ph ph-plus sg-icon-glyph" aria-hidden="true">&nbsp;</i>ph-plus · icon button</div>
+        <div class="sg-icon-tile"><i class="icon-glyph ph ph-check sg-icon-glyph" aria-hidden="true">&nbsp;</i>ph-check · compare, consent</div>
+        <div class="sg-icon-tile"><i class="icon-glyph ph ph-x sg-icon-glyph" aria-hidden="true">&nbsp;</i>ph-x · compare</div>
+        <div class="sg-icon-tile"><i class="icon-glyph ph ph-arrow-right sg-icon-glyph" aria-hidden="true">&nbsp;</i>ph-arrow-right · buttons</div>
+        <div class="sg-icon-tile"><i class="icon-glyph ph ph-arrow-up-right sg-icon-glyph" aria-hidden="true">&nbsp;</i>ph-arrow-up-right · external links</div>
+        <div class="sg-icon-tile"><i class="icon-glyph ph ph-arrow-up sg-icon-glyph" aria-hidden="true">&nbsp;</i>ph-arrow-up · back to top</div>
+      </div>
+      <p class="sg-subhead">From the design · not in Phosphor</p>
+      <div class="sg-grid is-4">
+        <div class="sg-icon-tile is-navy"><img src="/images/icons/menu.svg" width="22" height="10" alt="">Menu · two uneven lines, 22×10</div>
+        <div class="sg-icon-tile"><img src="/images/icons/era-dot-active.svg" width="12" height="12" alt="">Era dot, active · 12</div>
+        <div class="sg-icon-tile"><img src="/images/icons/era-dot.svg" width="12" height="12" alt="">Era dot · 12</div>
+      </div>
+    </section>
+
+    <!-- 03 Photography -->
+    <section class="sg-section" id="photography">
+      <div class="sg-section-head">
+        <span class="sg-section-num">03</span>
+        <h2 class="sg-section-title">Photography</h2>
+        <p class="sg-section-lede">Modern architecture in landscape, bridges, still water, golden or overcast light; interiors warm and empty. Every image in the design, with where it goes. Exports from Figma are capped at its 1x render (1024px for most) — final files come from the client or the image source at full size.</p>
+      </div>
+      <div class="sg-grid is-3">
+        <div class="sg-media-card"><div class="sg-media-frame is-wide"><img src="/images/photos/hero-bridge.webp" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>hero-bridge</strong><br>Home hero arch</span><span>2400×1090 · ok</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame is-wide"><img src="/images/photos/hero-bridge-b.webp" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>hero-bridge-b</strong><br>Arch sky fade (overlay layer)</span><span>2400×1090 · ok</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame is-wide"><img src="/images/photos/what-we-do-band.webp" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>what-we-do-band</strong><br>Home “What we do” band</span><span>1024 · need 2880</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame"><img src="/images/photos/era-1.webp" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>era-1</strong><br>Timeline, 1950s–80s (B/W)</span><span>1024 · need 960</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame"><img src="/images/photos/era-2.webp" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>era-2</strong><br>Timeline, upcoming</span><span>1024 · ok</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame"><img src="/images/photos/era-3.webp" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>era-3</strong><br>Timeline, upcoming</span><span>1024 · ok</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame is-wide"><img src="/images/photos/aerial-winter-park.webp" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>aerial-winter-park</strong><br>About track record, Home “Our home”</span><span>1921 · need 2880</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame"><img src="/images/photos/contact-interior.webp" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>contact-interior</strong><br>Contact hero (slow zoom)</span><span>1024 · need 1440</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame is-navy"><img src="/images/textures/leaf-shadows.webp" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>Headshots ×4</strong><br>Partner cards</span><span>From client</span></div></div>
+      </div>
+      <p class="sg-note"><span class="sg-flag is-question">To supply</span> Partner headshots, the building render (“from client” in Figma), office/team photos, the About gallery images and full-size originals of every photo above. Not yet exported here: the About page photos (bridge arch, facade, gallery) and the Home facade and Our Home photos — next session, with the About and Home pages.</p>
+    </section>
+
+    <!-- 04 Frames -->
+    <section class="sg-section" id="frames">
+      <div class="sg-section-head">
+        <span class="sg-section-num">04</span>
+        <h2 class="sg-section-title">Frames</h2>
+        <p class="sg-section-lede">The shapes photos live in. The arch is the signature — the bridge from client to partner — and it opens to full width as you scroll.</p>
+      </div>
+      <div class="sg-rows">
+        <div class="sg-row is-stack">
+          <div class="sg-meta"><span class="sg-name">Arch</span><span class="sg-class">.arch-w · .arch · .arch-media · .arch-ring</span><p class="sg-note">1200×545, top radius 50% / 100%; dotted ring 4.4% outside. Motion: Arch reveal.</p></div>
+          <div class="sg-panel is-navy is-flush"><div class="sg-demo-pad"><div class="arch-w"><div class="arch"><img class="arch-media" src="/images/photos/hero-bridge.webp" alt="" loading="lazy"></div><img class="arch-ring" src="/images/brand/arch-outline.svg" alt="" loading="lazy"></div></div></div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Card photo</span><span class="sg-class">.photo · .photo-caption</span><p class="sg-note">Radius 10, with an optional caption in label type (“Building render — from client”).</p></div>
+          <div class="sg-panel is-navy is-column"><img class="photo" src="/images/photos/aerial-winter-park.webp" alt="" loading="lazy"><p class="photo-caption label-text">Building render — from client</p></div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Round</span><span class="sg-class">.photo.is-round</span><p class="sg-note">The “Partnership” end of the bridge diagram.</p></div>
+          <div class="sg-panel is-navy"><div class="bridge-coin"><span class="d4">$</span></div><img class="photo is-round sg-round-sample" src="/images/photos/contact-interior.webp" alt="" loading="lazy"></div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Tilted stack</span><span class="sg-class">.photo-stack · .photo-stack-item · .photo.is-sharp</span><p class="sg-note">320×420, radius 4; the cards behind at 7° / 55% and 14° / 30%. Motion: Pinned timeline.</p></div>
+          <div class="sg-panel is-cream">
+            <div class="photo-stack">
+              <div class="photo-stack-item sg-tilt-2"><img class="photo is-sharp" src="/images/photos/era-3.webp" alt="" loading="lazy"></div>
+              <div class="photo-stack-item sg-tilt-1"><img class="photo is-sharp" src="/images/photos/era-2.webp" alt="" loading="lazy"></div>
+              <div class="photo-stack-item"><img class="photo is-sharp" src="/images/photos/era-1.webp" alt="" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Grades -->
+    <section class="sg-section" id="grades">
+      <div class="sg-section-head">
+        <span class="sg-section-num">05</span>
+        <h2 class="sg-section-title">Grades</h2>
+        <p class="sg-section-lede">Every photo that carries text gets a navy gradient, darkest where the text sits. Three are used.</p>
+      </div>
+      <div class="sg-grid is-3">
+        <div class="sg-media-card"><div class="sg-media-frame"><img src="/images/photos/what-we-do-band.webp" alt="" loading="lazy"><div class="photo-grade"></div></div><div class="sg-media-meta"><span><strong>.photo-grade</strong><br>9% → 18% → 79%</span><span>Image band</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame"><img src="/images/photos/contact-interior.webp" alt="" loading="lazy"><div class="photo-grade is-bottom"></div></div><div class="sg-media-meta"><span><strong>.photo-grade.is-bottom</strong><br>10% at 42% → 92% at 79%</span><span>Contact hero</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame"><img src="/images/photos/aerial-winter-park.webp" alt="" loading="lazy"><div class="photo-grade is-navy-fade"></div></div><div class="sg-media-meta"><span><strong>.photo-grade.is-navy-fade</strong><br>35% → 45% → solid navy</span><span>Track record</span></div></div>
+      </div>
+    </section>
+
+    <!-- 06 Textures -->
+    <section class="sg-section" id="textures">
+      <div class="sg-section-head">
+        <span class="sg-section-num">06</span>
+        <h2 class="sg-section-title">Textures</h2>
+        <p class="sg-section-lede">Leaf shadows fall across cream and navy sections alike, as if the page sat under a tree in Winter Park. Fog drifts over the aerial photo. Both are decoration: aria-hidden, behind content, no pointer events.</p>
+      </div>
+      <div class="sg-grid is-3">
+        <div class="sg-media-card"><div class="sg-media-frame sg-texture-cream"><div class="s-texture" aria-hidden="true"><img class="s-texture-media" src="/images/textures/leaf-shadows.webp" alt=""></div></div><div class="sg-media-meta"><span><strong>.s-texture</strong> on cream<br>16%, blur 7px</span><span>Hero, sections</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame is-navy"><div class="s-texture" aria-hidden="true"><img class="s-texture-media" src="/images/textures/leaf-shadows.webp" alt=""></div></div><div class="sg-media-meta"><span><strong>.s-texture</strong> on navy<br>16–20%, blur 7px</span><span>Hero, contact</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame is-navy"><div class="s-texture is-soft" aria-hidden="true"><img class="s-texture-media" src="/images/textures/leaf-shadows.webp" alt=""></div></div><div class="sg-media-meta"><span><strong>.s-texture.is-soft</strong><br>10%, blur 27px</span><span>Footer</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame is-navy is-contain"><img src="/images/textures/fog-1.svg" alt=""></div><div class="sg-media-meta"><span><strong>Fog shapes</strong><br>Blurred cream shapes</span><span>Track record</span></div></div>
+      </div>
+    </section>
+
+    <!-- 07 Line art -->
+    <section class="sg-section" id="line-art">
+      <div class="sg-section-head">
+        <span class="sg-section-num">07</span>
+        <h2 class="sg-section-title">Line art</h2>
+        <p class="sg-section-lede">Fine architectural drawings in cream on navy: the office elevation behind the contact block, and the arch ring.</p>
+      </div>
+      <div class="sg-grid is-2">
+        <div class="sg-media-card"><div class="sg-media-frame is-navy is-contain"><img src="/images/brand/office-drawing.svg" width="827" height="827" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>Office drawing</strong><br>827×827, gradient fade</span><span>Contact block (home)</span></div></div>
+        <div class="sg-media-card"><div class="sg-media-frame is-contain"><img src="/images/brand/arch-outline.svg" width="1307" height="594" alt="" loading="lazy"></div><div class="sg-media-meta"><span><strong>Arch outline</strong><br>Dotted, navy</span><span>Around the hero arch</span></div></div>
+      </div>
+    </section>
+
+    <!-- 08 Video -->
+    <section class="sg-section" id="video">
+      <div class="sg-section-head">
+        <span class="sg-section-num">08</span>
+        <h2 class="sg-section-title">Video</h2>
+        <p class="sg-section-lede">The frames contain no video fills. The video list is empty until the designer or client adds one.</p>
+      </div>
+      <div class="sg-table-scroll"><table class="sg-table">
+        <thead><tr><th>Slot</th><th>Now</th><th>Candidate</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Home hero arch</td><td>Still (hero-bridge)</td><td>Slow loop, bridge at dusk, 8–12s, muted</td><td>Ask</td></tr>
+          <tr><td>Contact hero</td><td>Still + slow zoom</td><td>Interior loop</td><td>Ask</td></tr>
+          <tr><td>Our Home</td><td>Still (parallax)</td><td>Aerial drone loop</td><td>Ask</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 09 Exports -->
+    <section class="sg-section" id="exports">
+      <div class="sg-section-head">
+        <span class="sg-section-num">09</span>
+        <h2 class="sg-section-title">Export rules</h2>
+        <p class="sg-section-lede">How a new asset joins the set.</p>
+      </div>
+      <div class="sg-table-scroll"><table class="sg-table">
+        <thead><tr><th>Type</th><th>Format</th><th>Size</th><th>Name &amp; place</th></tr></thead>
+        <tbody>
+          <tr><td>Photo</td><td>WebP, quality ~80</td><td>2× its largest rendered width (full-bleed 2880, cards 1200)</td><td>what-where.webp, e.g. hero-bridge.webp · Assets › Photos</td></tr>
+          <tr><td>Texture</td><td>WebP</td><td>2400 wide</td><td>Assets › Textures</td></tr>
+          <tr><td>Icon</td><td>SVG, stroke kept as stroke</td><td>Its design size (12–64)</td><td>name.svg · Assets › Icons</td></tr>
+          <tr><td>Logo, line art</td><td>SVG, solid fill, no currentColor</td><td>—</td><td>Assets › Brand</td></tr>
+          <tr><td>Video</td><td>MP4 H.264, muted, faststart + poster WebP</td><td>1920 wide, ≤ 4 MB</td><td>Video host, linked from the page</td></tr>
+        </tbody>
+      </table></div>
+      <p class="sg-note">Alt text: decorative photos (behind text, textures, frames) get alt=""; photos that carry meaning (headshots, the building) get a short description. In Webflow, set alt in the asset panel, not on the element.</p>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>

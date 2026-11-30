@@ -1,0 +1,478 @@
+/* NEW CLASSES, to create in the Designer
+   ------------------------------------------------------------------
+   Every rule here becomes a Webflow class (names: conventions.md §3),
+   bound to the variables in tokens.css + proposed.css. Groups by
+   component; the first comment line of a group is its CLASSES.md
+   description (`pnpm classes`). JS state classes are marked js-state.
+   Ponta: values from the designer's spec, Figma 367:3186, and the page
+   frames 359:740 / 359:1350 / 359:1728.
+   Every transition: cubic-bezier(0.64, 0.05, 0, 1), Ponta's one curve (it replaces the Figma spec's .16, 1, .3, 1). */
+
+
+/* Section themes — Is White and Is Cream beside the starter's Is Dark (navy). */
+.section.is-white { --_colors-semantic---background--page: var(--_colors---brand--white); background-color: var(--_colors---brand--white); }
+.section.is-cream { background-color: var(--_colors---brand--cream); }
+.section.is-dark { background-color: var(--_colors---brand--navy); color: var(--_colors-semantic---text--primary); }
+
+
+/* S Shade — the moving leaf shade (WebGL, leaf-shade module) behind a section's content. Default: cream wall, navy shade at 8%; Is Dark: navy, light falling in Navy 600. Fades in once the texture is ready. */
+.s-shade {
+  --shade-light: var(--_colors---brand--cream);
+  --shade-ink: var(--_colors---brand--navy);
+  --shade-amount: 0.16;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.s-shade.is-dark { --shade-light: var(--_colors---brand--navy-600); --shade-ink: var(--_colors---brand--navy); --shade-amount: 1; }
+.s-shade canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s cubic-bezier(0.64, 0.05, 0, 1); }
+.s-shade[data-shade-ready] canvas { opacity: 1; }
+
+
+/* S Texture — the leaf-shadow overlay that sits behind cream and navy sections. */
+.s-texture { position: absolute; inset: -7em -17em; z-index: 0; pointer-events: none; filter: blur(7px); opacity: 0.16; }
+.s-texture.is-soft { opacity: 0.1; filter: blur(27px); }
+.s-texture-media { width: 100%; height: 100%; object-fit: cover; }
+
+
+/* Button — every pill button and nav button (Osmo Button 020, on Ponta's
+   colours): a default layer (Button Bg + Button Label) and a hover layer
+   (Button Hover: Button Hover Bg + a second Button Label, Is Hover,
+   aria-hidden) inside Button Inner, which clips them to the pill. On hover
+   the label lifts and shrinks away while the hover layer rises from below
+   with its own label. Each variant only sets the --btn-* custom properties
+   (Designer: Custom properties). */
+.pill-button, .nav-button {
+  --btn-bg: var(--_colors-semantic---button--background);
+  --btn-border: transparent;
+  --btn-color: var(--_colors-semantic---button--text);
+  --btn-hover: var(--_colors-semantic---button--background-hover);
+  --btn-hover-color: var(--_colors-semantic---button--text);
+  --btn-focus: var(--_colors-semantic---form--focus);
+  position: relative;
+  display: inline-grid;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--_typography-role---family--button);
+  font-size: var(--_typography-role---size--button);
+  font-weight: var(--_typography-role---weight--button);
+  line-height: var(--_typography-role---line-height--button);
+  letter-spacing: var(--_typography-role---letter-spacing--button);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.pill-button.is-outline {
+  --btn-bg: transparent;
+  --btn-border: var(--_colors-semantic---button--outline);
+  --btn-color: var(--_colors-semantic---text--primary);
+  --btn-hover: var(--_colors-semantic---button--background);
+}
+/* Nav Button (spec "Nav buttons"): cream, hover white; Is Outline White 20, hover White 10. */
+.nav-button {
+  --btn-bg: var(--_colors---brand--cream);
+  --btn-color: var(--_colors---brand--navy);
+  --btn-hover: var(--_colors---brand--white);
+  --btn-hover-color: var(--_colors---brand--navy);
+  --btn-focus: var(--_colors---brand--cream);
+}
+.nav-button.is-outline {
+  --btn-bg: transparent;
+  --btn-border: var(--_colors---white-tint--white-20);
+  --btn-color: var(--_colors---brand--cream);
+  --btn-hover: var(--_colors---white-tint--white-10);
+  --btn-hover-color: var(--_colors---brand--cream);
+}
+.button-inner { display: grid; overflow: clip; border-radius: var(--_radius---pill); pointer-events: none; }
+.button-default, .button-hover { display: grid; grid-area: 1 / 1; width: 100%; height: 100%; }
+.button-default { color: var(--btn-color); }
+.button-hover { color: var(--btn-hover-color); }
+.button-bg, .button-hover-bg { grid-area: 1 / 1; width: 100%; height: 100%; }
+.button-bg { border: 1px solid var(--btn-border); border-radius: var(--_radius---pill); background-color: var(--btn-bg); }
+.button-hover-bg { background-color: var(--btn-hover); }
+/* Button Label holds the size: Pill 45 high, padding 0 26; Nav 35, padding 0 16 (÷ 0.75, the 12px Button text).
+   Optical centring: Inter's capitals sit ~0.05em above the box centre, so
+   0.1em of top padding drops them to centre; the trailing letter-spacing
+   (0.04em) is matched on the left (not when the label ends in an icon:
+   Is Icon End). */
+.button-label { display: inline-flex; grid-area: 1 / 1; height: calc(var(--_layout---button--height) / 0.75); padding: 0.1em calc(var(--_spacing---26) / 0.75) 0 calc(var(--_spacing---26) / 0.75 + var(--_typography-role---letter-spacing--button)); justify-content: center; align-items: center; gap: calc(var(--_spacing---8) / 0.75); }
+.nav-button .button-label { height: calc(2.1875em / 0.75); padding: 0.1em calc(var(--_spacing---16) / 0.75) 0 calc(var(--_spacing---16) / 0.75 + var(--_typography-role---letter-spacing--button)); }
+.nav-button.is-compact .button-label { height: calc(1.875em / 0.75); padding: 0.1em calc(var(--_spacing---12) / 0.75) 0 calc(var(--_spacing---12) / 0.75 + var(--_typography-role---letter-spacing--button)); }
+.pill-button-icon, .nav-button-icon { font-size: 1.1667em; }
+.pill-button .button-label.is-icon-end { padding-left: calc(var(--_spacing---26) / 0.75); }
+.nav-button .button-label.is-icon-end { padding-left: calc(var(--_spacing---16) / 0.75); }
+.nav-button.is-compact .button-label.is-icon-end { padding-left: calc(var(--_spacing---12) / 0.75); }
+
+/* repo-css: designer-cant — the hover choreography (child layers moved on
+   the parent's hover/focus, separate in/out timings, the focus ring on
+   ::after). Timings and curve from Osmo Button 020. */
+.pill-button::after, .nav-button::after, .bio-pill::after { content: ""; position: absolute; inset: -0.125em; z-index: 1; border-radius: var(--_radius---pill); pointer-events: none; transition: box-shadow 0.3s cubic-bezier(0.64, 0.05, 0, 1); }
+.pill-button:focus-visible::after, .nav-button:focus-visible::after, .bio-pill:focus-visible::after { box-shadow: 0 0 0 0.125em var(--btn-focus); }
+/* The outgoing label also fades: a translucent hover colour (nav Client Login, White 10) would show it. */
+.button-default .button-label { transition: translate 0.45s cubic-bezier(0.64, 0.05, 0, 1), scale 0.45s cubic-bezier(0.64, 0.05, 0, 1), opacity 0.3s cubic-bezier(0.64, 0.05, 0, 1); }
+.button-hover { translate: 0 calc(100% + 1px) 0; transition: translate 0.45s cubic-bezier(0.64, 0.05, 0, 1); }
+.button-hover .button-label { translate: 0 25% 0; transition: translate 0.45s cubic-bezier(0.64, 0.05, 0, 1); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.pill-button, .nav-button, .bio-pill):is(:hover, :focus-visible) .button-default .button-label,
+  [data-hover]:is(:hover, :focus-visible) .button-default .button-label {
+    translate: 0 -25% 0;
+    scale: 0.85;
+    opacity: 0;
+    transition: translate 0.95s cubic-bezier(0.64, 0.05, 0, 1), scale 0.95s cubic-bezier(0.64, 0.05, 0, 1), opacity 0.25s cubic-bezier(0.64, 0.05, 0, 1);
+  }
+  :is(.pill-button, .nav-button, .bio-pill):is(:hover, :focus-visible) .button-hover,
+  [data-hover]:is(:hover, :focus-visible) .button-hover { translate: 0 0 0; transition-delay: 0.05s; }
+  :is(.pill-button, .nav-button, .bio-pill):is(:hover, :focus-visible) .button-hover .button-label,
+  [data-hover]:is(:hover, :focus-visible) .button-hover .button-label { translate: 0 0 0; transition-delay: 0.065s; }
+}
+/* Reduced motion: the hover layer swaps in, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .button-hover, .button-hover .button-label { translate: none; transition: none; }
+  .button-hover { opacity: 0; }
+  :is(.pill-button, .nav-button, .bio-pill):is(:hover, :focus-visible) .button-hover { opacity: 1; }
+}
+
+
+/* Icon Button — the 44px round + (spec "Icon button (+)"): 1px Navy 20; hover / active column navy fill; Is Open rotates 45° to ×. */
+.icon-button {
+  display: flex;
+  width: 2.75em;
+  height: 2.75em;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  border: 1px solid var(--_colors---navy-tint--navy-20);
+  border-radius: var(--_radius---pill);
+  background-color: transparent;
+  color: var(--_colors---brand--navy);
+  cursor: pointer;
+  transition: background-color 300ms cubic-bezier(0.64, 0.05, 0, 1), color 300ms cubic-bezier(0.64, 0.05, 0, 1), border-color 300ms cubic-bezier(0.64, 0.05, 0, 1);
+}
+.icon-button:hover, .icon-button.is-filled { border-color: var(--_colors---brand--navy); background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
+.icon-button-glyph { font-size: 1.125em; transition: transform 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+.icon-button.is-open .icon-button-glyph { transform: rotate(45deg); }
+
+
+/* Link Line — the hover underline on link text: in from the left on hover,
+   out to the right on leave. Drawn as the text's background, so a link on
+   two lines (an address) underlines every line. Put it on the span that
+   holds the text inside the link (not around the icon). */
+.link-line { padding-bottom: 0.06em; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 100% 100%; background-size: 0% 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+/* repo-css: designer-cant — the line on the parent link's hover / focus. */
+a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; background-size: 100% 1px; }
+/* A link set on separate lines (an address): one Link Line per line; Is Line 2 follows 80ms later, in and out. */
+.link-line.is-line-2 { transition-delay: 80ms; }
+@media (prefers-reduced-motion: reduce) { .link-line { transition: none; } }
+
+/* Text Link — inline link with ↗ (spec "Checkbox & links"): Text Link style; hover the Link Line draws under the words and the arrow moves 2px ↗. */
+.text-link { display: inline-flex; align-items: center; gap: calc(var(--_spacing---4) / 0.875); color: inherit; }
+.text-link-icon { transition: transform 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+.text-link:hover .text-link-icon { transform: translate(calc(var(--_spacing---2) / 0.875), calc(var(--_spacing---2) / -0.875)); }
+
+
+/* G | Nav — the floating glass pill (Navy 45 + blur 24), logo centred; the menu opens a cream panel under it. Mobile (≤767): a full-width bar and a full-screen navy sheet. */
+.g-nav {
+  position: relative;
+  display: flex;
+  width: 48.1875em;
+  max-width: 100%;
+  height: var(--_layout---nav--height);
+  padding: var(--_spacing---10) var(--_spacing---14) var(--_spacing---10) var(--_spacing---28);
+  justify-content: space-between;
+  align-items: center;
+  border-radius: var(--_radius---32);
+  background-color: var(--_colors---navy-tint--navy-45);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  color: var(--_colors---brand--cream);
+  pointer-events: auto;
+}
+.nav-group { display: flex; align-items: center; gap: var(--_spacing---28); }
+.nav-group.is-right { gap: var(--_spacing---8); }
+.nav-link {
+  position: relative;
+  padding: calc(var(--_spacing---4) / 0.75) 0;
+  font-size: var(--_typography-role---size--button);
+  font-weight: var(--_typography-role---weight--button);
+  line-height: var(--_typography-role---line-height--button);
+  letter-spacing: var(--_typography-role---letter-spacing--button);
+  text-transform: uppercase;
+}
+.nav-link-line { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background-color: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+/* In from the left on hover; out to the right on leave (origin swaps). */
+.nav-link:hover .nav-link-line { transform: scaleX(1); transform-origin: 0 50%; }
+.nav-link.w--current .nav-link-line { transform: scaleX(1); }
+.nav-menu-button { display: flex; width: 1.375em; height: 1.375em; padding: 0; justify-content: center; align-items: center; border: 0; background: transparent; color: inherit; font-size: 1em; cursor: pointer; }
+.nav-menu-icon { display: block; }
+.nav-menu-icon.is-close { display: none; font-size: 1.25em; }
+.g-nav.is-open .nav-menu-icon.is-menu { display: none; }
+.g-nav.is-open .nav-menu-icon.is-close { display: block; }
+.nav-logo { position: absolute; left: 50%; top: 50%; width: 5.1875em; transform: translate(-50%, -50%); }
+.logo { display: block; width: 100%; height: auto; }
+.nav-mobile-only { display: none; }
+
+/* Nav Menu — the panel the menu button opens (js-state .is-open on G | Nav). */
+.nav-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + var(--_spacing---14));
+  display: none;
+  padding: var(--_spacing---36) var(--_spacing---40);
+  gap: var(--_spacing---40);
+  border-radius: var(--_radius---20);
+  background-color: var(--_colors---brand--cream);
+  color: var(--_colors---brand--navy);
+  box-shadow: 0 1.875em 3.75em #08122159;
+}
+.g-nav.is-open .nav-menu { display: flex; }
+.nav-menu-col { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--_spacing---4); }
+.nav-menu-col.is-side { flex: none; width: 12.5em; gap: var(--_spacing---14); }
+.nav-menu-head { margin-bottom: var(--_spacing---14); }
+.nav-menu-head.is-gap { margin-top: var(--_spacing---18); margin-bottom: 0; }
+.nav-anchor { display: flex; align-items: center; gap: var(--_spacing---18); padding: var(--_spacing---6) 0; opacity: 0.55; transition: opacity 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+.nav-anchor:hover, .nav-anchor.w--current { opacity: 1; }
+.nav-anchor-num { width: 1.75em; flex: none; }
+.nav-menu-links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--_spacing---4); }
+.nav-menu-actions { display: none; gap: var(--_spacing---18); }
+.nav-backdrop { position: fixed; inset: 0; z-index: -1; display: none; background-color: var(--_colors---navy-tint--navy-45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: auto; }
+.g-nav-w.is-open .nav-backdrop { display: block; }
+
+@media screen and (max-width: 767px) {
+  .g-nav { width: 100%; padding: 0 var(--_spacing---14) 0 var(--_spacing---10); border-radius: 0; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .nav-desktop-only { display: none; }
+  .nav-mobile-only { display: flex; }
+  .nav-logo { width: 4.5625em; }
+  .nav-menu { position: fixed; inset: 0; z-index: -1; flex-direction: column; gap: var(--_spacing---30); padding: calc(var(--_layout---nav--height) + var(--_spacing---56)) var(--_spacing---24) var(--_spacing---32); overflow-y: auto; border-radius: 0; background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); box-shadow: none; }
+  .nav-menu-col { flex: none; gap: var(--_spacing---30); }
+  .nav-menu-head { margin-bottom: 0; }
+  .nav-anchor { gap: var(--_spacing---14); padding: 0; opacity: 1; }
+  .nav-anchor-num { width: auto; opacity: 0.55; }
+  .nav-anchor-title { font-size: var(--_typography-scale---size--40); line-height: var(--_typography-role---line-height--h3); letter-spacing: var(--_typography-scale---letter-spacing--snug); }
+  .nav-menu-col.is-side { width: 100%; padding-top: var(--_spacing---30); border-top: 1px solid var(--_colors---cream-tint--cream-10); }
+  .nav-menu-col.is-side .nav-menu-head { display: none; }
+  .nav-menu-links { flex-direction: row; flex-wrap: wrap; gap: var(--_spacing---24); }
+  .nav-menu-links.is-pages { font-size: var(--_typography-role---size--body-large); }
+  .nav-menu-actions { display: flex; margin-top: auto; }
+}
+
+
+/* Arch — the arched photo window (hero, about) with its dotted outline. */
+.arch { position: relative; width: 100%; aspect-ratio: 1200 / 545; overflow: hidden; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.arch-media { width: 100%; height: 100%; object-fit: cover; }
+.arch-ring { position: absolute; left: -4.4%; top: -4.4%; width: 108.8%; pointer-events: none; }
+.arch-w { position: relative; width: 100%; max-width: 75em; margin: 0 auto; }
+
+
+/* Photo — rounded photo frames: Is Round (circle), Is Sharp (era cards), with caption and grades. */
+.photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--_radius---10); }
+.photo.is-sharp { border-radius: var(--_radius---4); }
+.photo.is-round { border-radius: var(--_radius---pill); aspect-ratio: 1; }
+.photo-caption { margin-top: var(--_spacing---12); }
+.photo-stack { position: relative; width: 20em; aspect-ratio: 320 / 420; }
+.photo-stack-item { position: absolute; inset: 0; border-radius: var(--_radius---4); overflow: hidden; transform-origin: 50% 100%; }
+.photo-grade { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(180deg, #182e5017 0%, #182e502e 50%, #182e50c9 100%); }
+.photo-grade.is-bottom { background-image: linear-gradient(180deg, #182e501a 42%, #182e50eb 79%); }
+.photo-grade.is-navy-fade { background-image: linear-gradient(180deg, #182e5059 0%, #182e5073 55%, #182e50 100%); }
+
+
+/* Compare Card — the "Two models" cards: grey glass vs Ponta navy. */
+.compare-card { display: flex; flex-direction: column; padding: var(--_spacing---28); border-radius: var(--_radius---10); background-color: var(--_colors---navy-tint--navy-10); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.compare-card.is-brand { background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
+.compare-label { padding-bottom: calc(var(--_spacing---24) / 0.75); }
+/* Label Head — a label that heads a list starting with a rule (contact card): 16px clear of the line (÷ 0.75, the 12px label). */
+.label-head { padding-bottom: calc(var(--_spacing---16) / 0.75); }
+.compare-row { display: flex; align-items: center; gap: var(--_spacing---16); padding: var(--_spacing---24) 0; border-top: 1px solid var(--_colors---navy-tint--navy-10); }
+.compare-card.is-brand .compare-row { border-top-color: var(--_colors---cream-tint--cream-20); }
+.compare-icon { display: flex; width: 2.25em; height: 2.25em; justify-content: center; align-items: center; flex: none; border: 1px solid currentColor; border-radius: var(--_radius---pill); opacity: 0.6; font-size: 0.75em; }
+
+
+/* Expertise Column — one of four service columns; hover fills cream and the + button navy. */
+.expertise-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; border-bottom: 1px solid var(--_colors---navy-tint--navy-10); }
+.expertise-col { display: flex; min-height: 38.75em; padding: var(--_spacing---56) var(--_spacing---40) var(--_spacing---40); flex-direction: column; align-items: flex-start; border-left: 1px solid var(--_colors---navy-tint--navy-10); background-color: var(--_colors---brand--white); transition: background-color 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+.expertise-col:first-child { border-left: 0; }
+.expertise-col:hover { background-color: var(--_colors---brand--cream); }
+.expertise-col:hover .icon-button { border-color: var(--_colors---brand--navy); background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
+.expertise-icon { width: 4em; height: 4em; margin-top: var(--_spacing---64); }
+.expertise-title { margin-top: auto; }
+.expertise-text { max-width: 17em; margin-top: var(--_spacing---24); margin-bottom: var(--_spacing---40); }
+@media screen and (max-width: 991px) {
+  .expertise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .expertise-col:nth-child(3) { border-left: 0; }
+  .expertise-col { min-height: 30em; border-top: 1px solid var(--_colors---navy-tint--navy-10); }
+}
+@media screen and (max-width: 479px) {
+  .expertise-grid { grid-template-columns: minmax(0, 1fr); }
+  .expertise-col { border-left: 0; min-height: 0; }
+}
+
+
+/* Partner Card — headshot card; the bio pill opens it to navy with the bio (Is Open, js-state). */
+.partner-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; gap: var(--_spacing---24); align-items: start; }
+.partner-card { position: relative; display: flex; min-height: 25.25em; padding: var(--_spacing---24); flex-direction: column; justify-content: space-between; align-items: center; overflow: hidden; border-radius: var(--_radius---10); background-color: var(--_colors---brand--cream); color: var(--_colors---brand--navy); transition: background-color 300ms cubic-bezier(0.64, 0.05, 0, 1), color 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+.partner-card.is-open { background-color: var(--_colors---brand--navy); color: var(--_colors---brand--white); }
+.partner-card-head { display: flex; width: 100%; flex-direction: column; gap: var(--_spacing---16); }
+.partner-card-bio { display: none; color: var(--_colors---brand--cream); }
+.partner-card.is-open .partner-card-bio { display: block; }
+@media screen and (max-width: 991px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen and (max-width: 479px) { .partner-grid { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* Bio Pill — white pill, 42 high: Text Link label + 26px navy circle with +. Same layers and hover as Button (Button 020): navy rises with a white label and cream circle. Open (card Is Open): a 42px circle with the × (+ turned 45°). */
+.bio-pill {
+  --btn-bg: var(--_colors---brand--white);
+  --btn-border: transparent;
+  --btn-color: var(--_colors---brand--navy);
+  --btn-hover: var(--_colors---brand--navy);
+  --btn-hover-color: var(--_colors---brand--white);
+  --btn-focus: var(--_colors---brand--navy);
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--_typography-role---size--link);
+  font-weight: var(--_typography-role---weight--link);
+  line-height: var(--_typography-role---line-height--link);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+/* Own font size is Link (14px = 0.875em): ÷ 0.875. */
+.bio-pill .button-label { height: calc(2.625em / 0.875); padding: 0 calc(var(--_spacing---8) / 0.875) 0 calc(var(--_spacing---18) / 0.875); gap: calc(var(--_spacing---10) / 0.875); }
+/* Open / close morph: the label collapses to nothing and the padding evens
+   out, so the same pill becomes the 42px close circle (and back). */
+.bio-pill-label { display: inline-block; max-width: 9em; overflow: hidden; transition: max-width 0.5s cubic-bezier(0.64, 0.05, 0, 1), opacity 0.3s cubic-bezier(0.64, 0.05, 0, 1); }
+.bio-pill .button-label { transition: padding 0.5s cubic-bezier(0.64, 0.05, 0, 1), gap 0.5s cubic-bezier(0.64, 0.05, 0, 1), translate 0.45s cubic-bezier(0.64, 0.05, 0, 1), scale 0.45s cubic-bezier(0.64, 0.05, 0, 1), opacity 0.3s cubic-bezier(0.64, 0.05, 0, 1); }
+.bio-pill .button-bg, .bio-pill .button-hover-bg { transition: background-color 0.45s cubic-bezier(0.64, 0.05, 0, 1); }
+.partner-card.is-open .bio-pill-label { max-width: 0; opacity: 0; }
+.partner-card.is-open .bio-pill .button-label { padding: 0 calc(var(--_spacing---8) / 0.875); gap: 0; }
+.bio-pill-icon { font-size: 1.857em; transition: transform 0.5s cubic-bezier(0.64, 0.05, 0, 1), color 0.45s cubic-bezier(0.64, 0.05, 0, 1); }
+.bio-pill .button-hover .bio-pill-icon { color: var(--_colors---brand--cream); }
+.partner-card.is-open .bio-pill-icon { transform: rotate(45deg); }
+/* Open, on the navy card: the hover rises in cream, the × stays navy. */
+.partner-card.is-open .bio-pill { --btn-hover: var(--_colors---brand--cream); --btn-hover-color: var(--_colors---brand--navy); }
+.partner-card.is-open .bio-pill .button-hover .bio-pill-icon { color: var(--_colors---brand--navy); }
+
+
+/* Contact Card — the cream card listing inbox, phone, office. */
+.contact-card {
+  display: flex;
+  width: 100%;
+  max-width: 34.125em;
+  padding: var(--_spacing---40);
+  flex-direction: column;
+  border-radius: var(--_radius---10);
+  background-color: var(--_colors---brand--cream);
+  color: var(--_colors---brand--navy);
+  box-shadow: 0 2.5em 5em #182e501a;
+}
+.contact-row { display: flex; width: 100%; padding: var(--_spacing---22) 0; align-items: center; gap: var(--_spacing---12); border-top: 1px solid var(--_colors---navy-tint--navy-10); }
+.contact-row-body { display: flex; flex: 1; flex-direction: column; gap: var(--_spacing---6); }
+.contact-row-arrow { transition: transform 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+.contact-row:hover .contact-row-arrow { transform: translate(2px, -2px); }
+.button-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--_spacing---10) var(--_spacing---20); }
+.contact-card .button-row, .contact-card > .body-s { padding-top: var(--_spacing---24); }
+
+
+/* Form — the contact form: fields (label 8px above), the I am… chips, the custom checkbox. */
+.form-card { display: flex; flex-direction: column; gap: var(--_spacing---28); }
+.field { display: flex; flex: 1; flex-direction: column; gap: var(--_spacing---8); }
+.field-row { display: flex; gap: var(--_spacing---16); }
+.form-input.is-area { height: auto; min-height: calc(7.5em / 0.9375); padding-top: calc(var(--_spacing---16) / 0.9375); resize: vertical; }
+.chip-group { display: flex; flex-wrap: wrap; gap: var(--_spacing---8); }
+.chip.is-active { background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
+.consent { display: flex; align-items: flex-start; gap: var(--_spacing---12); }
+.checkbox { display: grid; width: 1.25em; height: 1.25em; margin: 0; flex: none; place-content: center; appearance: none; -webkit-appearance: none; border: 1px solid var(--_colors---navy-tint--navy-20); border-radius: var(--_radius---4); background-color: var(--_colors---brand--white); cursor: pointer; transition: background-color 300ms cubic-bezier(0.64, 0.05, 0, 1), border-color 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+.checkbox:checked { border-color: var(--_colors---brand--navy); background-color: var(--_colors---brand--navy); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23F3F2ED' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 0.75em; background-position: center; background-repeat: no-repeat; }
+@media screen and (max-width: 479px) { .field-row { flex-direction: column; } }
+
+
+/* Era — the pinned timeline: index, dots, photo stack, progress. */
+.era-list { display: flex; flex-direction: column; gap: var(--_spacing---22); }
+.era-item { display: flex; align-items: center; gap: var(--_spacing---14); padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; opacity: 0.6; transition: opacity 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+.era-item.is-active { opacity: 1; }
+.era-dot { width: 0.75em; height: 0.75em; flex: none; }
+.progress-track { position: relative; width: 100%; height: 2px; overflow: hidden; background-color: var(--_colors---navy-tint--navy-10); }
+.progress-bar { position: absolute; inset: 0; background-color: var(--_colors---brand--navy); transform-origin: 0 50%; transform: scaleX(0.25); }
+.scroll-hint { display: inline-flex; flex-direction: column; gap: var(--_spacing---14); }
+.scroll-hint .progress-track { height: 1px; background-color: var(--_colors---navy-tint--navy-20); }
+
+
+/* Stat — the big serif figures ($4 billion) with their line, the row and divider. */
+.stat { display: flex; flex-direction: column; gap: var(--_spacing---24); }
+.stat-text { max-width: 25em; }
+.stat-divider { width: 1px; align-self: stretch; background-color: currentColor; }
+.stat-row { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); grid-template-rows: auto; gap: var(--_spacing---100); width: 100%; }
+@media screen and (max-width: 991px) { .stat-row { grid-template-columns: minmax(0, 1fr); gap: var(--_spacing---40); } .stat-row .stat-divider { display: none; } }
+
+
+/* Press Row — "Third-party validation": serif name left, award right, cream rules. */
+.press-row { display: grid; grid-template-columns: 1fr 32.5em; grid-template-rows: auto; align-items: center; padding: var(--_spacing---28) 0; border-top: 1px solid currentColor; }
+.press-row:last-child { border-bottom: 1px solid currentColor; }
+@media screen and (max-width: 767px) { .press-row { grid-template-columns: minmax(0, 1fr); gap: var(--_spacing---12); } }
+
+
+/* Bridge Coin — the round $ end of the fees → partnership diagram. */
+.bridge-coin { display: flex; width: 5em; height: 5em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); color: var(--_colors---brand--navy); }
+
+
+/* G | Footer — footer grid, H4 link list (hover: italic), contact column, legal text. */
+.footer-inner { position: relative; z-index: 1; display: flex; width: 100%; max-width: var(--_layout---container--max-width); margin: 0 auto; flex-direction: column; gap: var(--_spacing---24); }
+.footer-grid { display: flex; justify-content: space-between; gap: var(--_spacing---40); }
+.footer-cols { display: flex; width: 29.875em; justify-content: space-between; gap: var(--_spacing---40); }
+.footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--_spacing---16); }
+.footer-link-icon { font-size: 0.55em; vertical-align: 0.2em; }
+.footer-logo { width: 5.0625em; }
+.footer-rule { height: 1px; background-color: var(--_colors---cream-tint--cream-10); }
+.footer-legal { display: flex; flex-direction: column; gap: var(--_spacing---16); opacity: 0.4; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: var(--_spacing---56); }
+@media screen and (max-width: 767px) {
+  .footer-grid, .footer-cols { flex-direction: column; width: 100%; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: var(--_spacing---16); }
+}
+
+
+/* repo-css: designer-cant — reduced motion: no transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .icon-button, .icon-button-glyph, .text-link-icon, .nav-link-line, .nav-anchor, .expertise-col, .partner-card, .bio-pill-icon, .chip, .checkbox, .era-item, .contact-row-arrow, .form-input { transition: none; }
+}
+
+/* repo-css: designer-cant — pressed state for every control (the template's
+   check:states): a slight press while held. */
+:is(.pill-button, .nav-button, .icon-button, .bio-pill, .chip, .era-item) { transition-property: scale, background-color, color, border-color, opacity, padding; }
+:is(.pill-button, .nav-button, .icon-button, .bio-pill, .chip, .era-item):active { scale: 0.97; }
+@media (prefers-reduced-motion: reduce) { :is(.pill-button, .nav-button, .icon-button, .bio-pill, .chip, .era-item):active { scale: none; opacity: 0.85; } }
+
+/* G | Grid W — the 12-column layout grid over the page (design aid). Fixed
+   over everything, never takes clicks; lined up with S Wrapper: the section's
+   side padding, then the container's max width, centred. Is Visible shows it
+   (js-state, Shift + G). */
+.g-grid-w { position: fixed; inset: 0; z-index: 9999; display: none; padding: 0 var(--_layout---section--padding-h); pointer-events: none; }
+.g-grid-w.is-visible { display: block; }
+.g-grid { display: grid; width: 100%; max-width: var(--_layout---container--max-width); height: 100%; margin: 0 auto; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 100%; grid-column-gap: var(--_layout---grid--gap); grid-row-gap: 0; }
+.g-grid-col { height: 100%; padding: 0; border-right: 1px solid #e5484d40; border-left: 1px solid #e5484d40; background-color: #e5484d14; font-size: inherit; }
+/* Tablet: 8 columns; mobile (landscape and portrait): 4. The extra columns
+   are hidden (repo-css: designer-cant — :nth-child). */
+@media screen and (max-width: 991px) {
+  .g-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .g-grid-col:nth-child(n + 9) { display: none; }
+}
+@media screen and (max-width: 767px) {
+  .g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g-grid-col:nth-child(n + 5) { display: none; }
+}
+/* G | Grid Frame — the edges of the 1440 design frame (90em, centred):
+   dashed blue lines, so they read apart from the red columns. On screens up
+   to 1440 they sit on the window's edges. */
+.g-grid-frame { position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 90em); padding: 0; border-right: 1px dashed #3e63dd99; border-left: 1px dashed #3e63dd99; transform: translateX(-50%); font-size: inherit; }

@@ -139,8 +139,9 @@ export async function pixelDiff(b, a, c) {
 }
 
 // ---- the prototype folder, for the checks that read its files (no browser)
-// --root wins; else `prototypeDir` in the config (default ../prototype, the
-// workspace layout); else the current directory when it is a prototype.
+// --root wins; else `prototypeDir` in the config; else prototype/ in the repo
+// (new-project puts it there), then ../prototype (the older workspace
+// layout); else the current directory when it is a prototype.
 export function prototypeDir(rootArg) {
   const tried = [];
   const ok = (d) => { tried.push(d); return fs.existsSync(path.join(d, 'webflow-snapshot')) || fs.existsSync(path.join(d, 'partials')); };
@@ -149,8 +150,8 @@ export function prototypeDir(rootArg) {
     const file = findConfig();
     if (file) {
       const cfg = JSON.parse(fs.readFileSync(file, 'utf8'));
-      const d = path.resolve(path.dirname(file), cfg.prototypeDir ?? '../prototype');
-      if (ok(d)) return d;
+      const dirs = cfg.prototypeDir ? [cfg.prototypeDir] : ['prototype', '../prototype'];
+      for (const rel of dirs) { const d = path.resolve(path.dirname(file), rel); if (ok(d)) return d; }
     }
     if (ok(process.cwd())) return process.cwd();
   }

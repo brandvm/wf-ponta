@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Components · Ponta design system</title>
+<!-- @include partials/head.html -->
+<link rel="stylesheet" href="/src/css/sg-ponta.css">
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body class="sg-body">
+<!-- @include partials/grid.html -->
+<!-- @include partials/sg-top.html -->
+
+<section class="sg-hero" id="top">
+  <div class="s-texture" aria-hidden="true"><img class="s-texture-media" src="/images/textures/leaf-shadows.webp" alt=""></div>
+  <div class="sg-hero-inner">
+    <p class="label-text">Design system · 02</p>
+    <div class="sg-hero-row">
+      <h1 class="sg-hero-title">Components</h1>
+      <div class="sg-hero-side">
+        <p class="sg-hero-lede">Every building block on the three pages, live: hover, click and tab through them. Each row lists the classes it is made of and the Webflow component it becomes. Interactions are specified on the Motion page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sg-layout">
+  <nav class="sg-index" aria-label="Sections" data-sg-nav>
+    <p class="sg-index-label">On this page</p>
+    <a class="sg-index-link" href="#buttons">Buttons &amp; elements</a>
+    <a class="sg-index-link" href="#navigation">Navigation &amp; menu</a>
+    <a class="sg-index-link" href="#form-elements">Forms</a>
+    <a class="sg-index-link" href="#cards">Cards</a>
+    <a class="sg-index-link" href="#columns">Expertise columns</a>
+    <a class="sg-index-link" href="#data">Timeline &amp; figures</a>
+    <a class="sg-index-link" href="#footer-spec">Footer</a>
+  </nav>
+
+  <div class="sg-content">
+
+    <!-- 01 Buttons -->
+    <section class="sg-section" id="buttons">
+      <div class="sg-section-head">
+        <span class="sg-section-num">01</span>
+        <h2 class="sg-section-title">Buttons &amp; elements</h2>
+        <p class="sg-section-lede">All buttons are pills (radius 999) in Caps/Button. Every hover: 300ms cubic-bezier(.16, 1, .3, 1). About ten one-off button variants in the layouts are merged into these.</p>
+      </div>
+      <div class="sg-rows">
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Button</span><span class="sg-class">.pill-button</span><span class="sg-class">.pill-button.is-outline</span><p class="sg-note">Primary: navy fill, cream text; hover Navy 600. Outline: 1px Navy 20%; hover navy fill, cream text. Height 45, padding 0 26; optional arrow after the label moves 4px right on hover.</p></div>
+          <div class="sg-panel is-cream">
+            <a class="pill-button" href="#buttons"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">See how ownership works</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">See how ownership works</span></span></span></a>
+            <a class="pill-button" href="#buttons"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label is-icon-end">Meet the people behind it <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-icon-end is-hover">Meet the people behind it <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span></span></a>
+            <a class="pill-button is-outline" href="#buttons"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label is-icon-end">Meet the partners <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-icon-end is-hover">Meet the partners <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span></span></a>
+          </div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Button — on dark</span><span class="sg-class">.section.is-dark</span><p class="sg-note">Same component; on navy the theme makes it Light (cream fill, navy text; hover white) and Outline Light (1px Cream 30%; hover cream fill, navy text).</p></div>
+          <div class="sg-panel is-navy section is-dark">
+            <a class="pill-button" href="#buttons"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label is-icon-end">Get directions <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-icon-end is-hover">Get directions <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span></span></a>
+            <a class="pill-button is-outline" href="#buttons"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label is-icon-end">View our Form ADV <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-icon-end is-hover">View our Form ADV <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span></span></a>
+          </div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Nav buttons</span><span class="sg-class">.nav-button</span><span class="sg-class">.nav-button.is-outline</span><span class="sg-class">.nav-link</span><p class="sg-note">Inside the glass nav. Height 35. Client Login: 1px White 20% + user icon 14px; hover White 10% fill. Let’s Talk: cream; hover white. Nav links: Caps/Button, cream; hover a 1px underline grows from the left.</p></div>
+          <div class="sg-panel is-navy">
+            <a class="nav-button is-outline" href="#buttons"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label"><i class="icon-glyph ph ph-user nav-button-icon" aria-hidden="true">&nbsp;</i>Client Login</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover"><i class="icon-glyph ph ph-user nav-button-icon" aria-hidden="true">&nbsp;</i>Client Login</span></span></span></a>
+            <a class="nav-button" href="#buttons"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">Let’s Talk</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">Let’s Talk</span></span></span></a>
+            <a class="nav-link" href="#buttons">About<span class="nav-link-line"></span></a>
+            <a class="nav-link" href="#buttons">Form CRS<span class="nav-link-line"></span></a>
+          </div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Icon button (+)</span><span class="sg-class">.icon-button</span><span class="sg-class">.icon-button.is-filled</span><span class="sg-class">.icon-button.is-open</span><p class="sg-note">44 × 44 circle. Default 1px Navy 20%. Hover / active column: navy fill, cream icon. Open: the icon rotates 45° to ×.</p></div>
+          <div class="sg-panel is-cream">
+            <button class="icon-button" type="button" aria-label="More"><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button>
+            <button class="icon-button is-filled" type="button" aria-label="More"><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button>
+            <button class="icon-button is-filled is-open" type="button" aria-label="Close"><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button>
+          </div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Bio pill</span><span class="sg-class">.bio-pill · .bio-pill-label · .bio-pill-icon</span><p class="sg-note">White pill, 42 high, on photos and cards: Text/Link + a 26px navy circle with +. Hover: the same animation as the buttons, navy rising with a white label and a cream circle. Click opens the card to the navy bio (Cards below); open, it is a 42px circle with ×.</p></div>
+          <div class="sg-panel is-cream">
+            <button class="bio-pill" type="button"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label"><span class="bio-pill-label">Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover"><span class="bio-pill-label">Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span></span></button>
+          </div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Chip (form type)</span><span class="sg-class">.chip</span><span class="sg-class">.chip.is-active</span><p class="sg-note">The contact form’s “I am…” selector. Height 40, padding 0 18. Active: navy fill, cream text. Inactive: 1px Navy; hover Navy 10% fill.</p></div>
+          <div class="sg-panel is-cream">
+            <div class="chip-group" data-chip-group>
+              <button class="chip is-active" type="button" data-chip="prospective" aria-pressed="true">A prospective client</button>
+              <button class="chip" type="button" data-chip="existing" aria-pressed="false">An existing client</button>
+            </div>
+          </div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Input field</span><span class="sg-class">.field</span><span class="sg-class">.form-input</span><span class="sg-class">.form-input.is-area</span><span class="sg-class">.label-text</span><p class="sg-note">Label (Caps/Label, Navy) 8px above. Field: white, radius 8, height 56, padding 0 16, Body M. Placeholder Navy 200. Border 1px Navy 20% → focus 1px Navy. Textarea: same, min-height 120.</p></div>
+          <div class="sg-panel is-cream is-column">
+            <div class="field-row">
+              <label class="field"><span class="label-text">Full name</span><input class="form-input" type="text" placeholder="Jane Smith"></label>
+              <label class="field"><span class="label-text">Full name</span><input class="form-input" type="text" value="Jane Smith"></label>
+            </div>
+          </div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Checkbox &amp; links</span><span class="sg-class">.checkbox</span><span class="sg-class">.text-link</span><span class="sg-class">.footer-link</span><p class="sg-note">Checkbox 20 × 20, radius 4. Off: 1px Navy 20%, white. On: navy fill, cream check. Text link: Text/Link; hover a 1px underline grows from the left and the arrow moves 2px ↗. Footer links: Heading/H4 in cream; hover italic.</p></div>
+          <div class="sg-panel is-cream">
+            <input class="checkbox" type="checkbox" aria-label="Off">
+            <input class="checkbox" type="checkbox" checked="checked" aria-label="On">
+            <a class="text-link" href="#buttons"><span class="link-line">Client Login</span> <i class="icon-glyph ph ph-arrow-up-right text-link-icon" aria-hidden="true">&nbsp;</i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Navigation -->
+    <section class="sg-section" id="navigation">
+      <div class="sg-section-head">
+        <span class="sg-section-num">02</span>
+        <h2 class="sg-section-title">Navigation &amp; menu</h2>
+        <p class="sg-section-lede">Desktop: the glass pill (Navy 45% + blur 24, radius 32, 771 wide, 28px from the top). The menu button opens a cream panel under it: the page’s sections (“On this page”, numbered) and the pages and documents; the page behind dims (Navy 45% + blur 8). Mobile: a full-width bar — Let’s talk, the logo, the menu — that opens a full-screen navy sheet. The live nav is at the top of every site page.</p>
+      </div>
+      <div class="sg-rows">
+        <div class="sg-row is-stack">
+          <div class="sg-meta"><span class="sg-name">Desktop — open</span><span class="sg-class">.g-nav.is-open · .nav-menu · .nav-menu-col · .nav-anchor · .nav-menu-links</span><p class="sg-note">G | Nav W. Open state: Is Open. Anchors at 55%; hover / current 100%. Escape or the backdrop closes it.</p></div>
+          <div class="sg-panel is-navy is-flush sg-nav-photo">
+            <div class="sg-nav-stage is-open" inert>
+              <nav class="g-nav is-open" aria-label="Specimen">
+                <div class="nav-group">
+                  <span class="nav-menu-button"><i class="icon-glyph ph ph-x nav-menu-icon" aria-hidden="true">&nbsp;</i></span>
+                  <span class="nav-link">About</span>
+                  <span class="nav-link">Form CRS</span>
+                </div>
+                <span class="nav-logo"><img class="logo" src="/images/brand/logo.svg" width="116" height="60" alt=""></span>
+                <div class="nav-group is-right">
+                  <span class="nav-button is-outline"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label"><i class="icon-glyph ph ph-user nav-button-icon" aria-hidden="true">&nbsp;</i>Client Login</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover"><i class="icon-glyph ph ph-user nav-button-icon" aria-hidden="true">&nbsp;</i>Client Login</span></span></span></span>
+                  <span class="nav-button"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">Let’s Talk</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">Let’s Talk</span></span></span></span>
+                </div>
+                <div class="nav-menu">
+                  <div class="nav-menu-col">
+                    <p class="label-text nav-menu-head">On this page</p>
+                    <span class="nav-anchor"><span class="label-text nav-anchor-num">01</span><span class="d5 nav-anchor-title">The model</span></span>
+                    <span class="nav-anchor w--current"><span class="label-text nav-anchor-num">02</span><span class="d5 nav-anchor-title">What we do</span></span>
+                    <span class="nav-anchor"><span class="label-text nav-anchor-num">03</span><span class="d5 nav-anchor-title">Our team</span></span>
+                    <span class="nav-anchor"><span class="label-text nav-anchor-num">04</span><span class="d5 nav-anchor-title">Our home</span></span>
+                    <span class="nav-anchor"><span class="label-text nav-anchor-num">05</span><span class="d5 nav-anchor-title">Contact</span></span>
+                  </div>
+                  <div class="nav-menu-col is-side">
+                    <p class="label-text nav-menu-head">Pages</p>
+                    <div class="nav-menu-links is-pages"><span>Home</span><span>About</span><span>Contact</span></div>
+                    <p class="label-text nav-menu-head is-gap">Documents</p>
+                    <div class="nav-menu-links body-m"><span>Form CRS <i class="icon-glyph ph ph-arrow-up-right" aria-hidden="true">&nbsp;</i></span><span>Form ADV <i class="icon-glyph ph ph-arrow-up-right" aria-hidden="true">&nbsp;</i></span></div>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Forms -->
+    <section class="sg-section" id="form-elements">
+      <div class="sg-section-head">
+        <span class="sg-section-num">03</span>
+        <h2 class="sg-section-title">Forms</h2>
+        <p class="sg-section-lede">The contact form: label above, white 56px field, 8px corners, navy focus. “I am…” is a single-choice pill group.</p>
+      </div>
+      <div class="sg-rows">
+        <div class="sg-row is-stack">
+          <div class="sg-meta"><span class="sg-name">Contact form</span><span class="sg-class">.form-card · .field · .field-row · .chip-group · .consent · .checkbox</span><span class="sg-class">.form-input · .label-text · .chip</span><p class="sg-note">Chips: one choice at a time. Placeholder Navy 200. Consent copy is legal — confirm wording.</p></div>
+          <div class="sg-panel is-cream is-column">
+            <form class="form-card" action="#">
+              <div class="field" data-chip-group>
+                <p class="label-text" id="iam-label">I am…</p>
+                <div class="chip-group" role="group" aria-labelledby="iam-label">
+                  <button class="chip is-active" type="button" data-chip="prospective" aria-pressed="true">A prospective client</button>
+                  <button class="chip" type="button" data-chip="existing" aria-pressed="false">An existing client</button>
+                  <button class="chip" type="button" data-chip="media" aria-pressed="false">Media / other</button>
+                </div>
+                <input type="hidden" name="I am" value="prospective" data-chip-value>
+              </div>
+              <div class="field-row">
+                <label class="field"><span class="label-text">Full name</span><input class="form-input" type="text" name="name" placeholder="Jane Smith" autocomplete="name"></label>
+                <label class="field"><span class="label-text">Email</span><input class="form-input" type="email" name="email" placeholder="jane@email.com" autocomplete="email"></label>
+              </div>
+              <label class="field"><span class="label-text">Phone (optional)</span><input class="form-input" type="tel" name="phone" placeholder="(407) 000-0000" autocomplete="tel"></label>
+              <label class="field"><span class="label-text">Message</span><textarea class="form-input is-area" name="message" placeholder="How can we help?"></textarea></label>
+              <label class="consent"><input class="checkbox" type="checkbox" name="consent" checked="checked"><span class="body-s">I agree to the Privacy Policy. Please don’t include account numbers or other personal financial information in this form.</span></label>
+              <div class="button-row">
+                <button class="pill-button" type="submit"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label is-icon-end">Send message&nbsp; <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-icon-end is-hover">Send message&nbsp; <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span></span></button>
+                <span class="body-s">Replies come from info@[domain TBC]</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Cards -->
+    <section class="sg-section" id="cards">
+      <div class="sg-section-head">
+        <span class="sg-section-num">04</span>
+        <h2 class="sg-section-title">Cards</h2>
+        <p class="sg-section-lede">10px corners throughout. Compare cards set the two models side by side; partner cards open to the bio; the contact card lists the ways in.</p>
+      </div>
+      <div class="sg-rows">
+        <div class="sg-row is-stack">
+          <div class="sg-meta"><span class="sg-name">Compare Card</span><span class="sg-class">.compare-card · .compare-card.is-brand · .compare-label · .compare-row · .compare-icon</span><p class="sg-note">Home “Two models”. Left: navy 5% glass over the leaf texture; right: navy with the logo.</p></div>
+          <div class="sg-panel is-cream">
+            <div class="s-texture" aria-hidden="true"><img class="s-texture-media" src="/images/textures/leaf-shadows.webp" alt=""></div>
+            <div class="sg-grid is-2">
+              <div class="compare-card">
+                <p class="label-text compare-label">Traditional firm</p>
+                <div class="compare-row"><span class="compare-icon"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></span><span class="d5">Transactional Relationship</span></div>
+                <div class="compare-row"><span class="compare-icon"><i class="icon-glyph ph ph-x" aria-hidden="true">&nbsp;</i></span><span class="d5">Opaque Structure</span></div>
+              </div>
+              <div class="compare-card is-brand">
+                <p class="label-text compare-label">Ponta Wealth Partners</p>
+                <div class="compare-row"><span class="compare-icon"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="d5">True Partnership</span></div>
+                <div class="compare-row"><span class="compare-icon"><i class="icon-glyph ph ph-check" aria-hidden="true">&nbsp;</i></span><span class="d5">Full Transparency</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sg-row is-stack">
+          <div class="sg-meta"><span class="sg-name">Partner Card</span><span class="sg-class">.partner-grid · .partner-card · .partner-card-head · .partner-card-bio</span><span class="sg-class is-js">.partner-card.is-open</span><p class="sg-note">C | Partner Card, CMS: Partners (Name, Position, Bio, Headshot). Staggered 0 / 40 / 80 / 0px. Headshots: from client.</p></div>
+          <div class="sg-panel">
+            <div class="partner-grid sg-partner-pair">
+              <article class="partner-card" data-bio-card data-component="C | Partner Card">
+                <div class="partner-card-head"><p class="d4" data-field="Name">Full Name</p><p data-field="Position">Position</p><p class="body-m partner-card-bio" id="bio-1" data-bio data-field="Bio">Lorem ipsum dolor sit amet consectetur. Elementum nisl lorem viverra mi donec blandit faucibus velit.</p></div>
+                <button class="bio-pill" type="button" aria-expanded="false" aria-controls="bio-1" data-bio-toggle><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span></span></button>
+              </article>
+              <article class="partner-card is-open" data-bio-card data-component="C | Partner Card">
+                <div class="partner-card-head"><p class="d4">Full Name</p><p>Position</p><p class="body-m partner-card-bio" id="bio-2" data-bio>Lorem ipsum dolor sit amet consectetur. Elementum nisl lorem viverra mi donec blandit faucibus velit. Lorem ipsum dolor sit amet consectetur.</p></div>
+                <button class="bio-pill" type="button" aria-expanded="true" aria-controls="bio-2" aria-label="Close bio" data-bio-toggle><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover"><span class="bio-pill-label" data-bio-label>Read full bio</span><i class="icon-glyph ph-fill ph-plus-circle bio-pill-icon" aria-hidden="true">&nbsp;</i></span></span></span></button>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="sg-row is-stack">
+          <div class="sg-meta"><span class="sg-name">Contact Card</span><span class="sg-class">.contact-card · .contact-row · .contact-row-body · .contact-row-arrow · .button-row</span><p class="sg-note">Cream card on navy, shadow 0 40 80 navy 10%. Each row is one link; the ↗ lifts on hover.</p></div>
+          <div class="sg-panel is-navy section is-dark">
+            <div class="contact-card">
+              <p class="label-text label-head">Contact</p>
+              <a class="contact-row" href="mailto:info@pontawealth.com"><span class="contact-row-body"><span class="label-text">General inbox</span><span class="d5"><span class="link-line">info@pontawealth.com</span></span></span><i class="icon-glyph ph ph-arrow-up-right contact-row-arrow" aria-hidden="true">&nbsp;</i></a>
+              <a class="contact-row" href="tel:+14074904820"><span class="contact-row-body"><span class="label-text">Main office line</span><span class="d5"><span class="link-line">407.490.4820</span></span></span><i class="icon-glyph ph ph-arrow-up-right contact-row-arrow" aria-hidden="true">&nbsp;</i></a>
+              <a class="contact-row" href="#cards"><span class="contact-row-body"><span class="label-text">Office</span><span class="d5"><span class="link-line">300 Garfield Ave. Suite 200</span><br><span class="link-line is-line-2">Winter Park, FL 32789</span></span></span><i class="icon-glyph ph ph-arrow-up-right contact-row-arrow" aria-hidden="true">&nbsp;</i></a>
+              <div class="button-row">
+                <a class="pill-button" href="mailto:info@pontawealth.com"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">Email us</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">Email us</span></span></span></a>
+                <a class="pill-button is-outline" href="tel:+14074904820"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">Call the office</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">Call the office</span></span></span></a>
+              </div>
+              <p class="body-s">Existing client?&nbsp; <a class="text-link" href="#cards"><span class="link-line">Client Login</span> <i class="icon-glyph ph ph-arrow-up-right text-link-icon" aria-hidden="true">&nbsp;</i></a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Expertise -->
+    <section class="sg-section" id="columns">
+      <div class="sg-section-head">
+        <span class="sg-section-num">05</span>
+        <h2 class="sg-section-title">Expertise columns</h2>
+        <p class="sg-section-lede">Four full-height columns split by navy 10% rules. Hovering a column washes it cream and fills its + button (Figma “Column (hover)”).</p>
+      </div>
+      <div class="sg-bleed" data-sg-bleed><div class="motion-grid-w">
+        <div class="expertise-grid is-on-grid" data-grid-exempt data-collection="Services">
+          <article class="expertise-col"><span class="d5">01</span><img class="expertise-icon" src="/images/icons/portfolio-engineering.svg" width="64" height="64" alt=""><h3 class="d4 expertise-title">Portfolio Engineering</h3><p class="body-m expertise-text">Customized asset allocation, to achieve your specific goals.</p><button class="icon-button" type="button" aria-label="More about Portfolio Engineering"><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button></article>
+          <article class="expertise-col"><span class="d5">02</span><img class="expertise-icon" src="/images/icons/advanced-planning.svg" width="64" height="64" alt=""><h3 class="d4 expertise-title">Advanced Planning</h3><p class="body-m expertise-text">Strategic guidance for estate planning and wealth transfer.</p><button class="icon-button" type="button" aria-label="More about Advanced Planning"><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button></article>
+          <article class="expertise-col"><span class="d5">03</span><img class="expertise-icon" src="/images/icons/tax-strategy.svg" width="64" height="64" alt=""><h3 class="d4 expertise-title">Tax Preparation &amp; Strategy</h3><p class="body-m expertise-text">Integrated tax advice, preparation, and exit strategies.</p><button class="icon-button" type="button" aria-label="More about Tax Preparation and Strategy"><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button></article>
+          <article class="expertise-col"><span class="d5">04</span><img class="expertise-icon" src="/images/icons/risk-management.svg" width="64" height="64" alt=""><h3 class="d4 expertise-title">Risk Management</h3><p class="body-m expertise-text">Implementation of defensive insurance and to protect your wealth from others.</p><button class="icon-button" type="button" aria-label="More about Risk Management"><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button></article>
+        </div>
+      </div></div>
+      <p class="sg-note"><span class="sg-flag is-question">Question</span> What does + open — a modal, an accordion, or a service page? Not in the frames.</p>
+    </section>
+
+    <!-- 06 Timeline & figures -->
+    <section class="sg-section" id="data">
+      <div class="sg-section-head">
+        <span class="sg-section-num">06</span>
+        <h2 class="sg-section-title">Timeline &amp; figures</h2>
+        <p class="sg-section-lede">The parts of the pinned timeline, the big track-record figures, and the press list. Their motion is on the Motion page.</p>
+      </div>
+      <div class="sg-rows">
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Era index</span><span class="sg-class">.era-list · .era-item · .era-dot</span><span class="sg-class is-js">.era-item.is-active</span><p class="sg-note">Buttons; the active one is semibold with a ringed dot.</p></div>
+          <div class="sg-panel is-cream">
+            <div class="era-list">
+              <button class="era-item is-active" type="button"><span class="era-dot"></span>1950s–80s</button>
+              <button class="era-item" type="button"><span class="era-dot"></span>1990s–2020s</button>
+              <button class="era-item" type="button"><span class="era-dot"></span>Today</button>
+              <button class="era-item" type="button"><span class="era-dot"></span>Next</button>
+            </div>
+          </div>
+        </div>
+        <div class="sg-row">
+          <div class="sg-meta"><span class="sg-name">Progress &amp; scroll hint</span><span class="sg-class">.progress-track · .progress-bar · .scroll-hint</span><p class="sg-note">2px navy bar at 10%; the fill is scaleX (era 1 of 4 = 25%).</p></div>
+          <div class="sg-panel is-cream is-column">
+            <div class="scroll-hint"><span class="nav-link">Scroll to move through the eras</span><div class="progress-track"><div class="progress-bar"></div></div></div>
+            <div class="progress-track"><div class="progress-bar"></div></div>
+          </div>
+        </div>
+        <div class="sg-row is-stack">
+          <div class="sg-meta"><span class="sg-name">Stat</span><span class="sg-class">.stat-row · .stat · .stat-text · .stat-divider</span><span class="sg-class">.d0</span><p class="sg-note">About “Track record”.</p></div>
+          <div class="sg-panel is-navy section is-dark">
+            <div class="stat-row"><div class="stat"><p class="d0">$4 billion</p><p class="body-l stat-text">Leadership with decades of experience managing over $4 billion in assets.</p></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><p class="d0">4</p><p class="body-l stat-text">Proven M&amp;A expertise with 4 previous wealth management transactions.</p></div></div>
+          </div>
+        </div>
+        <div class="sg-row is-stack">
+          <div class="sg-meta"><span class="sg-name">Press Row</span><span class="sg-class">.press-row</span><p class="sg-note">Serif D2 name, Body L award, cream rules. CMS candidate: Recognition.</p></div>
+          <div class="sg-panel is-navy section is-dark is-column">
+            <div class="press-row"><p class="d2">Barron's</p><p class="body-l">Top 100 Independent Advisor in the Country (10 Times)</p></div>
+            <div class="press-row"><p class="d2">Forbes</p><p class="body-l">Top 100 Advisor in the Country (5 Times)</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Footer -->
+    <section class="sg-section" id="footer-spec">
+      <div class="sg-section-head">
+        <span class="sg-section-num">07</span>
+        <h2 class="sg-section-title">Footer</h2>
+        <p class="sg-section-lede">The live footer (G | Footer W) closes this page below: logo, serif link list, contact column, disclosure, copyright and Back to top.</p>
+      </div>
+      <div class="sg-rows">
+        <div class="sg-row"><div class="sg-meta"><span class="sg-name">G | Footer</span><span class="sg-class">.g-footer-w · .g-footer</span><span class="sg-class">.footer-grid · .footer-cols · .footer-col · .footer-link · .footer-rule · .footer-bottom · .footer-logo</span></div><p class="sg-note">Footer links are Serif 40 / 1.1; external ones carry ↗. The leaf texture sits behind at 10%, blur 27px. Disclosure text: carried over verbatim from the current site (to supply).</p></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="g-main-w">
+<!-- @include partials/footer.html -->
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stage · Motion · Ponta design system</title>
+<!-- @include partials/head.html -->
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<!-- @include partials/grid.html -->
+<!-- Motion stage: a short page with the real nav, menu and page transition,
+     shown scaled inside the Motion page (Nav hide and show, Menu open, Page
+     transition). Open it on its own for full size. -->
+<!-- @include partials/transition.html -->
+<div class="g-page-w" data-transition-page>
+  <!-- @include partials/nav.html -->
+  <div class="g-main-w">
+    <main class="g-main" id="main">
+      <section class="motion-hero" id="top">
+        <div class="s-shade" data-leaf-shade="/images/textures/leaf-shade-hd.webp"></div>
+        <p class="label-text" data-reveal="blur">Winter Park, Florida</p>
+        <h1 class="motion-hero-title" data-reveal="blur" data-reveal-delay="0.1">The Bridge from Client to Partner</h1>
+        <p class="body-l" data-reveal="blur" data-reveal-delay="0.2">Independent wealth management, owned with the people it serves.</p>
+        <a class="pill-button" href="/design/style-guide/motion/stage/next" data-reveal="blur" data-reveal-delay="0.3"><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label is-icon-end">Next page <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-icon-end is-hover">Next page <i class="icon-glyph ph ph-arrow-right pill-button-icon" aria-hidden="true">&nbsp;</i></span></span></span></a>
+        <div class="scroll-cue" data-scroll-cue><span class="label-text">Scroll</span><span class="scroll-cue-line"></span></div>
+        <div class="arch-w"><div class="arch" data-reveal="grow" data-reveal-delay="0.35"><img class="arch-media" src="/images/photos/hero-bridge.webp" alt="" data-grow-media></div></div>
+      </section>
+      <div class="s-shift" data-bg-shift>
+        <div class="s-shift-part" data-bg="navy">
+          <p class="label-text">The model</p>
+          <h2 class="d1" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>We turn your management fee</span></span><span class="line-mask"><span class="line-inner" data-line>into an equity stake.</span></span></h2>
+          <p class="body-l" data-reveal="up">Scroll down: the nav slides away; scroll up: it comes back.</p>
+        </div>
+        <div class="s-shift-part" data-bg="cream">
+          <h2 class="d2" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>Open the menu to see it</span></span><span class="line-mask"><span class="line-inner" data-line>settle in over the shade.</span></span></h2>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

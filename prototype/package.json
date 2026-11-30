@@ -1,0 +1,34 @@
+{
+  "name": "prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5422 --strictPort",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "css": "node scripts/gen-webflow-css.mjs",
+    "classes": "node scripts/gen-class-list.mjs",
+    "check:snapshot": "node scripts/check-snapshot.mjs",
+    "check:drift": "node scripts/check-drift.mjs",
+    "css:published": "node scripts/css-from-published.mjs",
+    "screens": "node scripts/screens.mjs",
+    "check:states": "node scripts/check-states.mjs",
+    "measure:type": "node scripts/measure-type.mjs",
+    "fig": "node scripts/fig.mjs",
+    "check:canvas": "tsc --noEmit -p src/canvas && tsc --noEmit -p src/variables",
+    "canvas:shots": "node scripts/canvas-shots.mjs",
+    "dev:lan": "vite --host 0.0.0.0 --port 5422 --strictPort",
+    "variables": "node scripts/gen-variables.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "gsap": "3.13.0",
+    "typescript": "^5.6.0",
+    "vite": "^7.0.0"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

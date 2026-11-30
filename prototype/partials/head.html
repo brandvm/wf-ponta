@@ -1,0 +1,49 @@
+<!-- PROTOTYPE-ONLY: the prototype environment (/design/canvas) loads pages
+     with ?static for its Full page view. The page then runs as for a visitor
+     who prefers reduced motion (no pins, scrubs or scroll animations), so
+     every section shows laid out at once. Never in Webflow. -->
+<script>
+  if (/[?&]static\b/.test(location.search)) {
+    var mm = window.matchMedia.bind(window);
+    window.matchMedia = function (q) {
+      if (/prefers-reduced-motion:\s*reduce/.test(q)) {
+        return { matches: true, media: q, onchange: null, addListener: function () {}, removeListener: function () {}, addEventListener: function () {}, removeEventListener: function () {}, dispatchEvent: function () { return false; } };
+      }
+      return mm(q);
+    };
+  }
+</script>
+<!-- Fonts (proposal P2): Instrument Serif for display and headings, Inter
+     for body, labels and buttons. Both are Google Fonts (OFL). In Webflow:
+     Site settings › Fonts › Google Fonts, Instrument Serif 400 (+ italic)
+     and Inter 300–600. Inter is loaded as the variable font with its
+     optical-size axis; the Body tag sets font-optical-sizing: none so large
+     Inter (the home hero) keeps the design's width (conventions.md §5). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300..600&display=swap">
+<!-- Phosphor Icons, regular + fill. PROTOTYPE-ONLY stand-in: on the site the
+     icon font is bundled in the repo's styles.css (`pnpm phosphor regular
+     fill`, done); here the same pinned stylesheets are linked so
+     "ph ph-<name>" / "ph-fill ph-<name>" classes draw. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+<!-- Styles as render-blocking links, the way Webflow serves webflow.css in
+     the head, so the first paint is already styled. Order = cascade order:
+     generated Webflow CSS, proposed changes, new classes, library CSS for
+     the repo, then the prototype-only base. -->
+<link rel="stylesheet" href="/src/css/tokens.css">
+<link rel="stylesheet" href="/src/css/webflow.css">
+<!-- Ponta's variables, generated from design/variables.json (edit at /design/variables) -->
+<link rel="stylesheet" href="/src/css/variables.css">
+<link rel="stylesheet" href="/src/css/proposed.css">
+<link rel="stylesheet" href="/src/css/new-classes.css">
+<link rel="stylesheet" href="/src/css/motion.css">
+<link rel="stylesheet" href="/src/css/repo.css">
+<link rel="stylesheet" href="/src/css/prototype.css">
+<!-- Same safety net as the repo loader's head code: main.ts removes
+     .is-loading when it boots; if it never does, the page shows after 3 s. -->
+<!-- Page transition: when arriving from another page through the panel,
+     cover the page before the first paint (head code in Webflow). -->
+<script>try { sessionStorage.getItem('ponta-transition') && document.documentElement.classList.add('is-arriving'); } catch (e) {}</script>
+<script>setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 3000);</script>

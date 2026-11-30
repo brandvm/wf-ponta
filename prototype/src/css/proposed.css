@@ -1,0 +1,124 @@
+/* PROPOSED CLASS BINDINGS — changes to existing starter classes and the
+   text-style classes, to make in the Designer.
+   ------------------------------------------------------------------
+   Variables are NOT here: Ponta's variables are design/variables.json
+   (collections, modes, names and values as Webflow will hold them),
+   published to src/css/variables.css by scripts/gen-variables.mjs and
+   shown and edited at /design/variables. Classes below bind them by
+   their Webflow CSS names.
+
+   Source: Figma K8ogocBxtIFfpqYKvP8sTa, frame "Style Guide — Webflow"
+   (367:3186). */
+
+
+/* P1 · Fluid scaling to the design frame (repo src/styles.css §01 and
+        prototype.css): ideal 1440, min 992px, max 1440px — sizes never exceed
+        the Figma frame; wider screens add margin. Repo change. */
+
+
+/* P7 · Text classes: the starter's D0–D6, Body L, Body S and Label Text,
+        bound to the Typography Styles variables; each class sets its mode
+        (D0 Display … D6 H6). Added for Ponta: Body M, Text Legal, Text Link,
+        Button Text. variables.css publishes the modes. */
+.d0, .d1, .d2, .d3, .d4, .d5, .d6, .body-l, .body-m, .body-s, .text-legal, .text-link, .button-text, .label-text {
+  font-family: var(--_typography-styles---family);
+  font-size: var(--_typography-styles---size);
+  font-weight: var(--_typography-styles---weight);
+  line-height: var(--_typography-styles---line-height);
+  letter-spacing: var(--_typography-styles---letter-spacing);
+}
+.label-text, .button-text { text-transform: uppercase; }
+/* Tag styles All H1–H6 Headings bind the same five (h6 = Subtitle). */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--_typography-styles---family);
+  font-size: var(--_typography-styles---size);
+  font-weight: var(--_typography-styles---weight);
+  line-height: var(--_typography-styles---line-height);
+  letter-spacing: var(--_typography-styles---letter-spacing);
+}
+
+
+/* P11 · Body tag: Body M family / weight / line height / tracking, Navy
+         text, font-optical-sizing none, kerning normal; drop Geist's
+         ss03/ss08. No font-size on Body: the fluid scaling owns it (the em
+         base), so Body M's 15px goes on the All Paragraphs tag style (and lists,
+         table cells). Not on labels: em sizes would compound with the
+         form input inside. */
+body {
+  font-optical-sizing: none;
+  font-feature-settings: normal;
+  font-kerning: normal;
+  color: var(--_colors-semantic---text--primary);
+}
+p, li, td, th { font-size: var(--_typography-role---size--body); }
+
+
+/* P12 · Wrapping: headings balance their lines, copy avoids orphans
+         (Designer: Typography › Text wrap). */
+h1, h2, h3, h4, h5, h6, .d0, .d1, .d2, .d3, .d4, .d5, .d6 { text-wrap: balance; }
+p, .body-l, .body-m, .body-s, li, td { text-wrap: pretty; }
+
+
+/* ---- Class bindings (existing starter classes, restyled) ---- */
+
+/* P13 · Form Input (spec "Input field"): white, radius 8, height 56,
+         padding 0 16, Body M; border Navy 20 → focus 1px Navy;
+         placeholder Navy 200; textarea min-height 120. */
+.form-input {
+  /* Own font size is Body M (15px = 0.9375em): ÷ 0.9375. */
+  height: calc(var(--_spacing---56) / 0.9375);
+  padding-right: calc(var(--_spacing---16) / 0.9375);
+  padding-left: calc(var(--_spacing---16) / 0.9375);
+  border-color: var(--_colors---navy-tint--navy-20);
+  border-radius: var(--_radius---8);
+  background-color: var(--_colors---brand--white);
+  color: var(--_colors-semantic---text--primary);
+  font-size: var(--_typography-role---size--body);
+  line-height: var(--_typography-role---line-height--body);
+  transition: border-color 300ms cubic-bezier(0.64, 0.05, 0, 1);
+}
+.form-input:focus { border-color: var(--_colors-semantic---form--focus); outline: 0; }
+.form-input::placeholder { color: var(--_colors---brand--navy-200); }
+
+/* P14 · Chip (spec "Chip (form type)"): height 40, padding 0 18, Button
+         text; inactive 1px Navy, hover Navy 10 fill; Is Active navy fill. */
+.chip {
+  --_typography-styles---size: var(--_typography-role---size--button);
+  --_typography-styles---letter-spacing: var(--_typography-role---letter-spacing--button);
+  --_typography-styles---line-height: var(--_typography-role---line-height--button);
+  /* Own font size is Button (12px): ÷ 0.75. */
+  height: calc(var(--_spacing---40) / 0.75);
+  /* Optical centring: caps dropped 0.05em (0.1em top), tracking matched on the left. */
+  padding: 0.1em calc(var(--_spacing---18) / 0.75) 0 calc(var(--_spacing---18) / 0.75 + var(--_typography-role---letter-spacing--button));
+  border: 1px solid var(--_colors---brand--navy);
+  border-radius: var(--_radius---pill);
+  background-color: transparent;
+  color: var(--_colors---brand--navy);
+  font-size: var(--_typography-role---size--button);
+  letter-spacing: var(--_typography-role---letter-spacing--button);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 300ms cubic-bezier(0.64, 0.05, 0, 1), color 300ms cubic-bezier(0.64, 0.05, 0, 1);
+}
+.chip:hover { background-color: var(--_colors---navy-tint--navy-10); }
+
+/* P15 · G | Nav W: fixed; centres the pill 28px from the top. Mobile: a
+         full-width bar at the top (spec "Nav — mobile pill"). */
+.g-nav-w {
+  position: fixed;
+  top: var(--_layout---nav--top);
+  height: auto;
+  padding-right: var(--_layout---section--padding-h);
+  padding-left: var(--_layout---section--padding-h);
+  justify-content: center;
+  pointer-events: none;
+}
+@media screen and (max-width: 767px) { .g-nav-w { top: 0; padding: 0; } }
+
+/* P16 · G | Footer W: navy, 100px top padding, 40px bottom. */
+.g-footer-w {
+  padding-top: var(--_spacing---100);
+  padding-bottom: var(--_spacing---40);
+  overflow: hidden;
+  background-color: var(--_colors---brand--navy);
+}
