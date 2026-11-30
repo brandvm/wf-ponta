@@ -10,7 +10,7 @@ Filled in by `pnpm new-project` on 2026-11-30.
 
 - Client / site: `Ponta`
 - GitHub: `brandvm/wf-ponta`, default branch `master`
-- Webflow site ID: `<SITE_ID>`
+- Webflow site ID: `6b0d9d7b31b7344250858915`
 - Webflow MCP server: `webflow-wf-ponta` (`.mcp.json`)
 - Staging site: `https://wf-ponta.webflow.io`
 - Staging bundles: `https://brandvm.github.io/wf-ponta/`
