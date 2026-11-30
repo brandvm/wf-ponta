@@ -126,7 +126,7 @@
         <dt>Trigger</dt><dd>Once, when 30% of the heading is on screen</dd>
         <dt>Animates</dt><dd>Each line from 110% below its mask to 0; 1.2s, 90ms between lines</dd>
         <dt>Setup</dt><dd>data-reveal="lines" on the heading. Each line is written in the markup: a span Line Mask holding a span Line Inner with data-line. Edit the words in the Designer; keep one Line Mask per line as it breaks on desktop.</dd>
-        <dt>Letters</dt><dd>For page titles (this page’s header): data-reveal="chars" on a heading of plain text. Each letter rises from behind its word’s edge, 0.9s each, the starts spread evenly over 0.3s across the whole title, so any title, long or short, lands in the same 1.2s as a line reveal. The script splits the letters in the browser, so the Designer keeps plain, editable text; screen readers read the words (aria-label).</dd>
+        <dt>Letters</dt><dd>For every page title (the h1; this page’s header, the other style guide pages, the home hero): data-reveal="chars" on a heading of plain text. Each letter rises from behind its word’s edge, 0.9s each, the starts spread evenly over 0.3s across the whole title, so any title, long or short, lands in the same 1.2s as a line reveal. The script splits the letters in the browser, so the Designer keeps plain, editable text; screen readers read the words (aria-label).</dd>
         <dt>Reduced</dt><dd>The heading shows as it is</dd>
       </dl>
     </section>
@@ -531,14 +531,14 @@
       <div class="sg-section-head">
         <span class="sg-section-num">20</span>
         <h2 class="sg-section-title">Hero entrance</h2>
-        <p class="sg-section-lede">The home hero on arrival, one full screen tall: the shade fades in, the words come into focus one after another, and the arch opens outwards from the middle of its base, like a dome rising, with the bridge settling inside.</p>
+        <p class="sg-section-lede">The home hero on arrival, one full screen tall: the shade fades in, the title rises letter by letter while the words around it come into focus, and the arch opens outwards from the middle of its base, like a dome rising, with the bridge settling inside.</p>
       </div>
       <div class="sg-bleed sg-replay-wrap" data-sg-bleed data-replay-scope>
         <button class="sg-replay is-floating" type="button" data-replay><i class="icon-glyph ph ph-arrow-counter-clockwise" aria-hidden="true">&nbsp;</i>Replay</button>
         <div class="motion-hero" data-replay-target>
           <div class="s-shade" data-leaf-shade="/images/textures/leaf-shade-hd.webp"></div>
           <p class="label-text" data-reveal="blur">Winter Park, Florida</p>
-          <p class="motion-hero-title" data-reveal="blur" data-reveal-delay="0.1">The Bridge from Client to Partner</p>
+          <p class="motion-hero-title" data-reveal="chars" data-reveal-delay="0.1">The Bridge from Client to Partner</p>
           <p class="body-l" data-reveal="blur" data-reveal-delay="0.2">[Intro line TBC — independent wealth management, one sentence]</p>
           <a class="pill-button" href="#the-model" data-reveal="blur" data-reveal-delay="0.3" data-hover-dir><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">See how ownership works</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">See how ownership works</span></span></span></a>
           <div class="arch-w"><div class="arch" data-reveal="grow" data-reveal-delay="0.4"><img class="arch-media" src="/images/photos/hero-bridge.webp" alt="" data-grow-media></div></div>
@@ -546,7 +546,7 @@
       </div>
       <dl class="sg-spec">
         <dt>Source</dt><dd>Motion study “Hero” (recording, 27 Nov)</dd>
-        <dt>Uses</dt><dd>Leaf shade · Soft focus (eyebrow, heading, intro, button at 0 / 0.1 / 0.2 / 0.3s) · Grow (the arch is already an arch at a fifth of its size, centred on its base, and grows to full size, 2s; the photo 1.12 → 1 over 2.4s; from 0.4s. Held small in CSS until the script runs, so the full photo never flashes) · Cursor-aware button</dd>
+        <dt>Uses</dt><dd>Leaf shade · Soft focus on the eyebrow, intro and button (0 / 0.2 / 0.3s) · Letter reveal on the title (from 0.1s) · Grow (the arch is already an arch at a fifth of its size, centred on its base, and grows to full size, 2s; the photo 1.12 → 1 over 2.4s; from 0.4s. Held small in CSS until the script runs, so the full photo never flashes) · Cursor-aware button</dd>
         <dt>Height</dt><dd>100svh (100vh where svh is not supported): one screen on every device. svh is the height with the phone’s browser bars showing, so the hero never jumps when they slide away (dvh would resize it while scrolling). The arch is cut by the bottom edge, as in the study.</dd>
         <dt>Setup</dt><dd>data-reveal="grow" on the Arch; data-grow-media on its image</dd>
         <dt>Reduced</dt><dd>Everything in place; one still frame of shade</dd>
