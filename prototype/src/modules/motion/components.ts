@@ -265,3 +265,13 @@ export function initIconDraw(root: ParentNode = document) {
     svg.querySelectorAll<SVGElement>('[data-pop]').forEach((el) => gsap.to(el, { scale: 1, autoAlpha: 1, duration: 0.9, ease, delay: Number(el.dataset.at) || 0 }));
   }, 0.5);
 }
+
+// Shimmer. [data-shimmer] on a drawing with a .shimmer layer inside: the
+// sweep (CSS keyframes: 5 s, repeating straight away) runs only while on screen
+// (is-shimmering), so it costs nothing off screen. Reduced motion: none.
+export function initShimmer() {
+  if (reducedMotion()) return;
+  $$('[data-shimmer]').forEach((el) => {
+    new IntersectionObserver(([e]) => el.classList.toggle('is-shimmering', e.isIntersecting), { threshold: 0.1 }).observe(el);
+  });
+}
