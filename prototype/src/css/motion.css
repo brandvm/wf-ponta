@@ -178,7 +178,7 @@ html.is-arriving .transition__logo { opacity: 1; }
 
 /* ── What we do band ────────────────────────────────────────────────────── */
 .motion-band { position: relative; height: 32em; overflow: hidden; background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
-.motion-band-title { position: absolute; left: var(--_layout---section--padding-h); bottom: var(--_spacing---40); z-index: 1; max-width: 14em; }
+.motion-band-title { position: absolute; left: var(--_layout---section--padding-h); right: var(--_layout---section--padding-h); bottom: var(--_spacing---40); z-index: 1; }
 
 /* ── Reduced motion ─────────────────────────────────────────────────────── */
 /* repo-css: designer-cant — prefers-reduced-motion: no transitions, no loops. */

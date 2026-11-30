@@ -72,3 +72,12 @@ collected from client repos into those files.
 - Fix: Tween one number and write the whole clip-path each frame (onUpdate). For an arch, clip with ellipse(50%·s 100%·s at 50% 100%): the same shape at every size. Hold the start clip in CSS under html.is-loading so the first paint never shows the full image.
 - Status: open
 - Found by: human
+
+### 2026-11-30 · pnpm screens times out once a page has a looping video
+- Area: ci
+- Scope: template-candidate
+- Symptom: `pnpm screens` failed with a 30 s TimeoutError on the canvas page (which embeds every page) after the home hero got an autoplaying, looping video.
+- Cause: the script waited for `networkidle`; a looping video keeps requesting ranges, so the network never goes idle.
+- Fix: wait for `load`, then give `networkidle` up to 5 s and carry on without it (prototype/scripts/screens.mjs). The starter's screens.mjs and check-states.mjs have the same wait.
+- Status: open
+- Found by: claude

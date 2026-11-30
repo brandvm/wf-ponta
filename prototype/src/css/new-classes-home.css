@@ -39,10 +39,14 @@
 .home-eras-track { position: relative; height: 400vh; }
 .home-eras-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; flex-direction: column; justify-content: center; gap: var(--_spacing---40); }
 .home-eras-grid { display: grid; height: 38.75em; align-items: stretch; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: var(--_layout---grid--gap); border-top: 1px solid var(--_colors---navy-tint--navy-10); }
-.home-eras-index { grid-column: 1 / span 2; grid-row: 1; padding-top: var(--_spacing---64); }
+.home-eras-index { grid-column: 1 / span 2; grid-row: 1; margin-top: var(--_spacing---64); }
+/* Figma: 14 px, 22 px apart; the line runs from the first dot to the last. */
+.home-eras-index .era-list { gap: calc(var(--_spacing---22) / 0.875); }
+.home-eras-index .era-item { font-size: var(--_typography-role---size--body-small); line-height: var(--_typography-role---line-height--body-small); }
+.home-eras-index .era-track { top: 0.65625em; bottom: 0.65625em; }
 .home-eras-count { display: flex; grid-column: 1 / span 2; grid-row: 3; align-items: baseline; gap: var(--_spacing---12); padding-bottom: calc(var(--_spacing---64) + var(--_spacing---16)); }
 .home-eras-of { opacity: 0.4; }
-.home-eras-texts { position: relative; min-height: 0; grid-column: 3 / span 5; grid-row: 1 / -1; overflow: hidden; }
+.home-eras-texts { position: relative; min-height: 0; grid-column: 3 / span 5; grid-row: 1 / -1; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 72%, #0000 100%); mask-image: linear-gradient(180deg, #000 72%, #0000 100%); }
 .home-eras-list { position: absolute; top: 0; left: 0; right: 0; padding-top: var(--_spacing---64); }
 /* One era: label, title, subtitle, text. Every block is the same height, so
    the next era's title sits at the same place below the active one. */
@@ -54,7 +58,8 @@
 .home-era-subtitle { margin-top: calc(var(--_spacing---40) / 1.125); }
 .home-era-text { max-width: 22em; margin-top: calc(var(--_spacing---14) / 0.9375); opacity: 0.6; }
 /* Not the active era: only the title shows, faded (the next one peeks in). */
-.home-era > * { transition: opacity 0.8s cubic-bezier(0.64, 0.05, 0, 1); }
+/* Before the script runs: only the first era's title shows; after, the
+   module sets each part's opacity from the scroll. */
 .home-era:not(.is-active) > :not(.home-era-title) { opacity: 0; }
 .home-era:not(.is-active) > .home-era-title { opacity: 0.4; }
 .home-era:not(.is-active):not(.is-next) > .home-era-title { opacity: 0; }
@@ -96,7 +101,8 @@
    has no room for the word between them). */
 .home-models-vs { position: absolute; left: 50%; top: 50%; z-index: 3; display: flex; width: 1.5em; height: 1.5em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); transform: translate(-50%, -50%); }
 .home-models .compare-card { min-height: 21.1875em; }
-.home-models .compare-card { position: relative; }
+.home-models .compare-card { position: relative; padding-top: var(--_spacing---40); }
+.home-models .compare-label { padding-bottom: calc(var(--_spacing---48) / 0.75); }
 .home-models .compare-logo { position: absolute; right: var(--_spacing---28); top: var(--_spacing---26); z-index: 1; width: 5.1875em; height: auto; }
 .home-models .compare-row { padding: var(--_spacing---32) 0; }
 .home-models .compare-icon { width: 3em; height: 3em; }
@@ -200,12 +206,13 @@
 .arc.home-arc { width: 95%; aspect-ratio: 1140 / 330; margin: 0 auto; }
 .home-arc .arc-path { stroke: var(--_colors---brand--cream); stroke-width: 2px; stroke-linecap: round; }
 .home-arc .arc-path.is-dotted { stroke-dasharray: 1 7; stroke-dashoffset: 0; opacity: 0.4; }
-.home-arc-start, .home-arc-end { gap: var(--_spacing---24); }
+.home-arc .home-arc-start { gap: calc(var(--_spacing---28) + 1px); }
+.home-arc .home-arc-end { gap: calc(var(--_spacing---16) + 1px); }
 .home-arc .arc-start { left: 0; top: 100%; translate: -50% calc(-1 * 3.625em); }
 .home-arc .arc-end { translate: -50% calc(-1 * 4.375em); }
 .home-arc-coin { display: flex; width: 7.25em; height: 7.25em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); }
 .home-arc-coin img { width: 1.344em; height: auto; }
-.home-arc-photo { width: 8.75em; height: 8.75em; border-radius: var(--_radius---pill); object-fit: cover; box-shadow: none; }
+.arc-end .home-arc-photo { display: block; flex: none; width: 8.75em; height: 8.75em; max-width: none; aspect-ratio: 1; border-radius: var(--_radius---pill); object-fit: cover; box-shadow: none; }
 .home-arc .arc-step { width: 14.375em; gap: var(--_spacing---8); translate: -50% -0.5em; }
 .home-arc .arc-dot { position: relative; width: 1em; height: 1em; margin-bottom: var(--_spacing---20); box-shadow: 0 0 0 1.25em var(--_colors---brand--navy-600); }
 .home-arc-text { opacity: 0.65; }

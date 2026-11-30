@@ -174,14 +174,21 @@ export function initArchExpand() {
 
 // Era timeline, pinned and driven by the scroll (Figma "02 Timeline —
 // pinned"). [data-era-scroll] on a tall track (one screen per era); its
-// stage is sticky. Inside: the eras' text blocks [data-era-panel] in a
-// list [data-era-list] that slides so the active block is at the top (the
-// next era's title peeks in below, faded); the photos [data-era-photo],
-// stacked: the active one flat, the next two fanned behind at 7° and 14°,
-// past ones lifted away; the index buttons [data-era-tab] (dots fill as the
-// line passes them; a click scrolls to that era); [data-era-count] shows
-// "01"…; progress bars [data-era-bar] follow the scroll. Each change runs
-// on the Ponta curve; reduced motion swaps without movement.
+// stage is sticky. Inside: the eras' text blocks [data-era-panel] in a list
+// [data-era-list]; the photos [data-era-photo]; the index buttons
+// [data-era-tab]; [data-era-count] ("01"…); [data-era-progress] (the line
+// down the index) and [data-era-bar] (progress bars).
+//
+// Everything follows the scroll continuously, smoothed a little: each era
+// rests for the first part of its share of the scroll, then the next one
+// glides in (an eased step, so it settles rather than drifts). The list
+// slides so the active era's block is at the top; its label, subtitle and
+// text fade in as it arrives, the next era's title peeks in below at 40%.
+// The photos stay in a fan: the active one flat, the next two behind at 7°
+// and 14° (55% and 30%), each turning flat and coming forward as its era
+// arrives; a past one lifts away. The index, counter and line change at
+// the midpoint. A click on an era scrolls to it. Reduced motion: no
+// smoothing, the eras swap at their thresholds.
 export function initEraScroll() {
   document.querySelectorAll<HTMLElement>('[data-era-scroll]').forEach((track) => {
     const panels = $$('[data-era-panel]', track);
@@ -193,39 +200,66 @@ export function initEraScroll() {
     const bars = $$('[data-era-bar]', track.closest('section') ?? track);
     const n = panels.length;
     if (!n || !list) return;
-    const dur = reducedMotion() ? 0 : 1.1;
-    let current = -1;
-    const photoAt = (d: number) => d < 0
-      ? { yPercent: -18, rotation: -6, autoAlpha: 0, zIndex: 0 }
-      : { yPercent: 0, rotation: [0, 7, 14][d] ?? 14, autoAlpha: [1, 0.55, 0.3][d] ?? 0, zIndex: 10 - d };
-    const go = (i: number) => {
-      if (i === current) return;
-      current = i;
-      const block = panels[0].offsetHeight;
-      gsap.to(list, { y: -i * block, duration: dur, ease, overwrite: true });
-      panels.forEach((p, k) => { p.classList.toggle('is-active', k === i); p.classList.toggle('is-next', k === i + 1); });
-      photos.forEach((ph, k) => gsap.to(ph, { ...photoAt(k - i), duration: dur, ease, overwrite: true }));
-      tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.classList.toggle('is-past', k < i); t.setAttribute('aria-current', k === i ? 'step' : 'false'); });
-      if (line) line.style.transform = `scaleY(${n > 1 ? i / (n - 1) : 1})`;
-      if (count) count.textContent = String(i + 1).padStart(2, '0');
+    const reduced = reducedMotion();
+    const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    // Hold the first 35% of each era's share, then ease to the next.
+    const stepped = (u: number) => {
+      const i = Math.floor(u), x = clamp((u - i - 0.35) / 0.65);
+      return Math.min(n - 1, i + x * x * (3 - 2 * x));
     };
-    let queued = false;
+    let target = 0, f = 0, active = -1, visible = false;
+    const render = () => {
+      const block = panels[0].offsetHeight;
+      list.style.transform = `translate3d(0, ${(-f * block).toFixed(2)}px, 0)`;
+      panels.forEach((p, k) => {
+        const d = k - f;
+        const title = p.querySelector<HTMLElement>('.home-era-title, [data-era-title]');
+        const rest = Array.from(p.children).filter((c) => c !== title) as HTMLElement[];
+        const detail = clamp(1 - Math.abs(d) * 2.5);
+        rest.forEach((c) => { c.style.opacity = detail.toFixed(3); });
+        if (title) title.style.opacity = (d >= 0 ? (d <= 1 ? 1 - 0.6 * d : clamp(0.4 - (d - 1) * 0.8)) : clamp(1 + d * 2.5)).toFixed(3);
+      });
+      photos.forEach((ph, k) => {
+        const d = k - f;
+        if (d >= 0) {
+          const o = d <= 1 ? 1 - 0.45 * d : d <= 2 ? 0.55 - 0.25 * (d - 1) : clamp(0.3 - (d - 2) * 0.3);
+          gsap.set(ph, { yPercent: 0, rotation: Math.min(d, 2) * 7, autoAlpha: o, zIndex: 100 - Math.round(d * 10) });
+        } else {
+          gsap.set(ph, { yPercent: d * 22, rotation: d * 8, autoAlpha: clamp(1 + d * 1.6), zIndex: 100 });
+        }
+      });
+      const i = Math.round(f);
+      if (i !== active) {
+        active = i;
+        panels.forEach((p, k) => { p.classList.toggle('is-active', k === i); p.classList.toggle('is-next', k === i + 1); });
+        tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.classList.toggle('is-past', k < i); t.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+        if (line) line.style.transform = `scaleY(${n > 1 ? i / (n - 1) : 1})`;
+        if (count) count.textContent = String(i + 1).padStart(2, '0');
+      }
+      bars.forEach((b) => { b.style.transform = `scaleX(${((1 + f) / n).toFixed(4)})`; });
+    };
     const read = () => {
-      queued = false;
       const r = track.getBoundingClientRect();
       const travel = r.height - window.innerHeight;
-      const p = travel > 0 ? Math.max(0, Math.min(1, -r.top / travel)) : 0;
-      bars.forEach((b) => { b.style.transform = `scaleX(${(1 + p * (n - 1)) / n})`; });
-      go(Math.min(n - 1, Math.floor(p * n)));
+      const p = travel > 0 ? clamp(-r.top / travel) : 0;
+      target = reduced ? Math.min(n - 1, Math.floor(p * n)) : stepped(p * (n - 1) * 1.08);
     };
     tabs.forEach((t, k) => t.addEventListener('click', () => {
       const r = track.getBoundingClientRect();
       const travel = r.height - window.innerHeight;
-      window.scrollTo({ top: window.scrollY + r.top + travel * ((k + 0.5) / n), behavior: reducedMotion() ? 'auto' : 'smooth' });
+      window.scrollTo({ top: window.scrollY + r.top + travel * clamp(k / ((n - 1) * 1.08)), behavior: reduced ? 'auto' : 'smooth' });
     }));
-    photos.forEach((ph, k) => gsap.set(ph, photoAt(k)));
-    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
-    window.addEventListener('resize', () => { current = -1; read(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) read(); }).observe(track);
+    window.addEventListener('scroll', () => { if (visible) read(); }, { passive: true });
+    window.addEventListener('resize', () => { read(); f = target; render(); });
     read();
+    f = target;
+    render();
+    gsap.ticker.add((_t, deltaMs) => {
+      if (!visible && Math.abs(target - f) < 0.0005) return;
+      f = reduced ? target : f + (target - f) * (1 - Math.exp(-(Math.min(deltaMs, 64) / 1000) * 9));
+      if (Math.abs(target - f) < 0.0005) f = target;
+      render();
+    });
   });
 }

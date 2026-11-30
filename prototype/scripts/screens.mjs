@@ -36,7 +36,10 @@ try {
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
       page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-      await page.goto(server.url + p, { waitUntil: 'networkidle' });
+      // 'load', then a short wait for the network to settle: a looping
+      // video (or a page that embeds one) never lets 'networkidle' arrive.
+      await page.goto(server.url + p, { waitUntil: 'load' });
+      await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
       await page.evaluate(() => document.fonts.ready);
       // Scroll through once so lazy images and scroll-triggered content load.
       await page.evaluate(async () => {
