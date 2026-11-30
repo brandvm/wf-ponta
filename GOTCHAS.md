@@ -26,3 +26,40 @@ collected from client repos into those files.
 ## This project
 
 <!-- Add new entries here, newest first. -->
+
+### 2026-11-30 · Bespoke style guide: five design-reference pages
+- Area: designer
+- Scope: template-candidate
+- Symptom: The client wanted the style guide in the site's own look, plus a media page, a motion catalogue and an overview of every page; the fixed neutral layout covers none of that, and `pnpm style-guide` would overwrite a hand-made page.
+- Cause: The template has one fixed style-guide layout and no motion or canvas page.
+- Fix: Foundations / Components / Media / Motion / Canvas under /design/style-guide/, sharing the site's nav. Rules and harvest checklist in docs/design-system/design-reference-pages.md; motion rules in docs/design-system/motion-rules.md. Motion page left empty for the designer to fill.
+- Status: open
+- Found by: human
+
+### 2026-11-30 · Fluid scaling shrinks small UI text below the design frame
+- Area: css
+- Scope: template-candidate
+- Symptom: The design-system nav links (12px in Figma) rendered at ~10px on a 1200px screen.
+- Cause: Every em size follows the body scaling between --size-container-min and the design frame; a nav meant to stay at its design size scales too.
+- Fix: Hold such a component at a fixed base: font-size: 1rem on its wrapper, em inside. Use only where the person asks for a fixed size.
+- Status: open
+- Found by: human
+
+
+### 2026-11-30 · IntersectionObserver never fires on a clip-path reveal
+- Area: js
+- Scope: template-candidate
+- Symptom: Image unveil and line-to-card demos stayed hidden; their tweens never started.
+- Cause: The element starts at clip-path inset(100% …). Chrome counts an element fully hidden by its own clip-path as not intersecting, so the observer on it never reports it.
+- Fix: Observe the parent frame and reveal every clipped child of it (onEnter(…, byParent) in the prototype motion core).
+- Status: open
+- Found by: claude
+
+### 2026-11-30 · em padding on display-size type explodes
+- Area: css
+- Scope: template-candidate
+- Symptom: The "Winter Park" wordmark rendered 2,900px wide with its text pushed off screen.
+- Cause: Its padding used the section padding variable (in em) on the same element as a 17em font size, so 40px of padding became 1,450px.
+- Fix: Spacing on a wrapper at the normal font size; only the font size on the type element.
+- Status: open
+- Found by: claude
