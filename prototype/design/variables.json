@@ -255,7 +255,7 @@
         "name": "Family/Serif",
         "type": "FontFamily",
         "values": {
-          "Base": "Instrument Serif"
+          "Base": "Outfit"
         },
         "cssName": "--_typography-scale---family--serif"
       },

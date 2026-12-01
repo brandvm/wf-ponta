@@ -30,7 +30,7 @@
   --_colors-semantic---link--hover: var(--_colors---brand--navy-600);
   /* Typography Scale */
   --_typography-scale---family--base: "Inter", system-ui, sans-serif;
-  --_typography-scale---family--serif: "Instrument Serif", Georgia, serif;
+  --_typography-scale---family--serif: "Outfit", system-ui, sans-serif;
   --_typography-scale---weight--light: 300;
   --_typography-scale---weight--regular: 400;
   --_typography-scale---weight--medium: 500;

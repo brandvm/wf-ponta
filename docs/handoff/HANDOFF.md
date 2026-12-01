@@ -10,50 +10,85 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 2. This file, then `MANUAL-TODO.md` and `BUILD-NOTES.md` in this folder;
    after the build handoff, `REVIEW.md` (feedback rounds until launch) and
    `SEO-PLAN.md`.
-3. The approved design: <prototype folder and its URL>, built from <Figma file link>.
+3. The design: `prototype/` (run `pnpm dev` there: http://127.0.0.1:5422), built from
+   Figma https://www.figma.com/design/K8ogocBxtIFfpqYKvP8sTa/Ponta (page "Style guide").
+   Design reference: http://127.0.0.1:5422/design/style-guide; rules in `docs/design-system/`.
 
 ## Status
 
-<Date> — <what is approved, what is built, what is next.>
+2026-12-01 — Prepared for the Webflow build of **Home, the style guide pages
+and the shared parts** (nav, footer, page transition). **About and Contact
+are not in this build**: they aren't final in Figma; their prototypes stay as
+they are until they are. The importer preflight passes for everything in
+scope; the by-hand steps are rows A–I in `MANUAL-TODO.md`.
+
+Waiting on the client before the build starts: written approval of Home and
+the style guide (checked at 1440, 820, 667 and 390), and the open decisions
+below marked **before the build**.
 
 ## Ground rules for this project
 
-- <Who gives the go-ahead for Webflow writes, and how.>
-- <Anything that differs from conventions.md, agreed with the designer.>
-- <Which repo or folders are read-only, if any.>
+- Webflow writes only after the person's go-ahead in the session, one batch
+  at a time (variables, then classes, then pages). Only through the MCP
+  server `webflow-wf-ponta`; check the site ID first (AGENTS.md).
+- About and Contact: not built in Webflow until Figma is final. Links to
+  them follow the open decision below.
+- `prototype/` is the reference during the build: don't change it to match
+  Webflow; a change of design goes into the prototype first.
+- Desktop design frame 1440; the site scales up to 1920 and is capped there
+  (proposal P1); pinned stages scale with the screen height (GOTCHAS).
 
 ## Pages
 
 | URL | Design source | Webflow page | Notes |
 | --- | --- | --- | --- |
 | `/` | `prototype/index.html` · Figma 367:2047 (FINAL Home Page) | Home | Built 2026-11-30, awaiting approval. Sections: hero (a preloader intro after the client's final animation, Assets/reference/bridge-animation-final.mp4, timed 1:1 with it: the scene is modelled in 3D in three.js (src/modules/hero-bridge/: the bridge, piers, rock banks, wooded hills and a mirror water with streaked reflections, each a named object), with the camera dolly and depth parallax measured from the video; the motion button pauses it; the PONTA lockup fades in over the bridge, the camera pushes in, the lockup goes to the nav; three.js is a new dependency, to bundle in the repo at the build; plays on every load for now; Andy's note (less detail, more cloud) still open), eras (pinned), the bridge (pinned arc), two models, what we do, partners (CMS), our home, contact. |
-| `/about` | `prototype/about/index.html` · Figma 367:2659 (FINAL About Page) | About | Built 2026-12-01, awaiting approval. Sections: hero (cream, leaf shade; the bridge photo in the arch, which opens to full-bleed while the hero is pinned: arch-expand module, the pattern Home's hero used before 2026-12-01), our story (navy; the title holds, sticky, while the photos scroll up over it; photos unveil), partners (Home's section: one section component for both pages), track record (aerial parallax under the fade and fog; $4 billion and 4 count up; Barron's and Forbes press rows), contact (Home's section). Desktop frame only: tablet and phone follow Home. Classes in `new-classes-about.css`. |
-| `/contact` | `prototype/contact/index.html` · Figma 367:3037 (FINAL Contact Page) | Contact | Built 2026-12-01, awaiting approval. Sections: hero split in halves (interior photo with grade and the title, unveiling and settling as the frame's "slow zoom"; the contact form on cream: I am… chips, name, email, phone, message, consent, success state), visit us (the client's styled map as a static image with the Ponta pin on the office, and the Contact Card with a heading). Stacks on tablet and phone (map becomes a band above the card). Classes in `new-classes-contact.css`. |
+| `/about` | `prototype/about/index.html` · Figma 367:2659 (FINAL About Page) | About | **Not in this build** (not final in Figma). Built 2026-12-01, awaiting approval. Sections: hero (cream, leaf shade; the stone bridge over the lit canal in the arch (client photo, 2026-12-01: `photos/about-hero-bridge.webp`, 2000 px, framed to show the railing and deck in the small arch and the whole bridge when open), which turns ∩ → ∪ while the hero is pinned, on the model of savor.it's second section (their BubbleScroll WebGL shader, read 2026-12-01): the edge is two curves to a level centre point that rides up the stage; the ends swing from below the centre to above it (eased in-out cubic, a straight line exactly halfway), drawn in at the start (the Figma arch) and at the end (a pill); so the arch rises as a dome, flattens a third of the way down, turns into a cream cap hanging into the photo and pulls up until the photo is full-bleed. One ScrollTrigger progress writes the clip-path path() each frame (initArchExpand in `src/modules/motion/sections.ts`, About only); reduced motion: the photo full-width under the text, no pin), our story (navy; title, three photos and the story text on the grid, scrolling normally (not sticky, 2026-12-01); photos unveil), partners (Home's section: one section component for both pages), track record (aerial parallax under the fade and fog; $4 billion and 4 count up; Barron's and Forbes press rows), contact (Home's section). Desktop frame only: tablet and phone follow Home. Classes in `new-classes-about.css`. |
+| `/contact` | `prototype/contact/index.html` · Figma 367:3037 (FINAL Contact Page) | Contact | **Not in this build** (not final in Figma). Built 2026-12-01, awaiting approval. Sections: hero split in halves (interior photo with grade and the title, unveiling and settling as the frame's "slow zoom"; the contact form on cream: I am… chips, name, email, phone, message, consent, success state), visit us (the client's styled map as a static image with the Ponta pin on the office, and the Contact Card with a heading). Stacks on tablet and phone (map becomes a band above the card). Classes in `new-classes-contact.css`. |
 | `/<collection>/<item>` | | <Collection> template | CMS template |
 | `/design/style-guide` | | Style guide (folder `design`) | first page built; excluded from search |
 | `/design/media` | | Media (folder `design`) | only when a page plays a video; excluded from search |
 
 Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
-<widths>.
+1440, 820, 667 and 390 (`pnpm screens`: every width 2560–360; `pnpm ratios`: 14 screen shapes).
 
 ## Variables and classes
 
-- Variable changes, as old → new, grouped for approval: <file or list>.
-- New classes, with what each is for: <CLASSES.md or list>.
-- Approval state: <approved / pending, by whom, when>.
+- Variable changes: `prototype/design/variables.json` (shown at
+  /design/variables) against the Webflow snapshot: 67 new, 12 changed, 37 in
+  the snapshot that the design no longer uses (renamed or dropped). Style and
+  element changes are `prototype/src/css/proposed.css`, lettered P1–P16.
+  Propose them to the person in batches at the start of the build.
+- Proposed rename: **Typography Scale › Family/Serif → Family/Display**. It
+  now holds Outfit, a sans (2026-12-01). `rename_variable` keeps every
+  reference.
+- New classes: `new-classes.css` (shared) and `new-classes-home.css`,
+  written as the Designer holds them. `pnpm wf:styles` sorts them: 1,356
+  declarations through the connector, the by-hand steps (MANUAL-TODO A–I),
+  162 rules for repo CSS (each with its `repo-css:` tag), and 248 to check
+  first (mostly variables to create before the class that reads them).
+  `new-classes-about.css` and `new-classes-contact.css` are not in this
+  build.
+- Classes that only name an element, with no styles of their own, are kept
+  on purpose: `footer-link`, `home-contact-cta`. Classes inside inline SVGs
+  (`ic-*`, `is-planning`, `is-portfolio`, `is-risk`, `is-tax`,
+  `transition__logo-*`) go in with the SVG as an embed. They aren't Designer
+  classes.
+- Approval state: pending (the person approves each batch at the build).
 
 ## CMS
 
 | Collection | Fields | Used on |
 | --- | --- | --- |
-| <Name> | <field (type)…> | <pages, lists, limits and sort> |
+| Partners | Name (plain text), Position (plain text), Bio (plain text, long), Headshot (image) | Home › Our team: all items, manual order, 4 now; each item a C \| Partner Card (the bio opens on its pill: bio-cards module). Placeholder content [TBC] |
 
 ## Components to make
 
 | Component | Used on | Props | Behaviour inside |
 | --- | --- | --- | --- |
-| Nav | every page | — | <modules> |
-| Footer | every page | — | — |
+| G \| Nav W | every page | — | nav-menu (open/close, `data-nav-anchor` list), menu-motion, nav-hide; the menu's leaf shade |
+| G \| Footer W | every page | — | footer-parallax |
+| C \| Partner Card | Home (Our team list) | — (CMS-bound) | bio-cards |
 | S \| Partners (section) | Home, About | — | the Partners CMS list; bio-cards |
 | S \| Contact (section) | Home, About | — | shimmer on the office drawing |
 | C \| Contact Card | Home, About, Contact | heading (Contact page only) | — |
@@ -62,19 +97,41 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 
 | Module | `data-*` hooks | What it does |
 | --- | --- | --- |
-| <name> | `data-…` | |
+| hero-bridge | `data-hero-bridge`, `data-motion-target` | The three.js bridge scene (`src/modules/hero-bridge/`); renders only while on screen; reads `--bridge-ink`. three.js is bundled in the repo (decision below) |
+| hero-scene | `data-hero-scene`, `data-hero-wordmark`, `data-reveal-delay` | The 6 s preloader intro: camera dolly and fade, the lockup fades in and flies to the nav logo; skipped when the page opens at a `#section`; the pause button ends it |
+| cloud-veil | `data-cloud-veil`, `data-cloud-cover`, `data-cloud-band` | WebGL mist over the hero (cover 0 for now) |
+| video-toggle | `data-video-toggle`, `aria-controls`, `data-toggle-label` | Pause / play for the hero's motion (`data-user-paused` on the target) |
+| leaf-shade | `data-leaf-shade`, `data-shade-*` | WebGL leaf shadows on S \| Shade; holds a WebGL context only near the screen |
+| era-scroll | `data-era-scroll`, `data-era-*` | Eras: the pinned stage steps through the four eras on scroll |
+| arc | `data-arc`, `data-arc-*` | The bridge arc (pinned): the coin travels the arc, steps light up |
+| nav-menu / menu-motion / nav-hide | `data-nav`, `data-nav-root`, `data-nav-menu`, `data-nav-toggle`, `data-nav-close`, `data-nav-anchor`, `data-menu-item`, `data-nav-hide` | Nav menu open/close and its motion; the nav hides on scroll down |
+| page-transition | `data-transition-*`, `data-no-transition` | The panel and logo between pages |
+| footer-parallax | `data-footer-parallax*` | The footer rises from under the page |
+| reveals (line-reveal, char-reveal, fade-up, blur-in, rise, grow, unveil, line-card) | `data-reveal`, `data-reveal-delay`, `data-char`, … | Entrances on scroll (see the Motion page) |
+| counters, parallax, bg-shift, marquee, hover-dir, tilt, expand, icon-draw, shimmer | `data-count`, `data-parallax`, `data-marquee`, `data-hover-dir`, `data-tilt`, `data-expand*`, `data-icon-draw`, `data-shimmer` | Smaller motion components (see the Motion page) |
+| bio-cards, chip-groups, form-demo | `data-bio*`, `data-chip*`, `data-form-demo` | Partner bios; chips; the prototype's form success state (Webflow's form block does this) |
+| scroll-to, scroll-cue | `data-scroll-to`, `data-scroll-cue` | Smooth jumps; the hero's scroll cue |
+
+Prototype-only (not ported): grid-overlay, style-guide-nav, sg-tabs, sg-tools, sg-stages, sg-bleed, sg-replay (the style guide's own tools; in Webflow the style guide is plain pages).
 
 ## Decisions
 
-- <Date> · <decision and why.>
+- 2026-12-01 · Display font: **Outfit** replaces Instrument Serif for headings and display (the client's final choice). Inter stays for body, labels and buttons. The prototype is updated; the Figma file still shows Instrument Serif.
+- 2026-12-01 · About and Contact are left out of the Webflow build until they are final in Figma.
+- 2026-12-01 · The home hero is a three.js scene modelled after the client's final animation (not a video).
+- 2026-12-01 · A page opened at a `#section` skips the home intro. The nav's "On this page" links point to Home when the section isn't on the current page.
 
 ## Open decisions
 
 | Item | Now | Options |
 | --- | --- | --- |
+| **Before the build** · Links to About and Contact (nav, footer, "Meet the partners", Contact card) | Point to `/about` and `/contact`, which won't exist in Webflow yet | Hide them until the pages exist; simple placeholder pages; or point at Home sections (`/#our-team`, `/#contact`) |
+| **Before the build** · three.js on the live site | Bundled with the prototype | Bundle it in the repo, loaded on Home only (a separate chunk the loader adds when `[data-hero-bridge]` is on the page) |
+| Figma: display font | Figma still shows Instrument Serif | The designer updates the Figma text styles to Outfit, so the file and the build agree |
+| Home hero refinement | The 3D scene is close to the final animation, not identical (trees, rocks, reflections) | Approve as is, or another refinement round before the build |
 | About › Partners "Meet the partners" pill | Links to `#our-team` (its own section; Home's links to /about) | Keep, drop on About, or point elsewhere |
 | About › Track record fog | Static (the Figma layer says "drifts away on scroll"; no such pattern on the Motion page yet) | Designer adds a fog pattern to the Motion page, or it stays still |
-| About › hero arch | Opens to full-bleed while pinned (the Home hero's former arch-expand pattern; Figma: "expands to full-bleed on scroll") | Keep the pin, or grow in only |
+| About › hero arch | ∩ → ∪ while pinned (after savor.it, 2026-12-01; Figma: "expands to full-bleed on scroll") | Approve the motion; then a row on the Motion page (the designer's page) before the build |
 | Contact › map | Static image of the client's styled map (Figma export, 2456 px) | Keep static, or embed a live styled map (Google Maps / Mapbox: a key and a cookie notice) |
 | Contact › Hours row | Not a link and no ↗ (Figma shows ↗, but it has nowhere to go) | Confirm |
 | Contact › form | Prototype shows the success state locally (form-demo); in Webflow it is a Form Block with name "Contact" | Notification address, error message and consent wording from the client |

@@ -8,7 +8,7 @@
    stand-ins only apply where the snapshot sets nothing. Keep new element
    rules inside :where() for the same reason. */
 
-/* Fonts: Instrument Serif and Inter from Google Fonts (partials/head.html),
+/* Fonts: Outfit and Inter from Google Fonts (partials/head.html),
    the same families Webflow loads from Site settings › Fonts. */
 
 /* Stands in for the repo's fluid scaling (src/styles.css §01), which the
