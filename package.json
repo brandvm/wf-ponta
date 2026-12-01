@@ -6,7 +6,7 @@
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "build": "node build.mjs",
-    "check": "tsc --noEmit && node scripts/check-repo.mjs",
+    "check": "tsc --noEmit && node scripts/check-repo.mjs && node scripts/check-webflow-vars.mjs",
     "test": "pnpm build && playwright test && node --test tests/new-project.check.mjs tests/update-skills.check.mjs tests/loader.check.mjs tests/launch-checks.check.mjs tests/progress.check.mjs",
     "new-project": "node scripts/new-project.mjs",
     "update-skills": "node scripts/update-skills.mjs",
@@ -35,9 +35,14 @@
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
+    "@types/three": "0.170.0",
     "axe-core": "4.10.3",
     "esbuild": "^0.28.2",
     "subset-font": "2.9.0",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "gsap": "3.13.0",
+    "three": "0.170.0"
   }
 }

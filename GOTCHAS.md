@@ -171,3 +171,12 @@ collected from client repos into those files.
 - Fix: Always quote the delimiter (`<<'EOF'`) when the text holds Markdown.
 - Status: fixed (same session)
 - Found by: claude
+
+### 2026-12-01 · esbuild fails the build on a root-relative url() in styles.css
+- Area: css
+- Scope: template-candidate
+- Symptom: `pnpm build` stopped with `Could not resolve "/images/brand/office-drawing.svg"` after a prototype rule with a mask image was ported.
+- Cause: esbuild bundles every url() in the stylesheet; a prototype path (`/images/…`) exists only in the Vite dev server.
+- Fix: copy the file to `src/assets/` and give esbuild a `file` loader for it (build.mjs), so it ships next to the bundle; or use the Webflow asset URL.
+- Status: fixed (same session)
+- Found by: claude

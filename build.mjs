@@ -19,12 +19,13 @@ const stamp = process.argv.includes('--stamp');
 const version = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8')).version ?? '0.0.0';
 
 const config = {
-  entryPoints: ['src/index.ts', 'src/styles.css'],
+  entryPoints: ['src/index.ts', 'src/hero-bridge.ts', 'src/styles.css'],
   bundle: true,
   outdir: 'dist',
   // Icon fonts (src/phosphor/) are copied next to the stylesheet, with a
   // content hash in the name so a new version is never served from cache.
-  loader: { '.woff2': 'file' },
+  // The shimmer's mask (src/assets/) ships the same way.
+  loader: { '.woff2': 'file', '.svg': 'file' },
   assetNames: 'fonts/[name]-[hash]',
   minify: true,
   target: 'es2019',

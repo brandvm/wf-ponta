@@ -457,6 +457,724 @@ html.is-loading {
    §03 — that is where the rest of the Rich Text patching sits, and its
    versions also cover the wrapper div Webflow sometimes nests. */
 
+/* ── Ponta ─────────────────────────────────────────────────────────────
+   Ported 2026-12-01 from prototype/src/css (new-classes.css,
+   new-classes-home.css, motion.css): only the rules the Designer can't
+   hold, in source order, each with its repo-css tag. Every plain class
+   style is a Webflow class. Change these in the prototype first, then
+   re-port. var(--_…) names are Webflow variables, approved by the person
+   2026-12-01 and checked by scripts/check-webflow-vars.mjs (pnpm check):
+   a variable renamed in Webflow must be renamed here too (GOTCHAS). */
+
+/* ── from prototype/src/css/new-classes.css ── */
+
+/* The canvas: full width, its height from the photo's proportions (the
+   module sizes it), never taller than the section. On a taller section
+   (data-shade-fit) its foot fades into the section's background.
+   repo-css: js-state — data-shade-fit; the mask is designer-cant. */
+.s-shade canvas { display: block; width: 100%; max-width: 100%; height: auto; max-height: 100%; opacity: 0; transition: opacity 1.2s cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* data-shade-sticky: the shade spans a tall (pinned) section and its canvas
+   stays on screen, one screen tall (overflow: clip, not hidden, so the
+   sticky canvas can stick).
+   repo-css: js-state */
+.s-shade[data-shade-sticky] { overflow: clip; }
+
+/* repo-css: js-state */
+.s-shade[data-shade-sticky] canvas { position: sticky; top: 0; }
+
+/* repo-css: js-state */
+.s-shade[data-shade-fit] canvas { -webkit-mask-image: linear-gradient(180deg, #000 60%, #0000 100%); mask-image: linear-gradient(180deg, #000 60%, #0000 100%); }
+
+/* repo-css: js-state */
+.s-shade[data-shade-ready] canvas { opacity: 1; }
+
+/* repo-css: designer-cant */
+.pill-button, .nav-button { user-select: none; }
+
+/* repo-css: designer-cant */
+.nav-button .button-label { height: calc(2.1875em / 0.75); padding: 0.1em calc(var(--_spacing---16) / 0.75) 0 calc(var(--_spacing---16) / 0.75 + var(--_typography-role---letter-spacing--button)); }
+
+/* repo-css: js-state */
+.nav-button.is-compact .button-label { height: calc(1.875em / 0.75); padding: 0.1em calc(var(--_spacing---12) / 0.75) 0 calc(var(--_spacing---12) / 0.75 + var(--_typography-role---letter-spacing--button)); }
+
+/* repo-css: js-state */
+.pill-button .button-label.is-icon-end { padding-left: calc(var(--_spacing---26) / 0.75); }
+
+/* repo-css: js-state */
+.nav-button .button-label.is-icon-end { padding-left: calc(var(--_spacing---16) / 0.75); }
+
+/* repo-css: js-state */
+.nav-button.is-compact .button-label.is-icon-end { padding-left: calc(var(--_spacing---12) / 0.75); }
+
+/* repo-css: designer-cant — the hover choreography (child layers moved on
+   the parent's hover/focus, separate in/out timings, the focus ring on
+   ::after). Timings and curve from Osmo Button 020. */
+.pill-button::after, .nav-button::after, .bio-pill::after { content: ""; position: absolute; inset: -0.125em; z-index: 1; border-radius: var(--_radius---pill); pointer-events: none; transition: box-shadow 0.3s cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* repo-css: designer-cant */
+.pill-button:focus-visible::after, .nav-button:focus-visible::after, .bio-pill:focus-visible::after { box-shadow: 0 0 0 0.125em var(--_button---focus); }
+
+/* The outgoing label also fades: a translucent hover colour (nav Client Login, White 10) would show it.
+   repo-css: designer-cant */
+.button-default .button-label { transition: translate 0.45s cubic-bezier(0.64, 0.05, 0, 1), scale 0.45s cubic-bezier(0.64, 0.05, 0, 1), opacity 0.3s cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* repo-css: designer-cant */
+.button-hover { translate: 0 calc(100% + 1px) 0; }
+
+/* repo-css: designer-cant */
+.button-hover .button-label { translate: 0 25% 0; transition: translate 0.45s cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* repo-css: designer-cant */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.pill-button, .nav-button, .bio-pill):is(:hover, :focus-visible) .button-default .button-label,
+  [data-hover]:is(:hover, :focus-visible) .button-default .button-label {
+    translate: 0 -25% 0;
+    scale: 0.85;
+    opacity: 0;
+    transition: translate 0.95s cubic-bezier(0.64, 0.05, 0, 1), scale 0.95s cubic-bezier(0.64, 0.05, 0, 1), opacity 0.25s cubic-bezier(0.64, 0.05, 0, 1);
+  }
+  :is(.pill-button, .nav-button, .bio-pill):is(:hover, :focus-visible) .button-hover,
+  [data-hover]:is(:hover, :focus-visible) .button-hover { translate: 0 0 0; transition-delay: 0.05s; }
+  :is(.pill-button, .nav-button, .bio-pill):is(:hover, :focus-visible) .button-hover .button-label,
+  [data-hover]:is(:hover, :focus-visible) .button-hover .button-label { translate: 0 0 0; transition-delay: 0.065s; }
+}
+
+/* Reduced motion: the hover layer swaps in, nothing moves.
+   repo-css: designer-cant */
+@media (prefers-reduced-motion: reduce) {
+  .button-hover, .button-hover .button-label { translate: none; transition: none; }
+  .button-hover { opacity: 0; }
+  :is(.pill-button, .nav-button, .bio-pill):is(:hover, :focus-visible) .button-hover { opacity: 1; }
+}
+
+/* repo-css: js-state */
+.icon-button.is-open .icon-button-glyph { transform: rotate(45deg); }
+
+/* repo-css: designer-cant */
+.icon-button.is-media { -webkit-backdrop-filter: blur(6px); }
+
+/* repo-css: js-state */
+.icon-button.is-media .icon-button-glyph { font-size: 0.875em; }
+
+/* The pause / play pair (data-video-toggle): one glyph shows at a time.
+   repo-css: js-state — is-paused is set by the video-toggle module. */
+[data-video-toggle] .is-play, [data-video-toggle].is-paused .is-pause { display: none; }
+
+/* repo-css: js-state */
+[data-video-toggle].is-paused .is-play { display: block; }
+
+/* repo-css: designer-cant */
+.link-line { box-decoration-break: clone; }
+
+/* repo-css: designer-cant — the line on the parent link's hover / focus. */
+a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; background-size: 100% 1px; }
+
+/* repo-css: designer-cant */
+@media (prefers-reduced-motion: reduce) { .link-line { transition: none; } }
+
+/* repo-css: designer-cant */
+.text-link:hover .text-link-icon { transform: translate(calc(var(--_spacing---2) / 0.875), calc(var(--_spacing---2) / -0.875)); }
+
+/* repo-css: designer-cant */
+.g-nav { -webkit-backdrop-filter: blur(24px); }
+
+/* In from the left on hover; out to the right on leave (origin swaps).
+   repo-css: designer-cant */
+.nav-link:hover .nav-link-line { transform: scaleX(1); transform-origin: 0 50%; }
+
+/* repo-css: designer-cant */
+.nav-link.w--current .nav-link-line { transform: scaleX(1); }
+
+/* repo-css: js-state */
+.g-nav.is-open .nav-menu-icon.is-menu { display: none; }
+
+/* repo-css: js-state */
+.g-nav.is-open .nav-menu-icon.is-close { display: block; }
+
+/* repo-css: js-state */
+.g-nav.is-open .nav-menu { display: flex; }
+
+/* repo-css: designer-cant */
+.nav-backdrop { -webkit-backdrop-filter: blur(8px); }
+
+/* repo-css: js-state */
+.g-nav-w.is-open .nav-backdrop { display: block; }
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 767px) {
+  .g-nav { -webkit-backdrop-filter: blur(12px); }
+  .nav-menu-col.is-side .nav-menu-head { display: none; }
+}
+
+/* repo-css: designer-cant */
+.compare-card { -webkit-backdrop-filter: blur(6px); }
+
+/* repo-css: js-state */
+.compare-card.is-brand .compare-row { border-top-color: var(--_colors---cream-tint--cream-20); }
+
+/* repo-css: designer-cant */
+.expertise-col:first-child { border-left: 0; }
+
+/* repo-css: designer-cant */
+.expertise-col:hover .icon-button { border-color: var(--_colors---brand--navy); background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 991px) {
+  .expertise-col:nth-child(3) { border-left: 0; }
+}
+
+/* repo-css: js-state */
+.partner-card.is-open .partner-card-bio { display: block; }
+
+/* Own font size is Link (14px = 0.875em): ÷ 0.875.
+   repo-css: designer-cant */
+.bio-pill .button-label { height: calc(2.625em / 0.875); padding: 0 calc(var(--_spacing---8) / 0.875) 0 calc(var(--_spacing---18) / 0.875); gap: calc(var(--_spacing---10) / 0.875); }
+
+/* repo-css: designer-cant */
+.bio-pill .button-label { transition: padding 0.5s cubic-bezier(0.64, 0.05, 0, 1), gap 0.5s cubic-bezier(0.64, 0.05, 0, 1), translate 0.45s cubic-bezier(0.64, 0.05, 0, 1), scale 0.45s cubic-bezier(0.64, 0.05, 0, 1), opacity 0.3s cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* repo-css: designer-cant */
+.bio-pill .button-bg, .bio-pill .button-hover-bg { transition: background-color 0.45s cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* repo-css: js-state */
+.partner-card.is-open .bio-pill-label { max-width: 0; opacity: 0; }
+
+/* repo-css: js-state */
+.partner-card.is-open .bio-pill .button-label { padding: 0 calc(var(--_spacing---8) / 0.875); gap: 0; }
+
+/* repo-css: designer-cant */
+.bio-pill .button-hover .bio-pill-icon { color: var(--_colors---brand--cream); }
+
+/* repo-css: js-state */
+.partner-card.is-open .bio-pill-icon { transform: rotate(45deg); }
+
+/* Open, on the navy card: the hover rises in cream, the × stays navy.
+   repo-css: js-state */
+.partner-card.is-open .bio-pill { --_button---hover: var(--_colors---brand--cream); --_button---hover-color: var(--_colors---brand--navy); }
+
+/* repo-css: js-state */
+.partner-card.is-open .bio-pill .button-hover .bio-pill-icon { color: var(--_colors---brand--navy); }
+
+/* repo-css: designer-cant */
+.contact-row:hover .contact-row-arrow { transform: translate(2px, -2px); }
+
+/* repo-css: designer-cant */
+.contact-card .button-row, .contact-card > .body-s { padding-top: var(--_spacing---24); }
+
+/* repo-css: designer-cant */
+.form-input.is-area { resize: vertical; }
+
+/* repo-css: designer-cant */
+.checkbox { appearance: none; -webkit-appearance: none; }
+
+/* repo-css: designer-cant */
+.checkbox:checked { border-color: var(--_colors---brand--navy); background-color: var(--_colors---brand--navy); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23F3F2ED' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 0.75em; background-position: center; background-repeat: no-repeat; }
+
+/* repo-css: designer-cant */
+.scroll-hint .progress-track { height: 1px; background-color: var(--_colors---navy-tint--navy-20); }
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 991px) {
+  .stat-row .stat-divider { display: none; }
+}
+
+/* repo-css: designer-cant */
+.press-row:last-child { border-bottom: 1px solid currentColor; }
+
+/* repo-css: designer-cant — reduced motion: no transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .icon-button, .icon-button-glyph, .text-link-icon, .nav-link-line, .nav-anchor, .expertise-col, .partner-card, .bio-pill-icon, .chip, .checkbox, .era-item, .contact-row-arrow, .form-input { transition: none; }
+}
+
+/* repo-css: designer-cant — pressed state for every control (the template's
+   check:states): a slight press while held. */
+:is(.pill-button, .nav-button, .nav-menu-button, .icon-button, .bio-pill, .chip, .era-item) { transition-property: scale, background-color, color, border-color, opacity, padding; }
+
+/* repo-css: designer-cant */
+:is(.pill-button, .nav-button, .nav-menu-button, .icon-button, .bio-pill, .chip, .era-item):active { scale: 0.97; }
+
+/* repo-css: designer-cant */
+@media (prefers-reduced-motion: reduce) { :is(.pill-button, .nav-button, .nav-menu-button, .icon-button, .bio-pill, .chip, .era-item):active { scale: none; opacity: 0.85; } }
+
+/* Tablet: 8 columns; mobile (landscape and portrait): 4. The extra columns
+   are hidden (repo-css: designer-cant — :nth-child). */
+@media screen and (max-width: 991px) {
+  .g-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .g-grid-col:nth-child(n + 9) { display: none; }
+}
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 767px) {
+  .g-grid-col:nth-child(n + 5) { display: none; }
+}
+
+/* ── from prototype/src/css/new-classes-home.css ── */
+
+/* repo-css: designer-cant */
+.home-hero-bridge canvas { display: block; width: 100%; height: 100%; }
+
+/* repo-css: designer-cant */
+.home-hero-clouds canvas { display: block; width: 100%; height: 100%; }
+
+/* The intro (a preloader): the page holds still and the nav waits.
+   repo-css: js-state — is-intro is set by the hero-scene module. */
+html.is-intro { overflow: hidden; }
+
+/* repo-css: js-state */
+html.is-intro .g-nav-w { opacity: 0; pointer-events: none; }
+
+/* While the intro's lockup flies into the nav, the nav's own logo waits.
+   repo-css: js-state */
+html.is-intro-logo .g-nav-w .logo { opacity: 0; }
+
+/* repo-css: designer-cant */
+.home-hero-wordmark img { display: block; width: 100%; height: auto; }
+
+/* Figma: 14 px, 22 px apart; the line runs from the first dot to the last.
+   repo-css: designer-cant */
+.home-eras-index .era-list { gap: calc(var(--_spacing---22) / 0.875); }
+
+/* repo-css: designer-cant */
+.home-eras-index .era-item { font-size: var(--_typography-role---size--body-small); line-height: var(--_typography-role---line-height--body-small); }
+
+/* repo-css: designer-cant */
+.home-eras-index .era-track { top: 0.65625em; bottom: 0.65625em; }
+
+/* repo-css: designer-cant */
+.home-eras-texts { -webkit-mask-image: linear-gradient(180deg, #000 72%, #0000 100%); mask-image: linear-gradient(180deg, #000 72%, #0000 100%); }
+
+/* repo-css: designer-cant */
+.home-era-label .era-dot { width: 1em; height: 1em; border: 1px solid var(--_colors---brand--navy); background-color: var(--_colors---brand--navy); box-shadow: inset 0 0 0 0.1667em var(--_colors---brand--cream); }
+
+/* Not the active era: only the title shows, faded (the next one peeks in). */
+/* Before the script runs: only the first era's title shows; after, the
+   module sets each part's opacity from the scroll.
+   repo-css: js-state */
+.home-era:not(.is-active) > :not(.home-era-title) { opacity: 0; }
+
+/* repo-css: js-state */
+.home-era:not(.is-active) > .home-era-title { opacity: 0.4; }
+
+/* repo-css: js-state */
+.home-era:not(.is-active):not(.is-next) > .home-era-title { opacity: 0; }
+
+/* repo-css: designer-cant */
+.home-era-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* repo-css: designer-cant */
+.home-eras-progress .progress-bar, .home-eras-hint .progress-bar { transform: scaleX(0.25); transition: transform 0.3s linear; }
+
+/* The shade fades in from the top (Figma: a cream gradient over the leaves).
+   repo-css: designer-cant */
+.home-models::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 0; height: 16.875em; background-image: linear-gradient(180deg, var(--_colors---brand--cream), #f3f2ed00); pointer-events: none; }
+
+/* repo-css: designer-cant */
+.home-models-cards > .compare-card:first-child { grid-column: 1 / span 6; }
+
+/* repo-css: designer-cant */
+.home-models-cards > .compare-card:last-of-type { grid-column: 7 / -1; }
+
+/* repo-css: designer-cant */
+.home-models .compare-card { min-height: 21.1875em; }
+
+/* repo-css: designer-cant */
+.home-models .compare-card { position: relative; padding-top: var(--_spacing---40); }
+
+/* repo-css: designer-cant */
+.home-models .compare-label { padding-bottom: calc(var(--_spacing---48) / 0.75); }
+
+/* repo-css: designer-cant */
+.home-models .compare-logo { position: absolute; right: var(--_spacing---28); top: var(--_spacing---26); z-index: 1; width: 5.1875em; height: auto; }
+
+/* repo-css: designer-cant */
+.home-models .compare-row { padding: var(--_spacing---32) 0; }
+
+/* repo-css: designer-cant */
+.home-models .compare-icon { width: 3em; height: 3em; }
+
+/* repo-css: js-state */
+.compare-card.is-brand > :not(.s-texture) { position: relative; z-index: 1; }
+
+/* repo-css: js-state */
+.compare-card.is-brand > .compare-logo { position: absolute; }
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 991px) {
+  .home-models-cards > .compare-card:first-child { grid-column: 1 / span 4; }
+  .home-models-cards > .compare-card:last-of-type { grid-column: 5 / -1; }
+  .home-models .compare-row .d4 { font-size: var(--_typography-role---size--h5); }
+}
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 767px) {
+  .home-models-cards > .compare-card:first-child, .home-models-cards > .compare-card:last-of-type { grid-column: 1 / -1; }
+  .home-models .compare-row .d4 { font-size: var(--_typography-role---size--h5); }
+}
+
+/* repo-css: designer-cant */
+.home-wwd-band .s-bg { overflow: hidden; }
+
+/* repo-css: designer-cant */
+.home-partners-cards > :nth-child(2) { margin-top: 2.5em; }
+
+/* repo-css: designer-cant */
+.home-partners-cards > :nth-child(3) { margin-top: 5em; }
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 991px) {
+  .home-partners-cards > :nth-child(3) { margin-top: 0; }
+  .home-partners-cards > :nth-child(4) { margin-top: 2.5em; }
+}
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 479px) {
+  .home-partners-cards > :nth-child(n) { margin-top: 0; }
+}
+
+/* repo-css: designer-cant */
+.home-place-card > .label-text { position: absolute; left: var(--_spacing---24); top: var(--_spacing---22); }
+
+/* Shimmer: a narrow band of light glints across the drawing's lines (added
+   light, plus-lighter: a soft halo with a bright core, so the lines catch
+   the light as it passes). 2.4 s across on the Ponta curve, then 3.6 s of
+   stillness (a 6 s loop): long enough apart to read as a glint, not a
+   conveyor. The first one starts 0.6 s after the drawing comes on screen;
+   it runs only while on screen (is-shimmering, the shimmer module).
+   repo-css: designer-cant — mask-image (the band shows only on the lines)
+   and @keyframes. In Webflow the mask URL is the drawing's asset URL. */
+/* The mask is the office drawing, shipped with the bundle (src/assets/,
+   copy of prototype/public/images/brand/office-drawing.svg): it must be the
+   same file as the drawing's image in Webflow. */
+.shimmer { -webkit-mask-image: url("./assets/office-drawing.svg"); mask-image: url("./assets/office-drawing.svg"); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+
+/* repo-css: designer-cant */
+@keyframes shimmer-sweep {
+  0% { background-position: 150% 0; animation-timing-function: cubic-bezier(0.64, 0.05, 0, 1); }
+  40%, 100% { background-position: -50% 0; }
+}
+
+/* repo-css: js-state */
+[data-shimmer].is-shimmering .shimmer { animation: shimmer-sweep 6s 0.6s infinite; }
+
+/* repo-css: designer-cant */
+@media (prefers-reduced-motion: reduce) { .shimmer { display: none; } }
+
+/* repo-css: designer-cant */
+.home-bridge-head > .label-text { margin-bottom: calc(var(--_spacing---24) / 0.75 - var(--_spacing---30) / 0.75); }
+
+/* repo-css: designer-cant */
+.home-arc .arc-path { stroke: var(--_colors---brand--cream); stroke-width: 2px; stroke-linecap: round; }
+
+/* repo-css: js-state */
+.home-arc .arc-path.is-dotted { stroke-dasharray: 1 7; stroke-dashoffset: 0; opacity: 0.4; }
+
+/* repo-css: designer-cant */
+.home-arc .home-arc-start { gap: calc(var(--_spacing---28) + 1px); }
+
+/* repo-css: designer-cant */
+.home-arc .home-arc-end { gap: calc(var(--_spacing---16) + 1px); }
+
+/* repo-css: designer-cant */
+.home-arc .arc-start { left: 0; top: 100%; translate: -50% calc(-1 * 3.625em); }
+
+/* repo-css: designer-cant */
+.home-arc .arc-end { translate: -50% calc(-1 * 4.375em); }
+
+/* repo-css: designer-cant */
+.home-arc-coin img { width: 1.344em; height: auto; }
+
+/* repo-css: designer-cant */
+.arc-end .home-arc-photo { display: block; flex: none; width: 8.75em; height: 8.75em; max-width: none; aspect-ratio: 1; border-radius: var(--_radius---pill); object-fit: cover; box-shadow: none; }
+
+/* repo-css: designer-cant */
+.home-arc .arc-step { width: 14.375em; gap: var(--_spacing---8); translate: -50% -0.5em; }
+
+/* repo-css: designer-cant */
+.home-arc .arc-dot { position: relative; width: 1em; height: 1em; margin-bottom: var(--_spacing---20); box-shadow: 0 0 0 1.25em var(--_colors---brand--navy-600); }
+
+/* repo-css: js-state */
+.home-arc .arc-step.is-on .home-arc-text { opacity: 0.65; }
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 991px) {
+  .home-arc .arc-step { width: 11em; }
+}
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 767px) {
+  .home-arc .arc-start { translate: -50% -2.25em; }
+  .home-arc .arc-end { translate: -50% -2.5em; }
+  .home-arc .arc-step { width: 6.5em; }
+  .home-arc .arc-step .d6 { font-size: var(--_typography-role---size--body-small); }
+}
+
+/* ── Any screen shape: a phone on its side (landscape, under 450 px tall)
+   is too short to pin anything readably, so the eras and the model scroll
+   as normal sections there (at least a screen tall). Last in the file so it
+   wins over each section's own rules. ─────────────────────────────────
+   repo-css: designer-cant */
+@media screen and (orientation: landscape) and (max-height: 450px) {
+  .home-eras-track, .home-bridge-track { height: auto; }
+  .home-eras-stage, .home-bridge-stage { position: relative; height: auto; min-height: 100svh; font-size: 1em; }
+  .home-eras-grid { flex: none; height: 34em; max-height: none; }
+}
+
+/* ── from prototype/src/css/motion.css ── */
+
+/* repo-css: designer-cant */
+.g-nav-w.is-hidden { translate: 0 calc(-100% - var(--_layout---nav--top) - 1em); }
+
+/* repo-css: js-state */
+.g-nav-w.is-scrolled .g-nav { background-color: var(--_colors---brand--navy); }
+
+/* repo-css: designer-cant */
+.nav-menu { translate: 0 -0.5em; }
+
+/* repo-css: js-state */
+.g-nav.is-open .nav-menu { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
+
+/* repo-css: designer-cant */
+.nav-menu > :not(.s-shade) { position: relative; z-index: 1; }
+
+/* repo-css: js-state */
+.g-nav.is-open .nav-menu-icon.is-menu { display: block; opacity: 0; rotate: 90deg; scale: 0.6; }
+
+/* repo-css: js-state */
+.g-nav.is-open .nav-menu-icon.is-close { opacity: 1; rotate: 0deg; scale: 1; }
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 767px) {
+  .nav-menu { translate: 0 0; }
+}
+
+/* repo-css: designer-cant */
+.transition__logo-row svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* repo-css: js-state — set by the head script before the first paint when
+   arriving through the transition: the page starts covered (the panel at
+   -100%, its curved bottom edge out, the logo shown). */
+html.is-arriving .transition__panel { transform: translateY(-100%); }
+
+/* repo-css: js-state */
+html.is-arriving .transition__panel-bottom { height: 20vw; }
+
+/* repo-css: js-state */
+html.is-arriving .transition__logo { opacity: 1; }
+
+/* repo-css: designer-cant */
+.scroll-cue-line::after { content: ""; position: absolute; inset: 0; background-color: currentColor; }
+
+/* repo-css: designer-cant — @keyframes: the line draws down, then leaves downwards. */
+@keyframes scroll-cue { 0% { transform: scaleY(0); transform-origin: 50% 0; } 45% { transform: scaleY(1); transform-origin: 50% 0; } 55% { transform: scaleY(1); transform-origin: 50% 100%; } 100% { transform: scaleY(0); transform-origin: 50% 100%; } }
+
+/* repo-css: designer-cant */
+.scroll-cue-line::after { animation: scroll-cue 2.4s cubic-bezier(0.64, 0.05, 0, 1) infinite; }
+
+/* repo-css: designer-cant */
+.era-nav .era-list { position: relative; z-index: 1; gap: var(--_spacing---32); }
+
+/* repo-css: js-state */
+.era-item.is-active .era-dot { background-color: var(--_colors---brand--navy); box-shadow: 0 0 0 0.25em var(--_colors---brand--cream), 0 0 0 0.3125em var(--_colors---brand--navy); }
+
+/* Solid colours, not opacity: a translucent dot lets the line show through.
+   repo-css: designer-cant */
+.era-nav .era-item { opacity: 1; color: var(--_colors---brand--navy-200); transition: color 0.6s cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* repo-css: js-state */
+.era-nav .era-item.is-active { color: var(--_colors---brand--navy); }
+
+/* repo-css: js-state */
+.era-item.is-past .era-dot { background-color: var(--_colors---brand--navy); }
+
+/* repo-css: js-state */
+.era-nav .era-item:not(.is-active) .era-dot { border-color: var(--_colors---brand--navy); }
+
+/* ── Marquee ────────────────────────────────────────────────────────────── */
+/* repo-css: designer-cant — mask-image (the edges fade). The movement is the marquee module. */
+.marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+/* repo-css: designer-cant */
+@media (hover: hover) and (pointer: fine) {
+  .partner-card:not(.is-open):hover .partner-card-head { translate: 0 -0.25em; }
+  .partner-card:not(.is-open):hover .bio-pill-icon { transform: rotate(90deg); }
+}
+
+/* ── Form feedback ──────────────────────────────────────────────────────── */
+/* repo-css: designer-cant — :has() and :focus-within on the field; the
+   line draws in under the input while it has focus and the label lifts. */
+.field:has(> .form-input) { position: relative; }
+
+/* repo-css: designer-cant */
+.field:has(> .form-input)::after { content: ""; position: absolute; left: var(--_radius---8); right: var(--_radius---8); bottom: 0; height: 1px; background-color: var(--_colors---brand--navy); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* repo-css: designer-cant */
+.field:has(> .form-input):focus-within::after { transform: scaleX(1); }
+
+/* repo-css: designer-cant */
+.field > .label-text { transition: translate 0.5s cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* repo-css: designer-cant */
+.field:focus-within > .label-text { translate: 0 -0.2em; }
+
+/* repo-css: designer-cant */
+.form-done[hidden] { display: none; }
+
+/* ── Card tilt: the reflection ──────────────────────────────────────────── */
+/* repo-css: designer-cant — the glare follows --glare-x / --glare-y, set by
+   the tilt module; mix-blend-mode keeps it a sheen on light and dark cards. */
+[data-tilt] { position: relative; overflow: hidden; will-change: transform; }
+
+/* repo-css: designer-cant */
+.expertise-col > :not(.expertise-fill) { position: relative; z-index: 1; }
+
+/* repo-css: js-state */
+.expertise-col.is-open .icon-button { border-color: var(--_colors---brand--cream); background-color: transparent; color: var(--_colors---brand--cream); }
+
+/* repo-css: js-state */
+.expertise-col.is-open .icon-button-glyph { transform: rotate(45deg); }
+
+/* repo-css: designer-cant */
+.expertise-more > :last-child { margin-bottom: var(--_spacing---24); }
+
+/* repo-css: designer-cant */
+.expertise-more[hidden] { display: none; }
+
+/* repo-css: designer-cant */
+.arc-start { translate: -50% -1.75em; }
+
+/* repo-css: designer-cant */
+.arc-step { translate: -50% -0.25em; }
+
+/* repo-css: designer-cant */
+.arc-end { translate: -50% -2.25em; }
+
+/* repo-css: designer-cant */
+.motion-hero > :not(.s-shade) { position: relative; z-index: 1; }
+
+/* repo-css: designer-cant */
+.motion-hero .arch-w { flex: none; max-width: 56em; margin-top: auto; padding-top: var(--_spacing---40); }
+
+/* repo-css: designer-cant */
+.motion-home-card img { width: 100%; height: auto; }
+
+/* ── Reduced motion ─────────────────────────────────────────────────────── */
+/* repo-css: designer-cant — prefers-reduced-motion: no transitions, no loops. */
+@media (prefers-reduced-motion: reduce) {
+  .s-shift, .g-nav-w, .g-nav, .nav-menu, .nav-menu-icon, .scroll-cue, .era-progress, .era-dot, .partner-card-head, .field > .label-text, .field::after, .expertise-col { transition: none; }
+  .scroll-cue-line::after { animation: none; transform: none; }
+  .marquee-track { flex-wrap: wrap; width: auto; }
+  .g-nav-w.is-hidden { translate: none; }
+}
+
+/* repo-css: js-state */
+.arc-step.is-on .arc-dot { scale: 1; }
+
+/* repo-css: js-state */
+.arc-end.is-on .arc-photo { scale: 1; }
+
+/* repo-css: designer-cant */
+.arc-head { translate: -50% -50%; }
+
+/* repo-css: designer-cant */
+@media (prefers-reduced-motion: reduce) {
+  .motion-model { height: auto; }
+  .motion-model-stage { position: relative; height: auto; }
+  .arc-step, .arc-end, .arc-dot, .arc-photo { transition: none; }
+}
+
+/* repo-css: designer-cant */
+.service-icon g { transform-box: view-box; transition: rotate 1.4s cubic-bezier(0.64, 0.05, 0, 1), scale 1.4s cubic-bezier(0.64, 0.05, 0, 1), translate 1.4s cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* repo-css: designer-cant */
+.service-icon .ic-petals, .service-icon .ic-orbit, .service-icon .ic-cycle, .service-icon .ic-bloom { transform-origin: 32px 32px; }
+
+/* repo-css: designer-cant */
+.service-icon .ic-bloom { transform-origin: 32px 31px; }
+
+/* repo-css: designer-cant */
+.service-icon .ic-plant { transform-origin: 32px 43px; }
+
+/* repo-css: designer-cant — @keyframes: the sprout sways while hovered. */
+@keyframes ic-sway { 0%, 100% { rotate: 0deg; } 30% { rotate: -5deg; } 70% { rotate: 4deg; } }
+
+/* repo-css: designer-cant */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* 01: the allocation rebalances: petals turn a quarter, the orbit turns back. */
+  .expertise-col:hover .ic-petals { rotate: 90deg; }
+  .expertise-col:hover .ic-orbit { rotate: -40deg; }
+  /* 02: the sprout grows a little and sways in a breeze. */
+  .expertise-col:hover .ic-plant { scale: 1.06; animation: ic-sway 2.4s cubic-bezier(0.64, 0.05, 0, 1) infinite; }
+  /* 03: the cycle comes round once more. */
+  .expertise-col:hover .ic-cycle { rotate: 360deg; }
+  /* 04: the flower in the shield opens and turns; the shield holds still. */
+  .expertise-col:hover .ic-bloom { rotate: 45deg; scale: 1.08; }
+}
+
+/* repo-css: js-state — before the motion script has run (html.is-loading,
+   removed at boot or after 3s), the arch is already the small arch it grows
+   from, so the first paint never flashes the full photo. */
+html.is-loading [data-reveal="grow"] { clip-path: ellipse(10% 20% at 50% 100%); }
+
+/* ── On the layout grid (12 columns, 8 on tablet, 4 on mobile; gap
+      Layout/Grid Gap). --grid-col is one column of a block that spans the
+      container (S Wrapper's width: the box's width up to the container's
+      max width). Used where a section's content is narrower than the
+      wrapper, so it still starts and ends on column edges.
+   repo-css: designer-cant */
+:root { --grid-n: 12; }
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 991px) {
+  :root { --grid-n: 8; }
+}
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 767px) {
+  :root { --grid-n: 4; }
+}
+
+/* repo-css: designer-cant */
+.motion-hero .arch-w { width: calc((min(100%, var(--_layout---container--max-width)) - 11 * var(--_layout---grid--gap)) / 12 * 8 + 7 * var(--_layout---grid--gap)); max-width: none; }
+
+/* repo-css: js-state */
+.expertise-grid.is-on-grid > .expertise-col { overflow: visible; padding-right: 0; padding-left: 0; border-left: 0; background-color: transparent; }
+
+/* repo-css: js-state */
+.expertise-grid.is-on-grid > .expertise-col::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-0.5 * var(--_layout---grid--gap)); right: calc(-0.5 * var(--_layout---grid--gap)); z-index: 0; background-color: transparent; transition: background-color 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+
+/* repo-css: js-state */
+.expertise-grid.is-on-grid > .expertise-col:hover::before { background-color: var(--_colors---brand--cream); }
+
+/* repo-css: js-state */
+.expertise-grid.is-on-grid > .expertise-col + .expertise-col::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(-0.5 * var(--_layout---grid--gap) - 0.5px); z-index: 2; width: 1px; background-color: var(--_colors---navy-tint--navy-10); }
+
+/* repo-css: js-state */
+.expertise-grid.is-on-grid .expertise-fill { left: calc(-0.5 * var(--_layout---grid--gap)); right: calc(-0.5 * var(--_layout---grid--gap)); }
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 991px) {
+  .motion-hero .arch-w { width: calc((min(100%, var(--_layout---container--max-width)) - 7 * var(--_layout---grid--gap)) / 8 * 6 + 5 * var(--_layout---grid--gap)); }
+}
+
+/* repo-css: designer-cant */
+@media screen and (max-width: 767px) {
+  .motion-hero .arch-w { width: 100%; }
+  .expertise-grid.is-on-grid > .expertise-col + .expertise-col::after { display: none; }
+}
+
+/* repo-css: js-state */
+.expertise-grid.is-on-grid > .expertise-col { padding-right: var(--_spacing---40); padding-left: var(--_spacing---40); }
+
+/* repo-css: js-state */
+.expertise-grid.is-on-grid > .expertise-col::before { left: 0; right: 0; }
+
+/* repo-css: js-state */
+.expertise-grid.is-on-grid > .expertise-col + .expertise-col::after { left: 0; }
+
+/* repo-css: js-state */
+.expertise-grid.is-on-grid .expertise-fill { left: 0; right: 0; }
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */
