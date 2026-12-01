@@ -22,9 +22,10 @@ are not in this build**: they aren't final in Figma; their prototypes stay as
 they are until they are. The importer preflight passes for everything in
 scope; the by-hand steps are rows A–I in `MANUAL-TODO.md`.
 
-Waiting on the client before the build starts: written approval of Home and
-the style guide (checked at 1440, 820, 667 and 390), and the open decisions
-below marked **before the build**.
+2026-12-01 — The build started on the person's go-ahead. The client's
+written approval of Home and the style guide (checked at 1440, 820, 667 and
+390) is **still pending**: record the date here when it arrives. The two
+**before the build** decisions are made (see Decisions).
 
 ## Ground rules for this project
 
@@ -59,7 +60,19 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
   the snapshot that the design no longer uses (renamed or dropped). Style and
   element changes are `prototype/src/css/proposed.css`, lettered P1–P16.
   Propose them to the person in batches at the start of the build.
-- Proposed rename: **Typography Scale › Family/Serif → Family/Display**. It
+- Outfit sizes (2026-12-01): every heading role is 0.75× its Instrument
+  Serif size, and its line height rises by 1/0.75, so each heading keeps the
+  width, line count and height it had in Instrument Serif. Measured on every
+  page at 1440, 820 and 390: all headings keep their line count. New scale
+  variables: Size 165, 120, 54, 45, 42, 33, 30, 26, 21; Line Height 133,
+  140, 147. Role aliases (desktop / tablet / mobile): Display 165/120/72,
+  H1 60/45/33, H2 54/42/30, H3 42/33/26, H4 30/26/21, H5 21/18/17; line
+  height Display and H1 133, H2 and H3 140, H4 147, H5 160 (155 on
+  mobile). Letter spacing unchanged. Heading widths set in em were scaled
+  by 1/0.75 (`.home-hero-title`, `.home-bridge-title`,
+  `.home-bridge-earned`, `.home-models-vs`, `.about-hero-title`), and
+  `.nav-anchor-title` on mobile uses Size/30.
+- Renamed: **Typography Scale › Family/Serif → Family/Display** (in Webflow and the prototype, 2026-12-01). It
   now holds Outfit, a sans (2026-12-01). `rename_variable` keeps every
   reference.
 - New classes: `new-classes.css` (shared) and `new-classes-home.css`,
@@ -75,12 +88,14 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
   `transition__logo-*`) go in with the SVG as an embed. They aren't Designer
   classes.
 - Approval state: pending (the person approves each batch at the build).
+- 2026-12-01 build: variables (batch 1), tag styles and text classes (batch 2) and the 199 classes from `wf:styles` (batch 3) are in Webflow and published to staging; every planned selector is in the published CSS. Button colours are a **Button** variable collection (Bg, Border, Color, Hover, Hover Color, Focus; modes Primary = base, Outline, Nav, Nav Outline, Bio) set on Pill Button, its Is Outline combo, Nav Button, its Is Outline combo and Bio Pill; the inner layers bind to it. `repeat(var(--grid-n), …)` and the stages' `--stage-h` / `--hero-h` clamps are written as plain values per breakpoint. The Outfit retune (new scale steps, role sizes and line heights, five heading widths) is in Webflow too: on staging, all 187 design variables match the prototype at every breakpoint.
+- Still to port: (1) the repo-CSS rules from `wf:styles` (139) plus nine properties the Designer can't hold, moved out of batch 3: masks on `.home-eras-texts` and `.shimmer`, `user-select` on the buttons, `translate` on `.button-hover`, `box-decoration-break` on `.link-line`, `appearance` on `.checkbox`, `resize` on `.form-input.is-area`. The focus ring (`::after` box-shadow) should read the Button collection's Focus variable, which means referencing a Webflow variable name in repo CSS: ask first (AGENTS.md rule 4). (2) The motion components' classes in `prototype/src/css/motion.css` (`.arc-*`, the reveals and so on) aren't read by `wf:styles`; only `Arc` was created, as the parent of `Home Arc`. Plan them as their own batch. (3) Webflow keeps only the last of two `height` values, so the `100vh` fallback before `100svh` is gone.
 
 ## CMS
 
 | Collection | Fields | Used on |
 | --- | --- | --- |
-| Partners | Name (plain text), Position (plain text), Bio (plain text, long), Headshot (image) | Home › Our team: all items, manual order, 4 now; each item a C \| Partner Card (the bio opens on its pill: bio-cards module). Placeholder content [TBC] |
+| Partners | Name (plain text), Position (plain text), Bio (plain text, long), Headshot (image) | Home › Our team: all items, manual order, 4 now; each item a C \| Partner Card (the bio opens on its pill: bio-cards module). Placeholder content [TBC]. Created in Webflow 2026-12-01 (4 draft items; Bio multi-line is MANUAL-TODO L). |
 
 ## Components to make
 
@@ -119,14 +134,14 @@ Prototype-only (not ported): grid-overlay, style-guide-nav, sg-tabs, sg-tools, s
 - 2026-12-01 · Display font: **Outfit** replaces Instrument Serif for headings and display (the client's final choice). Inter stays for body, labels and buttons. The prototype is updated; the Figma file still shows Instrument Serif.
 - 2026-12-01 · About and Contact are left out of the Webflow build until they are final in Figma.
 - 2026-12-01 · The home hero is a three.js scene modelled after the client's final animation (not a video).
+- 2026-12-01 · Links to About and Contact go to **simple placeholder pages** at `/about` and `/contact` in Webflow (title and a short line, excluded from search) until the real pages are final in Figma and built.
+- 2026-12-01 · **three.js is bundled in the repo and loaded on Home only**: a separate chunk the loader adds when `[data-hero-bridge]` is on the page.
 - 2026-12-01 · A page opened at a `#section` skips the home intro. The nav's "On this page" links point to Home when the section isn't on the current page.
 
 ## Open decisions
 
 | Item | Now | Options |
 | --- | --- | --- |
-| **Before the build** · Links to About and Contact (nav, footer, "Meet the partners", Contact card) | Point to `/about` and `/contact`, which won't exist in Webflow yet | Hide them until the pages exist; simple placeholder pages; or point at Home sections (`/#our-team`, `/#contact`) |
-| **Before the build** · three.js on the live site | Bundled with the prototype | Bundle it in the repo, loaded on Home only (a separate chunk the loader adds when `[data-hero-bridge]` is on the page) |
 | Figma: display font | Figma still shows Instrument Serif | The designer updates the Figma text styles to Outfit, so the file and the build agree |
 | Home hero refinement | The 3D scene is close to the final animation, not identical (trees, rocks, reflections) | Approve as is, or another refinement round before the build |
 | About › Partners "Meet the partners" pill | Links to `#our-team` (its own section; Home's links to /about) | Keep, drop on About, or point elsewhere |

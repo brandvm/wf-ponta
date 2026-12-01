@@ -40,7 +40,18 @@ const VAR_REFUSED = new Set(['outline-width']);
 // Shorthands the API wants as longhands.
 const sides = (p, s = '') => ['top', 'right', 'bottom', 'left'].map((x) => `${p}-${x}${s}`);
 const four = (list, names) => { const [a, b = a, c = a, d = b] = list; return names.map((n, i) => [n, [a, b, c, d][i]]); };
-const split = (v) => v.match(/(?:[^\s(]+\([^)]*(?:\([^)]*\)[^)]*)*\)|[^\s]+)/g) ?? [v];
+// Split at top level only: a separator inside parentheses (calc(a + b),
+// var(--x, y), :is(.a, .b)) stays in its token, however deep it nests.
+const splitTop = (v, sep) => {
+  const out = []; let depth = 0; let cur = '';
+  for (const ch of v) {
+    if (ch === '(') depth++; else if (ch === ')') depth--;
+    if (depth === 0 && sep.test(ch)) { if (cur.trim()) out.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out.length ? out : [v];
+};
+const split = (v) => splitTop(v, /\s/);
 function expand(prop, value) {
   const parts = split(value);
   if (prop === 'padding' || prop === 'margin') return four(parts, sides(prop));
@@ -105,7 +116,7 @@ for (const f of files) {
       }
       if (prelude.startsWith('@')) { repo.push({ css: `${prelude} {${body}}`.replace(/\s+/g, ' '), tag: 'designer-cant', why: prelude.split(/[\s(]/)[0] }); continue; }
       const marked = mark;
-      for (const sel of prelude.split(',').map((s) => s.trim()).filter(Boolean)) {
+      for (const sel of splitTop(prelude, /,/)) {
         const where = media ? `${sel} @${BP_NAME[media]}` : sel;
         if (marked) { repo.push({ css: `${media ? `@media ${Object.keys(BP).find((k) => BP[k] === media)} ` : ''}${sel} {${body}}`.replace(/\s+/g, ' '), tag: marked[1], why: marked[2].trim() }); continue; }
         const m2 = sel.match(/^((?:\.[a-zA-Z][\w-]*)+|[a-z][a-z0-9]*)((?::{1,2}[\w-]+|\.w--current)?)$/);

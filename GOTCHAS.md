@@ -135,3 +135,39 @@ collected from client repos into those files.
 - Fix: canvas-shots.mjs awaits the response before `.json()`. The leaf shade holds a context only within half a screen of the viewport and gives it back further away; with reduced motion (the canvas's `?static`) it copies its one still frame to a 2D canvas and gives the context back at once. Any new WebGL module should do the same.
 - Status: open
 - Found by: human
+
+### 2026-12-01 · `wf:styles` split calc() shorthands and :is() selectors at the wrong place
+- Area: ci
+- Scope: template-candidate
+- Symptom: The styles plan had `padding-right: +`, `padding-left: )`, `grid-column-gap: /` (11 values) for shorthands like `padding: calc(var(--a) + var(--b)) var(--c) var(--d)`, and repo-CSS rules cut in half at the comma inside `:is(.a, .b)`.
+- Cause: styles.mjs split shorthand values with a regex that handles only one level of nested parentheses, and split selectors on every comma.
+- Fix: a parenthesis-aware `splitTop()` for both (.claude/skills/webflow-build/scripts/styles.mjs). Contribute upstream; `pnpm update-skills` would overwrite the local fix until then.
+- Status: open (fixed locally, not upstreamed)
+- Found by: claude
+
+### 2026-12-01 · Variable creates can come back suffixed although no variable has that name
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `create_size_variable` "Size/22" returned "Size/22-2" and Spacing "6" returned "6-5"; `get_variables` listed no variable with either name.
+- Cause: not confirmed; probably Webflow keeps the names of deleted variables reserved in the collection.
+- Fix: check the `name` in every create result and `rename_variable` it back (worked at once, ids kept).
+- Status: worked around
+- Found by: claude
+
+### 2026-12-01 · `wf:styles` misses classes that only hold by-hand values, and motion.css
+- Area: designer
+- Scope: template-candidate
+- Symptom: After batch 3, four planned classes (`.home-era-subtitle`, `.compare-label`, `.label-head`, `.s-shade.is-dark`) were missing from the published CSS, and `.arc.home-arc` could not be created: its parent `.arc` was never planned.
+- Cause: A class whose every value is a by-hand step (calc with variables, custom properties) gets no connector rule, so nothing creates it. `wf:styles` reads only `src/css/new-classes*.css`, not the motion components' `motion.css`.
+- Fix: Create such classes empty so the Designer steps have a target; compare every planned selector with the published CSS after a class batch. Plan motion.css classes as their own batch.
+- Status: open
+- Found by: claude
+
+### 2026-12-01 · Unquoted heredoc ate the Markdown code spans
+- Area: ci
+- Scope: template-candidate
+- Symptom: A docs edit written with `python3 - <<EOF` lost every backtick span; zsh ran each one as a command (all "not found").
+- Cause: An unquoted heredoc does command substitution on backticks.
+- Fix: Always quote the delimiter (`<<'EOF'`) when the text holds Markdown.
+- Status: fixed (same session)
+- Found by: claude
