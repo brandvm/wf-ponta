@@ -115,7 +115,7 @@ collected from client repos into those files.
 - Symptom: About › Our story: the sticky title (grid-row 1 / span 2) kept sliding down past the office photo and came to rest beside the detail photo in row 3, half covered.
 - Cause: In Chrome a sticky grid item is held inside the grid container, not inside its own grid area, so spanning rows does not limit how far it travels.
 - Fix: Wrap the sticky element and what should cover it in their own block (a div placed on the grid); the block's foot is where it stops. Hang anything below the cover (a caption) out of the block with position: absolute; top: 100%, so the block ends at the cover's foot.
-- Status: open
+- Status: open (About › Our story is no longer sticky since 2026-12-01; the lesson stands)
 - Found by: claude
 
 ### 2026-12-01 · Spacing in em on a 12 px label comes out 25% short
@@ -126,3 +126,12 @@ collected from client repos into those files.
 - Fix: Divide by the text's size, as the shared classes do: calc(var(--_spacing---26) / 0.75) on 12 px labels, / 0.875 on 14 px links.
 - Status: open
 - Found by: claude
+
+### 2026-12-01 · The canvas's All pages view runs out of WebGL contexts
+- Area: js
+- Scope: template-candidate
+- Symptom: /design/canvas › Full page › All pages showed only some frames; the rest stayed blank, and the console said "Too many active WebGL contexts. Oldest context will be lost." (281 times).
+- Cause: Two things. (1) `pnpm canvas:shots` had never worked: `fetch(…).json()` was called on the promise before awaiting it, so there were no pictures and only the live frames (at most 4) drew. (2) Chrome keeps about 16 WebGL contexts per page, iframes included; Home alone opened 6 (four leaf shades, the three.js hero, the cloud), so three Home frames already lost contexts.
+- Fix: canvas-shots.mjs awaits the response before `.json()`. The leaf shade holds a context only within half a screen of the viewport and gives it back further away; with reduced motion (the canvas's `?static`) it copies its one still frame to a 2D canvas and gives the context back at once. Any new WebGL module should do the same.
+- Status: open
+- Found by: human

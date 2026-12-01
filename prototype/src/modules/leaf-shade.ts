@@ -37,6 +37,11 @@
 // tab is visible; with prefers-reduced-motion it draws one still frame and
 // ignores the cursor. Without WebGL nothing is drawn and the section's own
 // background shows.
+// WebGL contexts are few (Chrome keeps ~16 per page, iframes included, and
+// drops the oldest past that): a shade holds one only while within half a
+// screen of the viewport, and gives it back further away. With reduced
+// motion the still frame is copied to a plain 2D canvas and the context
+// given back at once (the prototype canvas's Full page view runs pages so).
 
 const VERT = `
 attribute vec2 aPos;
@@ -151,30 +156,15 @@ function shader(gl: WebGLRenderingContext, type: number, src: string) {
   return s;
 }
 
+type Gl = {
+  gl: WebGLRenderingContext;
+  canvas: HTMLCanvasElement;
+  u: (n: string) => WebGLUniformLocation | null;
+};
+
 export function initLeafShade(root: ParentNode = document) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.querySelectorAll<HTMLElement>('[data-leaf-shade]').forEach((host) => {
-    const canvas = document.createElement('canvas');
-    canvas.setAttribute('aria-hidden', 'true');
-    host.appendChild(canvas);
-    const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, powerPreference: 'low-power' });
-    if (!gl) { canvas.remove(); return; }
-
-    const prog = gl.createProgram()!;
-    gl.attachShader(prog, shader(gl, gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, shader(gl, gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(prog);
-    gl.useProgram(prog);
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const aPos = gl.getAttribLocation(prog, 'aPos');
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-    const u = (n: string) => gl.getUniformLocation(prog, n);
-    const uRes = u('uRes'), uImg = u('uImg'), uTime = u('uTime'), uSoft = u('uSoft'), uLight = u('uLight'), uInk = u('uInk'), uAmount = u('uAmount');
-    const uTone = u('uTone'), uMouse = u('uMouse'), uStir = u('uStir');
-
     const speed = Number(host.dataset.shadeSpeed ?? 1);
     const soft = Number(host.dataset.shadeSoft ?? 1) * 2.5;
     // Cursor: eased towards the pointer; stir follows its speed and decays.
@@ -186,17 +176,23 @@ export function initLeafShade(root: ParentNode = document) {
       mouse.push = Math.min(1, mouse.push + Math.hypot(nx - mouse.tx, ny - mouse.ty) * 8);
       mouse.tx = nx; mouse.ty = ny;
     }, { passive: true });
-    let ready = false;
+    let loaded = false;
+    let near = false;
     let visible = false;
     let raf = 0;
+    let cur: Gl | null = null;
+    let still: HTMLCanvasElement | null = null;
     const t0 = performance.now() - 40000 * Math.random(); // a different moment per section
 
-    const setColours = () => {
-      gl.uniform3fv(uLight, colour(host, '--shade-light', [0.17, 0.26, 0.35]));
-      gl.uniform3fv(uInk, colour(host, '--shade-ink', [0.09, 0.18, 0.31]));
-      gl.uniform1f(uAmount, Number(getComputedStyle(host).getPropertyValue('--shade-amount')) || 1);
+    const img = new Image();
+    img.decoding = 'async';
+
+    const setColours = (c: Gl) => {
+      c.gl.uniform3fv(c.u('uLight'), colour(host, '--shade-light', [0.17, 0.26, 0.35]));
+      c.gl.uniform3fv(c.u('uInk'), colour(host, '--shade-ink', [0.09, 0.18, 0.31]));
+      c.gl.uniform1f(c.u('uAmount'), Number(getComputedStyle(host).getPropertyValue('--shade-amount')) || 1);
     };
-    const resize = () => {
+    const resize = (c: Gl) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       // Full width at the photo's own proportions, never taller than the
       // section: a tall section gets the leaves at their natural size along
@@ -211,34 +207,48 @@ export function initLeafShade(root: ParentNode = document) {
       const cssH = sticky ? Math.min(host.clientHeight, window.innerHeight) : fit ? natural : host.clientHeight;
       host.toggleAttribute('data-shade-fit', fit);
       const w = Math.max(1, Math.round(host.clientWidth * dpr)), h = Math.max(1, Math.round(cssH * dpr));
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      gl.viewport(0, 0, w, h);
-      gl.uniform2f(uRes, w, h);
+      if (c.canvas.width !== w || c.canvas.height !== h) { c.canvas.width = w; c.canvas.height = h; }
+      c.gl.viewport(0, 0, w, h);
+      c.gl.uniform2f(c.u('uRes'), w, h);
     };
-    const draw = (now: number) => {
+    const draw = (c: Gl, now: number) => {
       mouse.x += (mouse.tx - mouse.x) * 0.035;
       mouse.y += (mouse.ty - mouse.y) * 0.035;
       mouse.stir += (mouse.push - mouse.stir) * 0.07;
       mouse.push *= 0.94;
-      gl.uniform2f(uMouse, mouse.x, mouse.y);
-      gl.uniform1f(uStir, mouse.stir);
-      gl.uniform1f(uTime, ((now - t0) / 1000) * speed);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      c.gl.uniform2f(c.u('uMouse'), mouse.x, mouse.y);
+      c.gl.uniform1f(c.u('uStir'), mouse.stir);
+      c.gl.uniform1f(c.u('uTime'), ((now - t0) / 1000) * speed);
+      c.gl.drawArrays(c.gl.TRIANGLES, 0, 3);
     };
-    // A shade inside something hidden with visibility (the closed menu, the
-    // page-transition panel) still intersects: skip drawing it.
-    const shown = () => (host.checkVisibility ? host.checkVisibility({ visibilityProperty: true } as CheckVisibilityOptions) : true);
-    const loop = (now: number) => {
-      // Removed from the page (a replayed demo): stop and free the context.
-      if (!host.isConnected) { raf = 0; gl.getExtension('WEBGL_lose_context')?.loseContext(); return; }
-      if (shown()) draw(now);
-      raf = visible && !document.hidden && !reduced && speed > 0 ? requestAnimationFrame(loop) : 0;
-    };
-    const start = () => { if (ready && !raf) raf = requestAnimationFrame(loop); };
 
-    const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => {
+    // Give the context back and take the canvas away.
+    const unmount = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      if (!cur) return;
+      cur.gl.getExtension('WEBGL_lose_context')?.loseContext();
+      cur.canvas.remove();
+      cur = null;
+    };
+    // A canvas with its own context, the photo as a texture, one frame drawn.
+    const mount = () => {
+      if (cur || !loaded) return;
+      const canvas = document.createElement('canvas');
+      canvas.setAttribute('aria-hidden', 'true');
+      const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, powerPreference: 'low-power' });
+      if (!gl) return;
+      const prog = gl.createProgram()!;
+      gl.attachShader(prog, shader(gl, gl.VERTEX_SHADER, VERT));
+      gl.attachShader(prog, shader(gl, gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const aPos = gl.getAttribLocation(prog, 'aPos');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
@@ -246,20 +256,60 @@ export function initLeafShade(root: ParentNode = document) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.uniform2f(uImg, img.naturalWidth, img.naturalHeight);
-      gl.uniform1f(uSoft, soft);
-      gl.uniform2fv(uTone, tone(img));
-      setColours();
-      resize();
-      ready = true;
+      const c: Gl = { gl, canvas, u: (n) => gl.getUniformLocation(prog, n) };
+      gl.uniform2f(c.u('uImg'), img.naturalWidth, img.naturalHeight);
+      gl.uniform1f(c.u('uSoft'), soft);
+      gl.uniform2fv(c.u('uTone'), tone(img));
+      setColours(c);
+      resize(c);
+      draw(c, performance.now());
+      cur = c;
+      if (reduced) {
+        // One still frame: copied (in the same task, before the buffer is
+        // cleared) to a 2D canvas that takes the shade's place.
+        const flat = document.createElement('canvas');
+        flat.setAttribute('aria-hidden', 'true');
+        flat.width = canvas.width; flat.height = canvas.height;
+        flat.getContext('2d')?.drawImage(canvas, 0, 0);
+        unmount();
+        still?.remove();
+        still = flat;
+        host.appendChild(flat);
+      } else {
+        host.appendChild(canvas);
+        start();
+      }
       host.dataset.shadeReady = '';
-      draw(performance.now());
-      start();
     };
+
+    // A shade inside something hidden with visibility (the closed menu, the
+    // page-transition panel) still intersects: skip drawing it.
+    const shown = () => (host.checkVisibility ? host.checkVisibility({ visibilityProperty: true } as CheckVisibilityOptions) : true);
+    const loop = (now: number) => {
+      // Removed from the page (a replayed demo): stop and free the context.
+      if (!host.isConnected) { unmount(); return; }
+      if (cur && shown()) draw(cur, now);
+      raf = cur && visible && !document.hidden && speed > 0 ? requestAnimationFrame(loop) : 0;
+    };
+    const start = () => { if (cur && !raf && !reduced) raf = requestAnimationFrame(loop); };
+
+    img.onload = () => { loaded = true; if (near) mount(); };
     img.src = host.dataset.leafShade || '/images/textures/leaf-shade-hd.webp';
 
-    // Resizing can cross a breakpoint where the class sets other colours.
-    new ResizeObserver(() => { if (ready) { setColours(); resize(); draw(performance.now()); } }).observe(host);
+    // Resizing can cross a breakpoint where the class sets other colours;
+    // a still frame is drawn again.
+    let redo = 0;
+    new ResizeObserver(() => {
+      if (cur) { setColours(cur); resize(cur); draw(cur, performance.now()); return; }
+      if (still && reduced) { clearTimeout(redo); redo = window.setTimeout(() => { if (near) mount(); }, 200); }
+    }).observe(host);
+    // Near (half a screen around the viewport): hold a context; further away
+    // give it back. Visible: animate.
+    new IntersectionObserver(([e]) => {
+      near = e.isIntersecting;
+      if (near) mount();
+      else if (!reduced) unmount();
+    }, { rootMargin: '50% 0px' }).observe(host);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(host);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) start(); });
   });

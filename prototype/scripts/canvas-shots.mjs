@@ -27,7 +27,7 @@ const slug = (v) => (v.replace(/^\/|\/$/g, '').replace(/\.html$/, '').replace(/[
 
 const server = await devServer();
 // The site's pages, as the canvas lists them (the dev server's /__pages).
-const all = (await (await fetch(new URL('/__pages', server.url)).json())).filter((p) => !p.design);
+const all = (await (await fetch(new URL('/__pages', server.url))).json()).filter((p) => !p.design);
 const list = pos.length ? all.filter((p) => pos.includes(p.value)) : all;
 const browser = await (await chromium()).launch();
 try {
