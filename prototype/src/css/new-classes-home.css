@@ -225,7 +225,10 @@
 .home-contact-text { display: flex; grid-column: 1 / span 5; flex-direction: column; align-items: flex-start; gap: var(--_spacing---24); }
 .home-contact-card { grid-column: 7 / -1; box-shadow: 0 2.5em 5em #182e501a; }
 /* The office drawing: 827 px square, its foot below the section's edge. */
-.home-contact-drawing { position: absolute; left: calc(50% - 44.1875em); bottom: -13.1875em; z-index: 0; width: 51.6875em; pointer-events: none; }
+/* The office drawing: left edge as in Figma; it ends one grid gap before
+   the contact card (columns 7–12 start at the centre), so the building
+   never runs under the card. */
+.home-contact-drawing { position: absolute; left: calc(50% - 44.1875em); bottom: -13.1875em; z-index: 0; width: calc(44.1875em - var(--_layout---grid--gap) * 1.5); pointer-events: none; }
 .home-contact-drawing-img { display: block; width: 100%; height: auto; }
 /* Shimmer: a narrow band of light glints across the drawing's lines (added
    light, plus-lighter: a soft halo with a bright core, so the lines catch
