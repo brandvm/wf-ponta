@@ -4,49 +4,46 @@
    Every size comes from a variable or from the 12-column grid (Layout/Grid
    Gap). Rules the Designer can't hold carry their repo-css tag. */
 
-/* ── 01 Hero (367:2048): navy, leaf shade, centred stack, the arch ──────── */
-/* The hero is a track one screen taller than the window; its stage sticks
-   while the arch opens (the arch module reads the track), then scrolls on.
-   The section's padding moves onto the stage, which clips the arch's foot. */
+/* ── 01 Hero (367:2048, reworked from the client's reference): navy, a
+   line bridge behind drifting cloud, the text centred over it ─────────── */
 /* .section.is-hero sets a top padding and min-height (two classes): this
-   combo matches it so the stage starts at the very top. */
+   combo matches it so the stage carries the spacing. */
 .section.is-hero.home-hero { min-height: 0; padding: 0; justify-content: flex-start; }
-.home-hero-track { position: relative; height: 200vh; height: 200svh; }
-/* Any screen shape: the stage is always exactly one screen, and its type
-   and spacing scale with the screen's height when that is shorter than the
-   design's (900 at 16px = 56.25em; 844 on phones), never below 70%, so a
-   short landscape window gets the whole hero instead of a cut-off arch.
-   The arch module then fits the arch into the space left. */
-.home-hero-stage { --hero-h: 50.625; position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; font-size: clamp(0.7em, calc(100svh / var(--hero-h)), 1em); box-sizing: border-box; padding: calc(var(--_layout---nav--height) + var(--_layout---section--padding-v)) var(--_layout---section--padding-h) 0; flex-direction: column; justify-content: flex-start; overflow: clip; }
+/* Any screen shape: the stage is exactly one screen, and its type and
+   spacing scale with the screen's height below 16:9 (see "Pinned stages"
+   below), never under 70%. The text sits in the lower half, as in the
+   concept: the label just under the bridge's deck, the button one section
+   padding above the bottom. */
+.home-hero-stage { --hero-h: 50.625; position: relative; display: flex; height: 100vh; height: 100svh; font-size: clamp(0.7em, calc(100svh / var(--hero-h)), 1em); box-sizing: border-box; padding: calc(var(--_layout---nav--height) + var(--_layout---section--padding-v)) var(--_layout---section--padding-h) var(--_layout---section--padding-v); flex-direction: column; justify-content: flex-end; overflow: clip; }
 .home-hero-content { position: relative; z-index: 1; align-items: center; gap: var(--_spacing---32); text-align: center; }
 .home-hero-text { display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---24); }
 /* Breaks after "from" as in the design: the title is held to 7em. */
 .home-hero-title { max-width: 7em; text-wrap: balance; }
-/* The arch: anchored at its base in a full-width wrapper at the foot of
-   the hero (it bleeds over the section's side padding when it opens). The
-   arch module sizes it from the content's width (1200 × 545 at 1440), cuts
-   it at the bottom edge as in the design (372 of 545 px showing), and on
-   scroll grows it as a round window until it fills the screen, the video
-   zooming in behind; it places the ring. These sizes are the look before
-   the script runs (and in the Designer). */
-.home-hero-arch-w { position: relative; z-index: 1; flex: none; height: 23.25em; margin: auto calc(-1 * var(--_layout---section--padding-h)) 0; }
-.home-hero-arch { position: absolute; left: 50%; bottom: 0; width: 75em; height: 34em; overflow: hidden; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: translateX(-50%); }
-.home-hero-arch-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-/* The video's first frame is its poster; it plays muted on a loop. */
-.arch-fade { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(180deg, #182e5000 0%, #182e501a 50%, #182e5078 75%, #182e50bf 100%); }
-/* The video's pause / play control, centred at the foot of the arch. */
-.home-hero-video-toggle { position: absolute; left: 50%; bottom: var(--_spacing---24); z-index: 2; margin-left: -1.125em; }
-.home-hero-ring { position: absolute; left: 50%; bottom: 0; width: 100%; transform: translateX(-50%); pointer-events: none; }
-/* The arch's proportion (height / width): the design's 545 / 1200 on any
-   landscape screen; taller on portrait tablets and phones so it fills the
-   hero. (The module then fits it into the space left.) */
-.home-hero-arch { --arch-ratio: 0.4542; }
-@media screen and (orientation: portrait) {
-  .home-hero-arch { --arch-ratio: 0.75; }
-  /* Room left over (a tall screen) is shared above and below the text. */
-  .home-hero-content { margin-top: auto; }
-}
-@media screen and (max-width: 767px) and (orientation: portrait) { .home-hero-arch { --arch-ratio: 0.95; } }
+/* The scene: the bridge, the cloud over it and the intro wordmark, all
+   behind the text. The bridge covers the screen (cropped like a cover
+   image), its deck a little below the middle, dimmed so the text reads. */
+.home-hero-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+/* The bridge: the Ponta bridge drawing, inline (hero-bridge module); its
+   framing, camera and fades are set by the intro. */
+.home-hero-bridge { --bridge-ink: var(--_colors---brand--cream); position: absolute; inset: 0; }
+.home-hero-bridge-art { position: absolute; will-change: transform, opacity; }
+.home-hero-bridge-art svg { display: block; width: 100%; height: 100%; }
+/* The cloud's colours: its body close to the navy, its lit tops cream. */
+.home-hero-clouds { --cloud-dark: var(--_colors---brand--navy-600); --cloud-light: var(--_colors---brand--cream); position: absolute; inset: 0; }
+.home-hero-clouds canvas { display: block; width: 100%; height: 100%; }
+/* The PONTA wordmark the intro shows on the bridge's deck, then lifts away. */
+.home-hero-wordmark { position: absolute; left: 50%; top: calc(50% - 9.0517em); width: 35em; margin-left: -17.5em; opacity: 0; transform-origin: 50% 50%; }
+@media screen and (max-width: 767px) { .home-hero-wordmark { top: calc(50% - 5.1724em); width: 20em; margin-left: -10em; } }
+/* The intro (a preloader): the page holds still and the nav waits.
+   repo-css: js-state — is-intro is set by the hero-scene module. */
+html.is-intro { overflow: hidden; }
+html.is-intro .g-nav-w { opacity: 0; pointer-events: none; }
+/* While the intro's lockup flies into the nav, the nav's own logo waits. */
+html.is-intro-logo .g-nav-w .logo { opacity: 0; }
+.g-nav-w { transition: opacity 0.9s cubic-bezier(0.64, 0.05, 0, 1); }
+.home-hero-wordmark img { display: block; width: 100%; height: auto; }
+/* The pause / play control for the hero's motion, bottom right. */
+.home-hero-video-toggle { position: absolute; right: var(--_layout---section--padding-h); bottom: var(--_spacing---24); z-index: 2; }
 /* Pinned stages (hero, eras, the model) are exactly one screen. On desktop
    the whole site already scales by height below 16:9 (src/styles.css §01),
    so these only add scaling below that same point (50.625em = 16:9 at

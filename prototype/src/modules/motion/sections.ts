@@ -1,5 +1,5 @@
 // Section-level patterns that need their own geometry.
-import { gsap, ease, $$, reducedMotion } from './core';
+import { gsap, ease, $$, reducedMotion, wait } from './core';
 
 // The model arc, pinned and driven by the scroll.
 //
@@ -321,4 +321,83 @@ export function initEraScroll() {
       render();
     });
   });
+}
+
+// Home hero intro (a preloader) and scroll, 1:1 with the client's concept
+// video (Assets/reference/hero-reference-2026-11-27.mp4), its assets
+// remade: [data-hero-scene] holds the code-drawn bridge [data-hero-bridge],
+// the cloud [data-cloud-veil] and the PONTA lockup [data-hero-wordmark].
+// Every load starts at the top with the page held (no scroll) and the nav
+// hidden (html.is-intro). The video's beats:
+//   0–1.6 mist over the bridge clears (the cloud parts) while the camera
+//         pushes in slowly (100% → 106% by 4 s; never below 100%, so the
+//         drawing's edges never show)
+//   1.6–4 the clean bridge
+//   4.1   the bridge dims (to 50%) and the lockup fades in over it, centred
+//   4.6–6.2 the camera keeps pushing in (to 130%, the hero's framing) and
+//         the bridge dims further (to 35%) behind the lockup
+//   6.2   the lockup goes to the nav's logo, the nav returns, the page is
+//         free; the title, intro and button come in (their reveal delays,
+//         6.6 s on); the cloud drifts on, thin, left to right.
+// Reduced motion: no intro, the settled hero. On scroll the scene trails
+// the page at a third of its speed.
+export function initHeroScene() {
+  const scene = document.querySelector<HTMLElement>('[data-hero-scene]');
+  if (!scene) return;
+  const B = scene.querySelector<HTMLElement>('[data-hero-bridge]')?.heroBridge;
+  const veil = scene.querySelector<HTMLElement>('[data-cloud-veil]');
+  const mark = scene.querySelector<HTMLElement>('[data-hero-wordmark]');
+  const hero = scene.closest<HTMLElement>('section') ?? scene;
+  const root = document.documentElement;
+  const FINAL = { zoom: 1.3, alpha: 0.35 };
+  if (reducedMotion()) { B?.set(FINAL); }
+  else {
+    // The intro runs on every load: always from the top.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    root.classList.add('is-intro');
+    const d = wait();
+    const settled = Number(veil?.dataset.cloudCover ?? 0.3);
+    const st = { zoom: 1, alpha: 0 };
+    const push = () => B?.set(st);
+    push();
+    const tl = gsap.timeline({ delay: d, onUpdate: push });
+    veil?.cloudVeil?.part(1.6, d, settled);
+    tl.to(st, { alpha: 1, duration: 1.2, ease }, 0)
+      .to(st, { zoom: 1.06, duration: 4, ease: 'none' }, 0)
+      .to(st, { alpha: 0.5, duration: 0.8, ease }, 4.1)
+      .to(st, { zoom: FINAL.zoom, duration: 2.4, ease }, 4.4)
+      .to(st, { alpha: FINAL.alpha, duration: 1.6, ease }, 4.8);
+    const logo = document.querySelector<HTMLElement>('.g-nav-w .nav-logo .logo, [data-nav] .logo');
+    if (mark) {
+      tl.fromTo(mark, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.9, ease }, 4.1);
+      // Into the nav logo: measured when it starts (the nav is laid out,
+      // only see-through), so it lands exactly on it at any size.
+      tl.add(() => {
+        root.classList.add('is-intro-logo');
+        const from = mark.getBoundingClientRect();
+        const to = logo?.getBoundingClientRect();
+        if (!to || !to.width) { gsap.to(mark, { opacity: 0, duration: 0.6, ease }); root.classList.remove('is-intro-logo'); return; }
+        // Lift it above the nav (the scene sits under it), on the same spot.
+        document.body.appendChild(mark);
+        gsap.set(mark, { position: 'fixed', left: from.left, top: from.top, width: from.width, margin: 0, zIndex: 1000, x: 0, y: 0, scale: 1, pointerEvents: 'none' });
+        gsap.to(mark, {
+          x: to.left + to.width / 2 - (from.left + from.width / 2),
+          y: to.top + to.height / 2 - (from.top + from.height / 2),
+          scale: to.width / from.width,
+          duration: 1, ease,
+          onComplete: () => { root.classList.remove('is-intro-logo'); mark.remove(); },
+        });
+      }, 6.2);
+    }
+    tl.call(() => root.classList.remove('is-intro'), [], 6.2);
+  }
+  let queued = false;
+  const move = () => {
+    queued = false;
+    const y = Math.min(window.scrollY, hero.offsetHeight);
+    scene.style.transform = y > 0 ? `translate3d(0, ${(y / 3).toFixed(1)}px, 0)` : '';
+  };
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+  move();
 }

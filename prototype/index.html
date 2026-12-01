@@ -21,32 +21,31 @@
   <div class="g-main-w">
     <main class="g-main" id="main">
 
-      <!-- 01 Hero (Figma 367:2048): navy with the leaf shade; the title
-           rises letter by letter, the rest comes into focus; the arch grows
-           in. The hero then holds (pinned) while the arch opens as a round
-           window to fill the screen, the video zooming in behind it; then
-           the page moves on. -->
+      <!-- 01 Hero (Figma 367:2048, reworked from the client's reference,
+           Assets/reference/hero-reference-2026-11-27.mp4): the Ponta bridge
+           drawing (ponta-bridge.svg, with its rippling water) on navy,
+           cloud drifting left to right in front. It opens the page
+           like a preloader, timed 1:1 with the video: mist clears off the
+           bridge, the PONTA lockup fades in over it, the camera pushes in
+           as the bridge dims, then the lockup goes to the nav and the
+           title, intro and button arrive with the bridge faint and close
+           behind. Motion can be paused (round button, bottom right). -->
       <section class="section is-hero is-dark home-hero" id="top">
-        <div class="home-hero-track" data-hero-pin>
-          <div class="home-hero-stage">
-            <div class="s-shade is-dark" data-leaf-shade="/images/textures/leaf-shade-hd.webp"></div>
-            <div class="s-wrapper home-hero-content" data-arch-frame>
-              <div class="home-hero-text">
-                <p class="label-text" data-reveal="blur">Winter Park, Florida</p>
-                <h1 class="d1 home-hero-title" data-reveal="chars" data-reveal-delay="0.1">The Bridge from Client to Partner</h1>
-                <p class="body-m" data-reveal="blur" data-reveal-delay="0.2">[Intro line TBC — independent wealth management, one sentence]</p>
-              </div>
-              <a class="pill-button is-cream" href="#the-model" data-reveal="blur" data-reveal-delay="0.3" data-hover-dir><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">See how ownership works</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">See how ownership works</span></span></span></a>
-            </div>
-            <div class="home-hero-arch-w">
-              <div class="home-hero-arch" data-arch-expand data-arch-width="1200" data-arch-height="545" data-arch-crop="0.3174" data-reveal-delay="0.4">
-                <video class="home-hero-arch-media" id="hero-video" src="/videos/hero-bridge.mp4" poster="/images/photos/hero-bridge-poster.webp" width="1920" height="1080" autoplay="true" muted="true" loop="true" playsinline="true" preload="auto" aria-hidden="true" data-arch-media></video>
-                <div class="arch-fade"></div>
-              </div>
-              <img class="home-hero-ring" src="/images/brand/arch-outline.svg" alt="" width="1307" height="594" data-arch-ring>
-              <button class="icon-button is-media home-hero-video-toggle" type="button" aria-controls="hero-video" aria-label="Pause video" data-video-toggle><i class="icon-glyph ph ph-pause icon-button-glyph is-pause" aria-hidden="true">&nbsp;</i><i class="icon-glyph ph ph-play icon-button-glyph is-play" aria-hidden="true">&nbsp;</i></button>
-            </div>
+        <div class="home-hero-stage">
+          <div class="home-hero-scene" aria-hidden="true" data-hero-scene>
+            <div class="home-hero-bridge" data-hero-bridge data-src="/images/brand/ponta-bridge.svg" data-motion-target="hero-clouds"></div>
+            <div class="home-hero-clouds" id="hero-clouds" data-cloud-veil data-cloud-cover="0.3" data-cloud-band="0.25 0.8"></div>
+            <div class="home-hero-wordmark" data-hero-wordmark><img src="/images/brand/logo.svg" alt="" width="116" height="60"></div>
           </div>
+          <div class="s-wrapper home-hero-content">
+            <div class="home-hero-text">
+              <p class="label-text" data-reveal="blur" data-reveal-delay="6.6">Winter Park, Florida</p>
+              <h1 class="d1 home-hero-title" data-reveal="chars" data-reveal-delay="6.7">The Bridge from Client to Partner</h1>
+              <p class="body-m" data-reveal="blur" data-reveal-delay="7">[Intro line TBC — independent wealth management, one sentence]</p>
+            </div>
+            <a class="pill-button is-cream" href="#the-model" data-reveal="blur" data-reveal-delay="7.15" data-hover-dir><span class="button-inner"><span class="button-default"><span class="button-bg"></span><span class="button-label">See how ownership works</span></span><span class="button-hover" aria-hidden="true"><span class="button-hover-bg"></span><span class="button-label is-hover">See how ownership works</span></span></span></a>
+          </div>
+          <button class="icon-button is-media home-hero-video-toggle" type="button" aria-controls="hero-clouds" aria-label="Pause motion" data-video-toggle data-toggle-label="motion"><i class="icon-glyph ph ph-pause icon-button-glyph is-pause" aria-hidden="true">&nbsp;</i><i class="icon-glyph ph ph-play icon-button-glyph is-play" aria-hidden="true">&nbsp;</i></button>
         </div>
       </section>
 

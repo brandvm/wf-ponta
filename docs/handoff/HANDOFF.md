@@ -26,7 +26,7 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 
 | URL | Design source | Webflow page | Notes |
 | --- | --- | --- | --- |
-| `/` | `prototype/index.html` · Figma 367:2047 (FINAL Home Page) | Home | Built 2026-11-30, awaiting approval. Sections: hero (video arch; pinned while it opens as a round window), eras (pinned), the bridge (pinned arc), two models, what we do, partners (CMS), our home, contact. |
+| `/` | `prototype/index.html` · Figma 367:2047 (FINAL Home Page) | Home | Built 2026-11-30, awaiting approval. Sections: hero (a preloader intro after the client's reference, Assets/reference/: timed 1:1 with the video, assets remade: the Ponta bridge drawing (public/images/brand/ponta-bridge.svg, designed as a two-hinged trussed arch by scripts/bridge-blueprint.py, with glinting water and an SVG ripple), inline so the motion button pauses it, WebGL mist that clears and then drifts thin left to right; the PONTA lockup fades in over the bridge, the camera pushes in, the lockup goes to the nav; plays on every load for now; Andy's note (less detail, more cloud) still open), eras (pinned), the bridge (pinned arc), two models, what we do, partners (CMS), our home, contact. |
 | `/<page>` | | | |
 | `/<collection>/<item>` | | <Collection> template | CMS template |
 | `/design/style-guide` | | Style guide (folder `design`) | first page built; excluded from search |
@@ -81,4 +81,4 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 
 | Video | Where | Source | Delivered as |
 | --- | --- | --- | --- |
-| Hero, steel bridge over the river (15 s loop, no audio) | Home › hero arch | Client, `Assets/video/hero-video-original.mp4` (4K) | `prototype/public/videos/hero-bridge.mp4` (1920, H.264, 4.7 MB, muted loop) + first-frame poster `hero-bridge-poster.webp` |
+| Hero, steel bridge over the river (15 s loop, no audio) | Style guide › Media and Motion demos (no longer on Home since 2026-12-01: the hero is now the line bridge and cloud) | Client, `Assets/video/hero-video-original.mp4` (4K) | `prototype/public/videos/hero-bridge.mp4` (1920, H.264, 4.7 MB, muted loop) + first-frame poster `hero-bridge-poster.webp` |

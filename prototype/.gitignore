@@ -7,3 +7,6 @@ design/fig/
 # Canvas All pages pictures (pnpm canvas:shots).
 public/canvas-shots/
 
+
+# Reference frames for checking the hero bridge geometry (client video, not for the site).
+public/dev-ref/

@@ -13,7 +13,9 @@ import { initPageTransition } from './modules/motion/transition';
 import { initLineReveal, initCharReveal, initFadeUp, initUnveil, initCounters, initBlurIn, initRise, initGrow, initLineCard } from './modules/motion/reveal';
 import { initParallax, initBgShift, initNavHide, initScrollCue, initFooterParallax } from './modules/motion/scroll';
 import { initMenuMotion, initEra, initMarquee, initHoverDir, initFormDemo, initTilt, initExpand, initIconDraw, initShimmer, initVideoToggle } from './modules/motion/components';
-import { initArc, initArchExpand, initEraScroll } from './modules/motion/sections';
+import { initArc, initArchExpand, initEraScroll, initHeroScene } from './modules/motion/sections';
+import { initCloudVeil } from './modules/cloud-veil';
+import { initHeroBridge } from './modules/hero-bridge';
 import { initSgStages, initSgBleed, initSgReplay } from './modules/style-guide-motion';
 
 function run(name: string, init: () => void) {
@@ -65,6 +67,9 @@ function boot() {
   run('video-toggle', initVideoToggle);
   run('arc', initArc);
   run('arch-expand', initArchExpand);
+  run('cloud-veil', () => initCloudVeil());
+  run('hero-bridge', initHeroBridge);
+  run('hero-scene', initHeroScene);
   run('era-scroll', initEraScroll);
   run('scroll-to', initScrollTo);
   run('chip-groups', initChipGroups);

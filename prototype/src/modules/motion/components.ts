@@ -276,27 +276,31 @@ export function initShimmer() {
   });
 }
 
-// Video pause / play. [data-video-toggle] on a button with aria-controls set
-// to the video's id: a click pauses or plays it, the glyph swaps (is-paused)
-// and the label says what the next press does. Required for an autoplaying
-// loop longer than 5 s (WCAG 2.2.2); reduced motion does not replace it.
-// A paused video is marked (data-user-paused) so scripts that play it when
-// it scrolls into view leave it alone. With reduced motion the video starts
-// paused, so the button starts on play.
+// Motion pause / play. [data-video-toggle] on a button with aria-controls
+// set to what moves: a video (paused and played), or anything else that
+// animates on its own (the hero's cloud), which reads data-user-paused. The
+// glyph swaps (is-paused) and the label says what the next press does
+// ("Pause video"; data-toggle-label names something else, e.g. "motion").
+// Required for an autoplaying loop longer than 5 s (WCAG 2.2.2); reduced
+// motion does not replace it. A paused video is marked (data-user-paused)
+// so scripts that play it when it scrolls into view leave it alone. With
+// reduced motion it starts paused, so the button starts on play.
 export function initVideoToggle() {
   $$<HTMLButtonElement>('[data-video-toggle]').forEach((btn) => {
-    const video = document.getElementById(btn.getAttribute('aria-controls') ?? '');
-    if (!(video instanceof HTMLVideoElement)) return;
+    const target = document.getElementById(btn.getAttribute('aria-controls') ?? '');
+    if (!target) return;
+    const video = target instanceof HTMLVideoElement ? target : null;
+    const what = btn.dataset.toggleLabel ?? 'video';
     const show = (paused: boolean) => {
       btn.classList.toggle('is-paused', paused);
-      btn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+      btn.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} ${what}`);
     };
-    if (reducedMotion()) video.dataset.userPaused = 'true';
+    if (reducedMotion()) target.dataset.userPaused = 'true';
     show(reducedMotion());
     btn.addEventListener('click', () => {
-      const pause = video.dataset.userPaused !== 'true';
-      if (pause) { video.dataset.userPaused = 'true'; video.pause(); }
-      else { delete video.dataset.userPaused; video.play().catch(() => {}); }
+      const pause = target.dataset.userPaused !== 'true';
+      if (pause) { target.dataset.userPaused = 'true'; video?.pause(); }
+      else { delete target.dataset.userPaused; video?.play().catch(() => {}); }
       show(pause);
     });
   });
