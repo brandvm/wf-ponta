@@ -101,8 +101,11 @@
 :root {
   --size-container-ideal: 1440; /* Ponta: Figma desktop frame */
   --size-container-min: 992px;
-  --size-container-max: 2240px; /* Ponta: keeps scaling up to 2240 */
-  --size-container: clamp(var(--size-container-min), 100vw, var(--size-container-max));
+  --size-container-max: 1920px; /* Ponta: keeps scaling up to 1920 */
+  /* Ponta: the width or the height × 16/9, whichever is tighter, so a
+     short wide window scales the whole site down evenly (every section
+     alike) instead of only the pinned ones. */
+  --size-container: clamp(var(--size-container-min), min(100vw, 100svh * 16 / 9), var(--size-container-max));
   --size-font: calc(var(--size-container) / (var(--size-container-ideal) / var(--size-unit)));
 }
 @media screen and (max-width: 991px) {

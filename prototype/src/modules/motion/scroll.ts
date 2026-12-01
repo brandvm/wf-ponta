@@ -1,7 +1,8 @@
 // Scroll-linked patterns. Native scroll events, read in one rAF; no
 // ScrollTrigger. With reduced motion: no parallax, no hiding nav; colour
 // shifts and the cue still work but without transitions (CSS).
-import { $$, reducedMotion } from './core';
+import { $$, reducedMotion, gsap } from './core';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // Gentle parallax. [data-parallax="8"] on the media inside a frame with
 // overflow hidden: it drifts up to 8% of its height against the scroll and
@@ -80,3 +81,28 @@ export function initScrollCue() {
   window.addEventListener('scroll', update, { passive: true });
   update();
 }
+
+// Footer parallax (Osmo Supply, "Footer Parallax Effect"). [data-footer-parallax]
+// on the footer's wrapper (overflow hidden); [data-footer-parallax-inner] on
+// what moves (here the footer and its texture): it starts 25% of its height
+// higher and settles as the wrapper's top travels from the bottom of the
+// screen to the top; [data-footer-parallax-dark] starts at 50% and fades
+// out over the same scroll. ScrollTrigger, as in the resource (the one
+// pattern here that uses it). Reduced motion: nothing moves.
+export function initFooterParallax() {
+  if (reducedMotion()) return;
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll<HTMLElement>('[data-footer-parallax]').forEach((el) => {
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: el, start: 'clamp(top bottom)', end: 'clamp(top top)', scrub: true },
+    });
+    const inner = el.querySelectorAll('[data-footer-parallax-inner]');
+    const dark = el.querySelector('[data-footer-parallax-dark]');
+    if (inner.length) tl.from(inner, { yPercent: -25, ease: 'linear' });
+    if (dark) tl.from(dark, { opacity: 0.5, ease: 'linear' }, '<');
+  });
+  // Pinned sections above change the page's height as they lay out (fonts,
+  // the hero track): measure again once everything has loaded.
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+}
+

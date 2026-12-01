@@ -1,8 +1,8 @@
 // Ratio audit: loads a page at many screen shapes (not just widths) and
 // reports, for every pinned stage (a sticky element one screen tall), whether
-// its content spills past the screen, and for every section whether anything
-// sticks out sideways. Motion is finished first (GSAP tweens jumped to the
-// end) so the resting layout is measured.
+// its content spills past the screen and its type size against the rest of
+// the page (100% = the same as every other section), and whether anything
+// sticks out sideways.
 //
 //   node scripts/ratio-audit.mjs [/path] [--url http://127.0.0.1:5422]
 import { chromium } from './lib.mjs';
@@ -48,15 +48,16 @@ for (const [w, h] of shapes) {
         if (over > worst) { worst = over; who = (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').join('.') : el.tagName.toLowerCase()); }
       });
       const top = [...st.children].filter((c) => !c.matches('.s-shade')).map((c) => c.getBoundingClientRect().top - sb.top);
-      out.push({ stage: st.className, spill: Math.round(worst), who, firstTop: Math.round(Math.min(...top)) });
+      const scale = parseFloat(getComputedStyle(st).fontSize) / parseFloat(getComputedStyle(document.body).fontSize);
+      out.push({ stage: st.className, spill: Math.round(worst), who, firstTop: Math.round(Math.min(...top)), scale: Math.round(scale * 100) });
     }
     const wide = document.documentElement.scrollWidth - innerWidth;
-    return { out, wide };
+    return { out, wide, body: parseFloat(getComputedStyle(document.body).fontSize).toFixed(1) };
   });
   const flags = res.out.filter((o) => o.spill > 1);
   if (flags.length || res.wide > 0) bad++;
-  console.log(`${w}×${h}${res.wide > 0 ? `  OVERFLOW-X ${res.wide}px` : ''}`);
-  res.out.forEach((o) => console.log(`   ${o.spill > 1 ? 'SPILL' : 'ok   '} ${o.stage.padEnd(22)} top ${String(o.firstTop).padStart(4)}  ${o.spill > 1 ? `${o.spill}px past the screen (${o.who})` : ''}`));
+  console.log(`${w}×${h}  body ${res.body}px${res.wide > 0 ? `  OVERFLOW-X ${res.wide}px` : ''}`);
+  res.out.forEach((o) => console.log(`   ${o.spill > 1 ? 'SPILL' : 'ok   '} ${o.stage.padEnd(22)} top ${String(o.firstTop).padStart(4)}  size ${String(o.scale).padStart(3)}%  ${o.spill > 1 ? `${o.spill}px past the screen (${o.who})` : ''}`));
   await page.close();
 }
 await browser.close();

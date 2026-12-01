@@ -12,9 +12,12 @@
 
 
 /* P1 · Fluid scaling to the design frame (repo src/styles.css §01 and
-        prototype.css): ideal 1440, min 992px, max 2240px — the design
-        scales with the window up to 2240 (agreed 2026-12-01; was 1440),
-        wider screens add margin. Repo change. */
+        prototype.css): ideal 1440, min 992px, max 1920px — the design
+        scales with the window up to 1920 (agreed 2026-12-01; was 1440,
+        then 2240),
+        wider screens add margin. The scale follows the width or the
+        height × 16/9, whichever is tighter (agreed 2026-12-01), so a short
+        window scales the whole site evenly. Repo change. */
 
 
 /* P7 · Text classes: the starter's D0–D6, Body L, Body S and Label Text,

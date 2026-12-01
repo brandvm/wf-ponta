@@ -11,7 +11,7 @@ import { initScrollTo } from './modules/motion/core';
 import { initChipGroups, initBioCards } from './modules/motion/ui';
 import { initPageTransition } from './modules/motion/transition';
 import { initLineReveal, initCharReveal, initFadeUp, initUnveil, initCounters, initBlurIn, initRise, initGrow, initLineCard } from './modules/motion/reveal';
-import { initParallax, initBgShift, initNavHide, initScrollCue } from './modules/motion/scroll';
+import { initParallax, initBgShift, initNavHide, initScrollCue, initFooterParallax } from './modules/motion/scroll';
 import { initMenuMotion, initEra, initMarquee, initHoverDir, initFormDemo, initTilt, initExpand, initIconDraw, initShimmer, initVideoToggle } from './modules/motion/components';
 import { initArc, initArchExpand, initEraScroll } from './modules/motion/sections';
 import { initSgStages, initSgBleed, initSgReplay } from './modules/style-guide-motion';
@@ -52,6 +52,7 @@ function boot() {
   run('bg-shift', () => initBgShift());
   run('nav-hide', initNavHide);
   run('scroll-cue', initScrollCue);
+  run('footer-parallax', initFooterParallax);
   run('menu-motion', initMenuMotion);
   run('era', initEra);
   run('marquee', initMarquee);

@@ -19,12 +19,14 @@
 :root {
   --size-unit: 16;
   /* Ponta: the design frame is 1440 (Figma), so 1em = 16px at 1440. The
-     whole design scales down to 992 and up to 2240 (1em = 24.9px), and
-     holds above that; mirror in the repo's src/styles.css §01 (proposal P1). */
+     whole design scales down to 992 and up to 1920 (1em = 21.3px), and
+     holds above that; mirror in the repo's src/styles.css §01 (proposal P1).
+     It follows the width or the height × 16/9, whichever is tighter, so a
+     short wide window scales the whole site evenly (agreed 2026-12-01). */
   --size-container-ideal: 1440;
   --size-container-min: 992px;
-  --size-container-max: 2240px;
-  --size-container: clamp(var(--size-container-min), 100vw, var(--size-container-max));
+  --size-container-max: 1920px;
+  --size-container: clamp(var(--size-container-min), min(100vw, 100svh * 16 / 9), var(--size-container-max));
   --size-font: calc(var(--size-container) / (var(--size-container-ideal) / var(--size-unit)));
 }
 @media screen and (max-width: 991px) { :root { --size-font: 1rem; } }

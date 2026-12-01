@@ -457,6 +457,9 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
 .footer-rule { height: 1px; background-color: var(--_colors---cream-tint--cream-10); }
 .footer-legal { display: flex; flex-direction: column; gap: var(--_spacing---16); opacity: 0.4; }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: var(--_spacing---56); }
+/* Footer Dark — the layer the footer rises out of (footer-parallax module):
+   navy over everything, see-through until the module fades it. */
+.footer-dark { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; background-color: var(--_colors---brand--navy); }
 @media screen and (max-width: 767px) {
   .footer-grid, .footer-cols { flex-direction: column; width: 100%; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: var(--_spacing---16); }
@@ -494,5 +497,5 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
 }
 /* G | Grid Frame — the edges of the 1440 design frame (90em, centred):
    dashed blue lines, so they read apart from the red columns. The frame
-   scales with the window up to 2240, so they sit on its edges until then. */
+   scales with the window up to 1920, so they sit on its edges until then. */
 .g-grid-frame { position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 90em); padding: 0; border-right: 1px dashed #3e63dd99; border-left: 1px dashed #3e63dd99; transform: translateX(-50%); font-size: inherit; }

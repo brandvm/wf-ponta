@@ -1,8 +1,11 @@
 <!-- G | Footer W: one Webflow Component, inside G | Main W after main
-     (Figma "09 Footer", 359:1348). -->
-    <div class="g-footer-w" id="footer" data-component="G | Footer W">
-      <div class="s-texture is-soft" aria-hidden="true"><img class="s-texture-media" src="/images/textures/leaf-shadows.webp" alt="" loading="lazy"></div>
-      <footer class="g-footer">
+     (Figma "09 Footer", 359:1348). Footer parallax (Osmo): the wrapper is
+     [data-footer-parallax]; the footer and its leaf shade (the moving
+     shade, as on the hero) [data-footer-parallax-inner] rise into place as it scrolls in, out of a
+     navy layer [data-footer-parallax-dark] that fades away. -->
+    <div class="g-footer-w" id="footer" data-component="G | Footer W" data-footer-parallax>
+      <div class="s-shade is-dark" aria-hidden="true" data-leaf-shade="/images/textures/leaf-shade-hd.webp" data-footer-parallax-inner></div>
+      <footer class="g-footer" data-footer-parallax-inner>
         <div class="footer-inner">
         <div class="footer-grid">
           <a class="footer-logo" href="/" aria-label="Ponta Wealth Partners, home"><img class="logo" src="/images/brand/logo.svg" width="116" height="60" alt=""></a>
@@ -33,4 +36,5 @@
         </div>
         </div>
       </footer>
+      <div class="footer-dark" data-footer-parallax-dark></div>
     </div>
