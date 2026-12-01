@@ -8,9 +8,16 @@
 /* The hero is a track one screen taller than the window; its stage sticks
    while the arch opens (the arch module reads the track), then scrolls on.
    The section's padding moves onto the stage, which clips the arch's foot. */
-.home-hero { min-height: 0; padding: 0; justify-content: flex-start; }
+/* .section.is-hero sets a top padding and min-height (two classes): this
+   combo matches it so the stage starts at the very top. */
+.section.is-hero.home-hero { min-height: 0; padding: 0; justify-content: flex-start; }
 .home-hero-track { position: relative; height: 200vh; height: 200svh; }
-.home-hero-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; min-height: 40em; box-sizing: border-box; padding: calc(var(--_layout---nav--height) + var(--_layout---section--padding-v)) var(--_layout---section--padding-h) 0; flex-direction: column; justify-content: flex-start; overflow: clip; }
+/* Any screen shape: the stage is always exactly one screen, and its type
+   and spacing scale with the screen's height when that is shorter than the
+   design's (900 at 16px = 56.25em; 844 on phones), never below 70%, so a
+   short landscape window gets the whole hero instead of a cut-off arch.
+   The arch module then fits the arch into the space left. */
+.home-hero-stage { --hero-h: 56.25; position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; font-size: clamp(0.7em, calc(100svh / var(--hero-h)), 1em); box-sizing: border-box; padding: calc(var(--_layout---nav--height) + var(--_layout---section--padding-v)) var(--_layout---section--padding-h) 0; flex-direction: column; justify-content: flex-start; overflow: clip; }
 .home-hero-content { position: relative; z-index: 1; align-items: center; gap: var(--_spacing---32); text-align: center; }
 .home-hero-text { display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---24); }
 /* Breaks after "from" as in the design: the title is held to 7em. */
@@ -27,14 +34,28 @@
 .home-hero-arch-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 /* The video's first frame is its poster; it plays muted on a loop. */
 .arch-fade { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(180deg, #182e5000 0%, #182e501a 50%, #182e5078 75%, #182e50bf 100%); }
+/* The video's pause / play control, centred at the foot of the arch. */
+.home-hero-video-toggle { position: absolute; left: 50%; bottom: var(--_spacing---24); z-index: 2; margin-left: -1.125em; }
 .home-hero-ring { position: absolute; left: 50%; bottom: 0; width: 100%; transform: translateX(-50%); pointer-events: none; }
-/* The arch's proportion (height / width): the design's 545 / 1200 on
-   desktop, taller on portrait screens so it fills the hero. */
+/* The arch's proportion (height / width): the design's 545 / 1200 on any
+   landscape screen; taller on portrait tablets and phones so it fills the
+   hero. (The module then fits it into the space left.) */
 .home-hero-arch { --arch-ratio: 0.4542; }
-@media screen and (max-width: 991px) { .home-hero-arch { --arch-ratio: 0.75; } }
+@media screen and (orientation: portrait) {
+  .home-hero-arch { --arch-ratio: 0.75; }
+  /* Room left over (a tall screen) is shared above and below the text. */
+  .home-hero-content { margin-top: auto; }
+}
+@media screen and (max-width: 767px) and (orientation: portrait) { .home-hero-arch { --arch-ratio: 0.95; } }
+/* Pinned stages (hero, eras, the model) are exactly one screen: their type
+   and spacing scale with the screen's height when it is shorter than the
+   design's (56.25em = 900 at 16px; 52.75em = 844 on phones), never below
+   70% (hero) or 62% (eras, the model), so their content always fits. A
+   phone on its side: see the end of this file. */
 @media screen and (max-width: 767px) {
+  .home-eras-stage, .home-bridge-stage { --stage-h: 52.75; }
+  .home-hero-stage { --hero-h: 52.75; }
   .home-hero-title { max-width: 6em; }
-  .home-hero-arch { --arch-ratio: 0.95; }
 }
 
 /* ── 02 Timeline (367:2102): cream; a pinned stage holds the header and the
@@ -45,10 +66,10 @@
 .home-eras-hint { grid-column: 10 / -1; padding-bottom: var(--_spacing---8); }
 /* The track: one screen per era; the stage sticks for its whole length. */
 .home-eras-track { position: relative; height: 400vh; }
-/* The section's top padding moves onto the stage. It gives way first on a
-   short screen (down to 40 px: 51.9375em is the header, gap, timeline and
-   bottom space); after that the timeline shrinks from its Figma height. */
-.home-eras-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; box-sizing: border-box; padding-top: clamp(var(--_spacing---40), calc(100svh - 51.9375em), var(--_layout---section--padding-v)); padding-bottom: var(--_spacing---20); flex-direction: column; justify-content: flex-start; gap: var(--_spacing---40); }
+/* The section's top padding moves onto the stage (the standard 100 at
+   1440, as every section); on a shorter screen the timeline shrinks from
+   its Figma height to fit. */
+.home-eras-stage { --stage-h: 56.25; font-size: clamp(0.62em, calc(100svh / var(--stage-h)), 1em); position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; box-sizing: border-box; padding-top: var(--_layout---section--padding-v); padding-bottom: var(--_spacing---20); flex-direction: column; justify-content: flex-start; gap: var(--_spacing---40); }
 .home-eras-grid { display: grid; flex: 1 1 auto; min-height: 0; max-height: 38.75em; align-items: stretch; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: var(--_layout---grid--gap); border-top: 1px solid var(--_colors---navy-tint--navy-10); }
 .home-eras-index { grid-column: 1 / span 2; grid-row: 1; margin-top: var(--_spacing---64); }
 /* Figma: 14 px, 22 px apart; the line runs from the first dot to the last. */
@@ -136,10 +157,14 @@
 
 /* ── 05 What we do (367:2252): the image band (640 at 1440) and the four
       service columns across the 1440 frame (Motion › What we do) ───────── */
+/* The band: a section with the standard padding, its photo and grade in
+   the S Bg layer (absolute, as in Webflow), the title at its foot. */
+.home-wwd-band { min-height: 40em; justify-content: flex-end; }
+.home-wwd-head { gap: var(--_spacing---16); }
+.home-wwd-band .s-bg { overflow: hidden; }
+@media screen and (max-width: 767px) { .home-wwd-band { min-height: 30em; } }
+/* The services: full-bleed columns, no section padding (an exception). */
 .home-wwd { padding: 0; background-color: var(--_colors---brand--white); }
-.motion-band.home-band { height: 40em; }
-.home-band .motion-band-title { bottom: calc(var(--_spacing---64) + var(--_spacing---8)); }
-@media screen and (max-width: 767px) { .motion-band.home-band { height: 30em; } }
 
 /* ── 06 Partners (367:2332): white; heading and pill, four cards offset
       0 / 40 / 80 / 0 ──────────────────────────────────────────────────── */
@@ -218,13 +243,17 @@
 
 /* ── 03 Client → Owner, the bridge (367:2149): navy, pinned; the arc draws
       on scroll (motion: The model) ──────────────────────────────────────── */
-.home-bridge { padding-right: 0; padding-left: 0; padding-bottom: var(--_spacing---100); }
+/* No top padding on the section: the pinned stage carries the standard
+   section padding, so the header sits 100 below the top while pinned too.
+   The shade covers the whole section and stays on screen (data-shade-sticky)
+   through the pin and the closing line. */
+.home-bridge { padding-top: 0; padding-right: 0; padding-left: 0; padding-bottom: var(--_spacing---100); }
 .home-bridge-glow { position: absolute; left: 3.5%; top: 18%; z-index: 0; width: 93%; height: auto; pointer-events: none; }
 .home-bridge-track { position: relative; z-index: 1; height: 300vh; }
 /* Figma's rhythm: the head, 113 px, then the arc; the stage starts 40 px
    from the top. Only that gap gives way on a short screen (down to 20 px),
    so the whole diagram stays on screen while it is pinned. */
-.home-bridge-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; flex-direction: column; justify-content: flex-start; gap: clamp(var(--_spacing---20), calc(100svh - 49.6875em), calc(var(--_spacing---100) + var(--_spacing---12) + 1px)); padding: var(--_spacing---40) var(--_layout---section--padding-h) 0; box-sizing: border-box; }
+.home-bridge-stage { --stage-h: 56.25; font-size: clamp(0.62em, calc(100svh / var(--stage-h)), 1em); position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; flex-direction: column; justify-content: flex-start; gap: clamp(var(--_spacing---20), calc(100svh - 53.4375em), calc(var(--_spacing---100) + var(--_spacing---12) + 1px)); padding: var(--_layout---section--padding-v) var(--_layout---section--padding-h) 0; box-sizing: border-box; }
 .home-bridge-head { align-items: center; gap: var(--_spacing---30); text-align: center; }
 .home-bridge-head > .label-text { margin-bottom: calc(var(--_spacing---24) / 0.75 - var(--_spacing---30) / 0.75); }
 .home-bridge-title { max-width: 13.3em; }
@@ -250,6 +279,7 @@
 .home-arc .arc-step.is-on .home-arc-text { opacity: 0.65; }
 .home-bridge-close { position: relative; z-index: 1; align-items: center; padding-top: var(--_spacing---64); text-align: center; }
 .home-bridge-earned { max-width: 9.1em; }
+.home-bridge-close { position: relative; z-index: 1; }
 @media screen and (max-width: 991px) {
   .home-arc .arc-step { width: 11em; }
   .home-arc-text { display: none; }
@@ -262,4 +292,14 @@
   .home-arc .arc-end { translate: -50% -2.5em; }
   .home-arc .arc-step { width: 6.5em; }
   .home-arc .arc-step .d6 { font-size: var(--_typography-role---size--body-small); }
+}
+
+/* ── Any screen shape: a phone on its side (landscape, under 450 px tall)
+   is too short to pin anything readably, so the eras and the model scroll
+   as normal sections there (at least a screen tall). Last in the file so it
+   wins over each section's own rules. ───────────────────────────────── */
+@media screen and (orientation: landscape) and (max-height: 450px) {
+  .home-eras-track, .home-bridge-track { height: auto; }
+  .home-eras-stage, .home-bridge-stage { position: relative; height: auto; min-height: 100svh; font-size: 1em; }
+  .home-eras-grid { flex: none; height: 34em; max-height: none; }
 }

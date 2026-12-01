@@ -81,3 +81,30 @@ collected from client repos into those files.
 - Fix: wait for `load`, then give `networkidle` up to 5 s and carry on without it (prototype/scripts/screens.mjs). The starter's screens.mjs and check-states.mjs have the same wait.
 - Status: open
 - Found by: claude
+
+### 2026-12-01 · A sticky child inside an overflow: hidden layer never sticks
+- Area: css
+- Scope: template-candidate
+- Symptom: The leaf shade on a pinned section needed its canvas held on screen (position: sticky) while the section scrolled; it scrolled away instead.
+- Cause: The shade layer (absolute, inset 0) had overflow: hidden, which makes it a scroll container: a sticky child sticks inside it, not the page.
+- Fix: overflow: clip on the layer (clips the same, but is not a scroll container). Same for any S Bg layer that should hold a sticky child.
+- Status: open
+- Found by: claude
+
+### 2026-12-01 · A page class loses to `.section.is-hero` (two classes)
+- Area: css
+- Scope: template-candidate
+- Symptom: The pinned home hero had a plain 163 px band above it (no leaf shade) at every size; on a short window the arch ran off the bottom.
+- Cause: `.home-hero { padding: 0 }` (one class) lost to the starter's `.section.is-hero` (padding-top: nav height + section padding, min-height 100svh), so the section kept its padding above the sticky stage.
+- Fix: write the override as the same combo, `.section.is-hero.home-hero`. In Webflow this is a combo class on Section + Is Hero, which is how the Designer would hold it anyway.
+- Status: open
+- Found by: human
+
+### 2026-12-01 · Pinned stages break on screen shapes the width checks never try
+- Area: css
+- Scope: template-candidate
+- Symptom: On a short landscape window (986×520) the hero's arch ran off the bottom; the eras text and the model arc spilled past the screen on 1440×700, 2560×1080 and rotated phones. `pnpm screens` passed, because it checks widths at one height.
+- Cause: A pinned (sticky, 100svh) stage has a fixed height, but its content is sized in em, which follows the width only; a min-height on the stage then pushes it taller than the screen.
+- Fix: Each pinned stage scales its type and spacing with the screen's height when shorter than the design's: `font-size: clamp(0.62em, calc(100svh / var(--stage-h)), 1em)` with `--stage-h` = design height ÷ 16 (56.25 for 900; 52.75 on phones); no min-height on the stage. The hero arch is fitted by script into the space left. Landscape phones under 450 px tall unpin (track height auto, stage relative), since nothing pinned is readable there. New check: `pnpm ratios` (prototype/scripts/ratio-audit.mjs) loads 14 screen shapes and reports any pinned stage whose content spills past the screen.
+- Status: open
+- Found by: human

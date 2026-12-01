@@ -8,6 +8,8 @@
 //   data-leaf-shade="/images/textures/leaf-shade-hd.webp"  the texture (HD)
 //   data-shade-speed="1"    motion speed (0 = still)
 //   data-shade-soft="1"     edge softness, in texture pixels × 2.5
+//   data-shade-sticky       on a tall (pinned) section: the canvas is a
+//                           screen tall and stays on screen (CSS sticky)
 // Colours come from the element's CSS custom properties, so a combo class
 // sets them in the Designer:
 //   --shade-light  where light falls between the leaves
@@ -15,8 +17,11 @@
 //   --shade-amount how dark the shadow gets (0–1)
 //
 // The texture: white = light, grey = shadow. The shader
-//   1. covers the element with it (like background-size: cover), with a
-//      slight parallax towards the cursor;
+//   1. covers the canvas with it (like background-size: cover), with a
+//      slight parallax towards the cursor. The canvas is the element's full
+//      width at the photo's proportions, capped at the element's height, so
+//      on a tall section the leaves keep their size along the top and fade
+//      out below (data-shade-fit) rather than being blown up to fill it;
 //   2. wind: a gust strength that rises and falls slowly (never loops);
 //   3. the branch sways around a pivot above the top-left corner, and the
 //      tips move more than the base, as on a real plant;
@@ -193,7 +198,19 @@ export function initLeafShade(root: ParentNode = document) {
     };
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(host.clientWidth * dpr)), h = Math.max(1, Math.round(host.clientHeight * dpr));
+      // Full width at the photo's own proportions, never taller than the
+      // section: a tall section gets the leaves at their natural size along
+      // its top (data-shade-fit: the foot fades out) instead of a blown-up
+      // crop; one up to 20% taller than the photo is still covered (a fade
+      // over a sliver would only look like a mistake). At least a screen
+      // tall, so a narrow (phone) screen doesn't get a thin strip.
+      const natural = img.naturalWidth ? Math.max(host.clientWidth * (img.naturalHeight / img.naturalWidth), window.innerHeight) : host.clientHeight;
+      // data-shade-sticky: a screen tall, held on screen by CSS (sticky).
+      const sticky = host.hasAttribute('data-shade-sticky');
+      const fit = !sticky && host.clientHeight > natural * 1.2;
+      const cssH = sticky ? Math.min(host.clientHeight, window.innerHeight) : fit ? natural : host.clientHeight;
+      host.toggleAttribute('data-shade-fit', fit);
+      const w = Math.max(1, Math.round(host.clientWidth * dpr)), h = Math.max(1, Math.round(cssH * dpr));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       gl.viewport(0, 0, w, h);
       gl.uniform2f(uRes, w, h);

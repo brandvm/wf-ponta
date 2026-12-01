@@ -18,7 +18,8 @@
     "check:canvas": "tsc --noEmit -p src/canvas && tsc --noEmit -p src/variables",
     "canvas:shots": "node scripts/canvas-shots.mjs",
     "dev:lan": "vite --host 0.0.0.0 --port 5422 --strictPort",
-    "variables": "node scripts/gen-variables.mjs"
+    "variables": "node scripts/gen-variables.mjs",
+    "ratios": "node scripts/ratio-audit.mjs"
   },
   "devDependencies": {
     "@types/react": "19.3.0",

@@ -27,7 +27,17 @@
   pointer-events: none;
 }
 .s-shade.is-dark { --shade-light: var(--_colors---brand--navy-600); --shade-ink: var(--_colors---brand--navy); --shade-amount: 1; }
-.s-shade canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s cubic-bezier(0.64, 0.05, 0, 1); }
+/* The canvas: full width, its height from the photo's proportions (the
+   module sizes it), never taller than the section. On a taller section
+   (data-shade-fit) its foot fades into the section's background.
+   repo-css: js-state — data-shade-fit; the mask is designer-cant. */
+.s-shade canvas { display: block; width: 100%; max-width: 100%; height: auto; max-height: 100%; opacity: 0; transition: opacity 1.2s cubic-bezier(0.64, 0.05, 0, 1); }
+/* data-shade-sticky: the shade spans a tall (pinned) section and its canvas
+   stays on screen, one screen tall (overflow: clip, not hidden, so the
+   sticky canvas can stick). */
+.s-shade[data-shade-sticky] { overflow: clip; }
+.s-shade[data-shade-sticky] canvas { position: sticky; top: 0; }
+.s-shade[data-shade-fit] canvas { -webkit-mask-image: linear-gradient(180deg, #000 60%, #0000 100%); mask-image: linear-gradient(180deg, #000 60%, #0000 100%); }
 .s-shade[data-shade-ready] canvas { opacity: 1; }
 
 
@@ -159,6 +169,16 @@
 .icon-button:hover, .icon-button.is-filled { border-color: var(--_colors---brand--navy); background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
 .icon-button-glyph { font-size: 1.125em; transition: transform 300ms cubic-bezier(0.64, 0.05, 0, 1); }
 .icon-button.is-open .icon-button-glyph { transform: rotate(45deg); }
+/* Is Media — a small round control over a photo or video (pause / play):
+   cream glyph on a see-through navy disc, filled cream on hover. */
+.icon-button.is-media { width: 2.25em; height: 2.25em; border-color: #f3f2ed66; background-color: #182e5059; color: var(--_colors---brand--cream); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.icon-button.is-media:hover { border-color: var(--_colors---brand--cream); background-color: var(--_colors---brand--cream); color: var(--_colors---brand--navy); }
+.icon-button.is-media:focus-visible { outline: 2px solid var(--_colors---brand--cream); outline-offset: 3px; }
+.icon-button.is-media .icon-button-glyph { font-size: 0.875em; }
+/* The pause / play pair (data-video-toggle): one glyph shows at a time.
+   repo-css: js-state — is-paused is set by the video-toggle module. */
+[data-video-toggle] .is-play, [data-video-toggle].is-paused .is-pause { display: none; }
+[data-video-toggle].is-paused .is-play { display: block; }
 
 
 /* Link Line — the hover underline on link text: in from the left on hover,

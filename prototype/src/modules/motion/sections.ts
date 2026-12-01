@@ -130,10 +130,25 @@ export function initArchExpand() {
     const state = { s: reduced ? 1 : 0.2, z: reduced ? 1 : 1.12, e: 0, after: 0 };
     const draw = () => {
       const full = wrap.clientWidth;
-      const archW = frame?.clientWidth ?? full;
+      let archW = frame?.clientWidth ?? full;
       // --arch-ratio (height / width) can change per breakpoint, so a
       // portrait screen gets a taller arch; else data-arch-height / -width.
-      const r = parseFloat(getComputedStyle(box).getPropertyValue('--arch-ratio')) || ratio;
+      let r = parseFloat(getComputedStyle(box).getPropertyValue('--arch-ratio')) || ratio;
+      // Fit the arch's visible part into the space under the content (any
+      // screen shape): narrower on a short screen; on a tall one, up to 40%
+      // taller so it fills most of the space instead of leaving a gap.
+      const stage = wrap.parentElement;
+      if (frame && stage && frame.offsetParent === stage) {
+        const gap = parseFloat(getComputedStyle(frame).rowGap) || 24;
+        // Measured from the stage's top padding, not the content's current
+        // place (on a tall screen the content moves down to centre itself).
+        const room = stage.clientHeight - parseFloat(getComputedStyle(stage).paddingTop) - frame.offsetHeight - gap;
+        const shown = 1 - crop;
+        if (room > 0 && archW * r * shown > room) archW = room / (r * shown);
+        // Grow only into room beyond a 10% margin, so a screen close to the
+        // design keeps the design's arch exactly.
+        else if (room > archW * r * shown * 1.1) r = Math.min(r * 1.4, (room - archW * r * shown * 0.1) / (archW * shown));
+      }
       const archH = archW * r;
       const stageH = wrap.parentElement?.clientHeight ?? window.innerHeight;
       // Tall enough to reach the stage's top from the arch's base.
@@ -175,11 +190,16 @@ export function initArchExpand() {
     // (the first frame) shows instead.
     if (media instanceof HTMLVideoElement) {
       if (reduced) { media.removeAttribute('autoplay'); media.pause(); }
-      else new IntersectionObserver(([en]) => { if (en.isIntersecting) media.play().catch(() => {}); else media.pause(); }).observe(box);
+      // Not when the visitor paused it (the video-toggle module).
+      else new IntersectionObserver(([en]) => { if (en.isIntersecting && media.dataset.userPaused !== 'true') media.play().catch(() => {}); else media.pause(); }).observe(box);
     }
     if (reduced) return;
     const grow = gsap.to(state, { s: 1, duration: 2, ease, delay, onUpdate: draw, onComplete: draw });
     const zoom = gsap.to(state, { z: 1, duration: 2.4, ease, delay, onUpdate: draw });
+    // The video's pause control fades in as the arch finishes growing (it
+    // sits at the fold, below where scroll reveals start).
+    const control = wrap.querySelector<HTMLElement>('[data-video-toggle]');
+    if (control) gsap.fromTo(control, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease, delay: delay + 1.4 });
     let queued = false;
     const read = () => {
       queued = false;
@@ -276,11 +296,16 @@ export function initEraScroll() {
       const r = track.getBoundingClientRect();
       const travel = r.height - window.innerHeight;
       const p = travel > 0 ? clamp(-r.top / travel) : 0;
+      if (travel <= 0) { target = Math.max(0, picked); return; }
       target = reduced ? Math.min(n - 1, Math.floor(p * n)) : stepped(p * (n - 1) * 1.08);
     };
+    // Not pinned (a phone on its side: no scroll travel), the click picks
+    // the era itself.
+    let picked = -1;
     tabs.forEach((t, k) => t.addEventListener('click', () => {
       const r = track.getBoundingClientRect();
       const travel = r.height - window.innerHeight;
+      if (travel <= 0) { picked = k; target = k; return; }
       window.scrollTo({ top: window.scrollY + r.top + travel * clamp(k / ((n - 1) * 1.08)), behavior: reduced ? 'auto' : 'smooth' });
     }));
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) read(); }).observe(track);

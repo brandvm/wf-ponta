@@ -40,10 +40,11 @@
             </div>
             <div class="home-hero-arch-w">
               <div class="home-hero-arch" data-arch-expand data-arch-width="1200" data-arch-height="545" data-arch-crop="0.3174" data-reveal-delay="0.4">
-                <video class="home-hero-arch-media" src="/videos/hero-bridge.mp4" poster="/images/photos/hero-bridge-poster.webp" width="1920" height="1080" autoplay="true" muted="true" loop="true" playsinline="true" preload="auto" aria-hidden="true" data-arch-media></video>
+                <video class="home-hero-arch-media" id="hero-video" src="/videos/hero-bridge.mp4" poster="/images/photos/hero-bridge-poster.webp" width="1920" height="1080" autoplay="true" muted="true" loop="true" playsinline="true" preload="auto" aria-hidden="true" data-arch-media></video>
                 <div class="arch-fade"></div>
               </div>
               <img class="home-hero-ring" src="/images/brand/arch-outline.svg" alt="" width="1307" height="594" data-arch-ring>
+              <button class="icon-button is-media home-hero-video-toggle" type="button" aria-controls="hero-video" aria-label="Pause video" data-video-toggle><i class="icon-glyph ph ph-pause icon-button-glyph is-pause" aria-hidden="true">&nbsp;</i><i class="icon-glyph ph ph-play icon-button-glyph is-play" aria-hidden="true">&nbsp;</i></button>
             </div>
           </div>
         </div>
@@ -120,7 +121,7 @@
            arc draws from the fee to the partnership as the page scrolls
            (Figma: "Bridge — draws on scroll"). -->
       <section class="section is-dark home-bridge" id="the-model">
-        <div class="s-shade is-dark" data-leaf-shade="/images/textures/leaf-shade-hd.webp"></div>
+        <div class="s-shade is-dark" data-leaf-shade="/images/textures/leaf-shade-hd.webp" data-shade-sticky></div>
         <img class="home-bridge-glow" src="/images/textures/model-glow.svg" alt="" width="1338" height="860">
         <div class="home-bridge-track" data-arc-scroll>
           <div class="home-bridge-stage">
@@ -178,12 +179,17 @@
       <!-- 05 What we do (Figma 367:2252): the band opens from below with the
            heading; the service icons draw in; a column opens when its plus
            is pressed (Motion › What we do). The columns span the 1440 frame. -->
-      <section class="section home-wwd" id="what-we-do">
-        <div class="motion-band home-band">
-          <img class="motion-media" src="/images/photos/what-we-do-band.webp" alt="" data-parallax="8">
+      <section class="section is-dark home-wwd-band" id="what-we-do">
+        <div class="s-bg">
+          <img class="s-bg-media" src="/images/photos/what-we-do-band.webp" alt="" data-parallax="8">
           <div class="photo-grade is-navy-fade"></div>
-          <div class="motion-band-title"><p class="label-text">What we do</p><h2 class="d2" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>Our Ownership Model is Paired</span></span><span class="line-mask"><span class="line-inner" data-line>with Comprehensive Expertise.</span></span></h2></div>
         </div>
+        <div class="s-wrapper home-wwd-head"><p class="label-text">What we do</p><h2 class="d2" data-reveal="lines"><span class="line-mask"><span class="line-inner" data-line>Our Ownership Model is Paired</span></span><span class="line-mask"><span class="line-inner" data-line>with Comprehensive Expertise.</span></span></h2></div>
+      </section>
+
+      <!-- The four services: full-bleed columns straight under the band
+           (their own borders and padding; the section adds none). -->
+      <section class="section home-wwd" aria-label="What we do: services">
         <div class="motion-grid-w">
         <div class="expertise-grid is-on-grid" data-grid-exempt data-expand-group>
           <article class="expertise-col" data-expand><div class="expertise-fill" data-expand-fill></div><span class="d5">01</span><svg class="expertise-icon service-icon is-portfolio" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" data-icon-draw aria-hidden="true"><g class="ic-orbit"><path d="M36.51 6.39C41.4622 7.26057 46.0558 9.54843 49.7343 12.9765C53.4128 16.4045 56.0183 20.8256 57.2353 25.7043C58.4524 30.583 58.2286 35.7099 56.5913 40.464C54.9539 45.2181 51.9731 49.3954 48.01 52.49" pathLength="1" data-draw data-at="0"/><path d="M43.4 55.37C39.2283 57.4059 34.5876 58.2878 29.9599 57.9241C25.3322 57.5604 20.8863 55.9644 17.0838 53.3019C13.2814 50.6394 10.2611 47.0074 8.33658 42.7831C6.41211 38.5589 5.65366 33.8964 6.14 29.28" pathLength="1" data-draw data-at="0.12"/><path d="M7.27 23.97C8.91877 18.8954 12.0889 14.4509 16.3502 11.2398C20.6115 8.02861 25.7575 6.20625 31.09 6.02" pathLength="1" data-draw data-at="0.24"/><path d="M46.68 54.05C46.68 54.5471 46.2771 54.95 45.78 54.95C45.2829 54.95 44.88 54.5471 44.88 54.05C44.88 53.5529 45.2829 53.15 45.78 53.15C46.2771 53.15 46.68 53.5529 46.68 54.05Z" pathLength="1" data-pop data-at="0.9"/><path d="M7.47 26.59C7.47 27.0871 7.06706 27.49 6.57 27.49C6.07294 27.49 5.67 27.0871 5.67 26.59C5.67 26.0929 6.07294 25.69 6.57 25.69C7.06706 25.69 7.47 26.0929 7.47 26.59Z" pathLength="1" data-pop data-at="0.9500000000000001"/><path d="M34.71 6.06C34.71 6.55706 34.3071 6.96 33.81 6.96C33.3129 6.96 32.91 6.55706 32.91 6.06C32.91 5.56294 33.3129 5.16 33.81 5.16C34.3071 5.16 34.71 5.56294 34.71 6.06Z" pathLength="1" data-pop data-at="1.0"/></g><g class="ic-petals"><path d="M32 28.5C36.2667 23.3333 36.2667 18.1667 32 13C27.7333 18.1667 27.7333 23.3333 32 28.5ZM32 28.5V18.89" pathLength="1" data-draw data-at="0.45" data-origin="32 32"/><path d="M35.5 32C40.6667 36.2667 45.8333 36.2667 51 32C45.8333 27.7333 40.6667 27.7333 35.5 32ZM35.5 32H45.11" pathLength="1" data-draw data-at="0.53" data-origin="32 32"/><path d="M32 35.5C27.7333 40.6667 27.7333 45.8333 32 51C36.2667 45.8333 36.2667 40.6667 32 35.5ZM32 35.5V45.11" pathLength="1" data-draw data-at="0.61" data-origin="32 32"/><path d="M28.5 32C23.3333 27.7333 18.1667 27.7333 13 32C18.1667 36.2667 23.3333 36.2667 28.5 32ZM28.5 32H18.89" pathLength="1" data-draw data-at="0.69" data-origin="32 32"/><path d="M39.78 24.22C42.3933 24.2467 43.69 22.95 43.67 20.33C41.05 20.31 39.7533 21.6067 39.78 24.22Z" pathLength="1" data-pop data-at="0.85" data-origin="32 32"/><path d="M39.78 39.78C39.7533 42.3933 41.05 43.69 43.67 43.67C43.69 41.05 42.3933 39.7533 39.78 39.78Z" pathLength="1" data-pop data-at="0.9" data-origin="32 32"/><path d="M24.22 39.78C21.6067 39.7533 20.31 41.05 20.33 43.67C22.95 43.69 24.2467 42.3933 24.22 39.78Z" pathLength="1" data-pop data-at="0.95" data-origin="32 32"/><path d="M24.22 24.22C24.2467 21.6067 22.95 20.31 20.33 20.33C20.31 22.95 21.6067 24.2467 24.22 24.22Z" pathLength="1" data-pop data-at="1.0" data-origin="32 32"/></g></svg><h3 class="d4 expertise-title">Portfolio Engineering</h3><p class="body-m expertise-text">Customized asset allocation, to achieve your specific goals.</p><ul class="body-s expertise-more" id="home-more-1" data-expand-more hidden><li>[Detail TBC]</li><li>[Detail TBC]</li><li>[Detail TBC]</li></ul><button class="icon-button" type="button" aria-expanded="false" aria-controls="home-more-1" aria-label="More about Portfolio Engineering" data-expand-toggle><i class="icon-glyph ph ph-plus icon-button-glyph" aria-hidden="true">&nbsp;</i></button></article>
