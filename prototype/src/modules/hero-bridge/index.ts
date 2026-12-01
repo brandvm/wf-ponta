@@ -224,7 +224,7 @@ export function initHeroBridge() {
       if (!host.isConnected) { raf = 0; renderer.dispose(); return; }
       const dt = Math.min(now - last, 64) / 1000; last = now;
       if (!paused()) t += dt;
-      mouse += (mouseTo - mouse) * (1 - Math.exp(-dt * 2));
+      if (!paused()) mouse += (mouseTo - mouse) * (1 - Math.exp(-dt * 2));   // the sway stops too
       render();
       raf = visible && !document.hidden && !reduced ? requestAnimationFrame(loop) : 0;
     };

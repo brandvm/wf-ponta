@@ -1,5 +1,6 @@
 // Section-level patterns that need their own geometry.
 import { gsap, ease, $$, reducedMotion, wait } from './core';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // The model arc, pinned and driven by the scroll.
 //
@@ -88,32 +89,40 @@ export function initArc(root: ParentNode = document) {
   });
 }
 
-// Hero arch: grows in on load, then opens like a round window coming closer
-// while the hero is pinned (Figma layer: "Arch window — bridge (expands to
-// full-bleed on scroll)"). [data-arch-expand] on the arch box, inside a
-// wrapper at the hero's foot; [data-arch-media] the video or photo filling
-// it; [data-arch-ring] the outline around it; [data-arch-frame] the content
-// box whose width the arch takes (1200 at 1440: data-arch-width ×
-// data-arch-height = 1200 × 545); data-arch-crop the share of the arch
-// below the fold (173/545 in the design).
+// About hero arch: ∩ → ∪, modelled on savor.it's second section (their
+// BubbleScroll: a WebGL shader; here the same geometry as a clip-path).
+// Figma layer: "Arch window — bridge (expands to full-bleed on scroll)".
+// [data-arch-expand] on the arch box, inside a wrapper at the hero's foot;
+// [data-arch-media] the photo filling it; [data-arch-ring] the dotted
+// outline; [data-arch-frame] the content box whose width the arch takes
+// (data-arch-width × data-arch-height = 1200 × 545 at 1440);
+// data-arch-crop the share of the arch below the fold (173/545).
+// [data-hero-pin] is a track a screen taller than the window, with the
+// sticky stage inside.
 //
-// [data-hero-pin] is a track a screen taller than the window with a sticky
-// stage inside: its scroll drives the opening (done at 85% of it, then a
-// short hold). Without a track the hero's own scroll-away (60% of it) does.
-//
-// The box is the full window width and reaches the stage's top, anchored
-// at the arch's base; the media fills it (object-fit cover). What shows is
-// an ellipse clip on the base (rx 50% × ry 100% of the arch is the arch
-// itself). The opening scales that ellipse, keeping its shape, until it
-// covers the whole box: the window stays round as it grows, eased so it
-// starts and lands gently. Behind it the media's top rides just above the
-// window's top (so the arch frames the bridge, never the picture's edge)
-// and rises with it into place, zooming in a little (1 → 1.08) (depth);
-// the hero text lifts and fades as the window passes it; the ring grows
-// with the window and fades. Once the hero scrolls on, the media trails
-// the page at a third of its speed (parallax). On load the arch grows in from a fifth of its size
-// with the media settling from 1.12. Reduced motion: the arch, still; a
-// video shows its poster.
+// One number, the pin's progress q (ScrollTrigger, scrubbed; done at 85%
+// of the track, then a short hold), sets the shape, written whole as one
+// clip-path path() each frame (never a tween of clip-path strings). The
+// photo's top edge is two curves from its ends to a centre point, level at
+// the centre:
+//  - the centre rides up the stage the whole way, from the Figma arch's
+//    crown to just above the top;
+//  - the ends swing from below the centre to above it, eased in and out
+//    (cubic): a dome (∩) at first, a straight line exactly halfway, then a
+//    cap (∪): the cream above hangs into the photo, its corners round;
+//  - the ends are drawn in near the start (the Figma arch, 1200 wide at
+//    1440) and near the end (the cap narrows to a pill as it pulls up),
+//    and sit just past the screen's sides in between;
+//  - beside the ends: cream while it is a dome, photo once it is a cap
+//    (they swap halfway, off screen).
+// The photo drifts slowly under the shape and zooms in a little; the hero
+// text lifts and fades as the dome passes it; the ring fades. After the
+// pin the photo trails the page at a third of its speed. On load the arch
+// grows in from a fifth of its size (held in CSS under html.is-loading).
+// Reduced motion: no arch and no pin: the photo full-bleed under the text.
+const smooth = (t: number) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
+const inOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const ramp = (from: number, to: number, t: number) => smooth((t - from) / (to - from));
 export function initArchExpand() {
   document.querySelectorAll<HTMLElement>('[data-arch-expand]').forEach((box) => {
     const wrap = box.parentElement;
@@ -127,7 +136,9 @@ export function initArchExpand() {
     const crop = Number(box.dataset.archCrop) || 0;
     const delay = Number(box.dataset.revealDelay) || 0;
     const reduced = reducedMotion();
-    const state = { s: reduced ? 1 : 0.2, z: reduced ? 1 : 1.12, e: 0, after: 0 };
+    const state = { s: reduced ? 1 : 0.2, z: reduced ? 1 : 1.12, p: 0, after: 0 };
+    // The pin is off (a phone on its side, reduced motion): the arch stays.
+    const pinned = () => !!track && track.offsetHeight - window.innerHeight > 10;
     const draw = () => {
       const full = wrap.clientWidth;
       let archW = frame?.clientWidth ?? full;
@@ -140,89 +151,111 @@ export function initArchExpand() {
       const stage = wrap.parentElement;
       if (frame && stage && frame.offsetParent === stage) {
         const gap = parseFloat(getComputedStyle(frame).rowGap) || 24;
-        // Measured from the stage's top padding, not the content's current
-        // place (on a tall screen the content moves down to centre itself).
         const room = stage.clientHeight - parseFloat(getComputedStyle(stage).paddingTop) - frame.offsetHeight - gap;
         const shown = 1 - crop;
         if (room > 0 && archW * r * shown > room) archW = room / (r * shown);
-        // Grow only into room beyond a 10% margin, so a screen close to the
-        // design keeps the design's arch exactly.
         else if (room > archW * r * shown * 1.1) r = Math.min(r * 1.4, (room - archW * r * shown * 0.1) / (archW * shown));
       }
       const archH = archW * r;
-      const stageH = wrap.parentElement?.clientHeight ?? window.innerHeight;
-      // Tall enough to reach the stage's top from the arch's base.
-      const boxH = Math.max(archH, wrap.offsetTop + wrap.offsetHeight + archH * crop);
+      const stageH = stage?.clientHeight ?? window.innerHeight;
       wrap.style.height = `${archH * (1 - crop)}px`;
       box.style.width = `${full}px`;
-      box.style.height = `${boxH}px`;
       box.style.bottom = `${-archH * crop}px`;
       box.style.borderRadius = '0';
-      // The scale at which the ellipse reaches the box's top corners.
-      const cover = Math.hypot(full / archW, boxH / archH) * 1.02;
-      const e = state.e;
-      const eased = e * e * (3 - 2 * e);
-      const g = state.s * (1 + (cover - 1) * eased);
-      box.style.clipPath = `ellipse(${((archW / 2) * g).toFixed(1)}px ${(archH * g).toFixed(1)}px at 50% 100%)`;
+      if (reduced) {
+        // The final state, still: the photo edge to edge under the text.
+        box.style.height = `${archH}px`;
+        box.style.clipPath = 'none';
+        if (ring) ring.style.display = 'none';
+        return;
+      }
+      // Tall enough to reach the stage's top from the arch's base.
+      const H = Math.max(archH, wrap.offsetTop + wrap.offsetHeight + archH * crop);
+      box.style.height = `${H}px`;
+      const W = full;
+      const cx = W / 2;
+      const k = 0.5523; // a quarter ellipse as one cubic
+      const hw = (archW / 2) * state.s;
+      const ah = archH * state.s;
+      const q = pinned() ? Math.min(1, state.p) : 0;
+      const crown0 = H - ah; // the Figma arch's crown (with the grow-in)
+      const top1 = -stageH * 0.06; // the centre's last place, just above the top
+      const yC = crown0 + (top1 - crown0) * q;
+      // The ends' height from the centre: the arch's full height below it at
+      // first; above it at the end, the cap's depth: 26% of the stage, but
+      // no more than 18% of the width, so a narrow screen keeps a shallow cap.
+      const swing = 1 - 2 * inOutCubic(q);
+      const yE = yC + swing * (q < 0.5 ? ah : Math.min(stageH * 0.26, W * 0.18));
+      // The ends drawn in: to the arch's sides at the start, to a pill a
+      // third of the screen wide at the end; just past the screen between.
+      const edge = -W * 0.006;
+      const inStart = (1 - ramp(0, 0.4, q)) ** 2;
+      const inEnd = ramp(0.62, 1, q) ** 2;
+      const left = edge + (cx - hw - edge) * inStart + (W * 0.34 - edge) * inEnd;
+      const right = W - left;
+      // Beside the ends: cream (the box's foot) for the dome, photo (the
+      // top) for the cap; they swap halfway, when the ends are off screen.
+      const y0 = q < 0.5 ? H + 10 : top1 - 10;
+      const far = W * 2;
+      const f = (n: number) => n.toFixed(1);
+      // Each half: a cubic from the end to the centre, level at the centre
+      // and leaving the end towards the centre's height (an ellipse quarter
+      // for the arch; a round corner for the cap).
+      box.style.clipPath = `path('M${f(-far)} ${f(y0)}L${f(left)} ${f(y0)}L${f(left)} ${f(yE)}C${f(left)} ${f(yE + (yC - yE) * k)} ${f(cx - (cx - left) * k)} ${f(yC)} ${f(cx)} ${f(yC)}C${f(cx + (right - cx) * k)} ${f(yC)} ${f(right)} ${f(yE + (yC - yE) * k)} ${f(right)} ${f(yE)}L${f(right)} ${f(y0)}L${f(W + far)} ${f(y0)}L${f(W + far)} ${f(H + 10)}L${f(-far)} ${f(H + 10)}Z')`;
       if (media) {
         media.style.transformOrigin = '50% 100%';
-        // The picture's top rides just above the window's top, so the arch
-        // always frames the bridge (never the picture's edge); as the window
-        // opens the picture rises with it into place and zooms in a little.
-        const pan = Math.max(0, boxH - archH * Math.max(g, 1)) * 0.94;
-        media.style.transform = `translate3d(0, ${(pan + state.after / 3).toFixed(1)}px, 0) scale(${(state.z * (1 + 0.08 * eased)).toFixed(4)})`;
+        // The photo's top starts just above the arch's crown (so the arch
+        // frames the bridge) and reaches its place as the dome flattens;
+        // a slow drift (12% of the box) runs on to the end.
+        const drift = H * 0.12;
+        const start = Math.max(0, (H - archH) * 0.94 - drift);
+        const pan = start * (1 - smooth(q / 0.5)) + drift * (1 - q);
+        media.style.transform = `translate3d(0, ${(pan + state.after / 3).toFixed(1)}px, 0) scale(${(state.z * (1 + 0.06 * q)).toFixed(4)})`;
       }
-      if (frame && !reduced) {
-        const t = Math.min(1, e * 1.6);
+      if (frame) {
+        const t = Math.min(1, q * 2.2);
         frame.style.opacity = (1 - t).toFixed(3);
         frame.style.transform = t ? `translate3d(0, ${(-t * stageH * 0.06).toFixed(1)}px, 0)` : '';
       }
       if (ring) {
-        ring.style.width = `${archW * (1306 / 1200) * g}px`;
-        ring.style.bottom = `${-archH * crop - archW * (24 / 1200) * g}px`;
-        ring.style.opacity = String(Math.max(0, 1 - e * 2.5) * Math.min(1, state.s));
+        ring.style.width = `${archW * (1306 / 1200) * state.s}px`;
+        ring.style.bottom = `${-archH * crop - archW * (24 / 1200) * state.s}px`;
+        ring.style.opacity = String(Math.max(0, 1 - q * 6) * Math.min(1, state.s));
       }
     };
     draw();
     new ResizeObserver(draw).observe(wrap);
     window.addEventListener('resize', draw);
-    // A video plays only while on screen; with reduced motion its poster
-    // (the first frame) shows instead.
-    if (media instanceof HTMLVideoElement) {
-      if (reduced) { media.removeAttribute('autoplay'); media.pause(); }
-      // Not when the visitor paused it (the video-toggle module).
-      else new IntersectionObserver(([en]) => { if (en.isIntersecting && media.dataset.userPaused !== 'true') media.play().catch(() => {}); else media.pause(); }).observe(box);
-    }
     if (reduced) return;
+    gsap.registerPlugin(ScrollTrigger);
     const grow = gsap.to(state, { s: 1, duration: 2, ease, delay, onUpdate: draw, onComplete: draw });
     const zoom = gsap.to(state, { z: 1, duration: 2.4, ease, delay, onUpdate: draw });
-    // The video's pause control fades in as the arch finishes growing (it
-    // sits at the fold, below where scroll reveals start).
-    const control = wrap.querySelector<HTMLElement>('[data-video-toggle]');
-    if (control) gsap.fromTo(control, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease, delay: delay + 1.4 });
-    let queued = false;
-    const read = () => {
-      queued = false;
-      if (track) {
-        const r = track.getBoundingClientRect();
-        const travel = r.height - window.innerHeight;
-        state.e = travel > 0 ? Math.max(0, Math.min(1, -r.top / (travel * 0.85))) : 0;
-        state.after = Math.max(0, -r.top - travel);
-      } else {
-        const r = section.getBoundingClientRect();
-        state.e = Math.max(0, Math.min(1, -r.top / (r.height * 0.6)));
-      }
-      draw();
-    };
-    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
-    // A page can open already scrolled (reload, back, an anchor): read the
-    // position now, and again once the browser has restored it, so the arch
-    // starts where it should instead of snapping on the first scroll.
-    // Opened past the top: no grow-in on an arch that is already opening.
-    const settle = () => { read(); if (state.e > 0.02 && state.s < 1) { grow.progress(1); zoom.progress(1); draw(); } };
-    settle();
-    window.addEventListener('load', settle);
-    window.addEventListener('pageshow', settle);
+    // The progress: scrubbed over 85% of the track's travel (a short hold
+    // after), smoothed a little so a wheel's steps don't show.
+    const pin = track ?? section;
+    gsap.to(state, {
+      p: 1,
+      ease: 'none',
+      onUpdate: draw,
+      scrollTrigger: {
+        trigger: pin,
+        start: 'top top',
+        end: () => `+=${Math.max(1, (pin.offsetHeight - window.innerHeight) * 0.85)}`,
+        scrub: 0.4,
+        invalidateOnRefresh: true,
+        // Opened already scrolled (reload, back, an anchor): no grow-in on
+        // an arch that is already opening.
+        onRefresh: (self) => { if (self.progress > 0.02 && state.s < 1) { grow.progress(1); zoom.progress(1); } },
+      },
+    });
+    // After the pin the photo trails the page at a third of its speed.
+    ScrollTrigger.create({
+      trigger: pin,
+      start: 'bottom bottom',
+      end: 'bottom top',
+      onUpdate: (self) => { state.after = pinned() ? self.progress * window.innerHeight : 0; draw(); },
+    });
+    window.addEventListener('load', () => ScrollTrigger.refresh());
   });
 }
 
@@ -356,7 +389,14 @@ export function initHeroScene() {
   const zoomAt = (t: number) => Math.exp(0.035 * t + 0.0055 * t * t);
   const alphaAt = (t: number) => { const u = Math.min(1, Math.max(0, (t - 3.3) / 2)); return 1 - 0.75 * u * u * (3 - 2 * u); };
   const FINAL = { zoom: zoomAt(6), alpha: alphaAt(6) };
-  if (reducedMotion()) { B?.set(FINAL); }
+  // Opened at a section (/#our-team, from another page's link or a reload):
+  // no intro. It would scroll to the top, or lock the page (is-intro) with
+  // the nav hidden for 6 s while it played off screen. The scene shows its
+  // final state and the hero's text no longer waits for the intro.
+  const id = decodeURIComponent(location.hash.slice(1));
+  const atSection = !!id && id !== 'top' && !!document.getElementById(id);
+  if (atSection) hero.querySelectorAll<HTMLElement>('[data-reveal-delay]').forEach((el) => { el.dataset.revealDelay = '0'; });
+  if (reducedMotion() || atSection) { B?.set(FINAL); }
   else {
     // The intro runs on every load: always from the top.
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -391,6 +431,17 @@ export function initHeroScene() {
       }, 6.2);
     }
     tl.call(() => root.classList.remove('is-intro'), [], 6.2);
+    // The pause button (data-user-paused on the cloud, which the bridge
+    // reads too) stops the intro as well: it jumps to its end, the logo
+    // already in the nav, so nothing moves on and the page scrolls.
+    const veil = scene.querySelector<HTMLElement>('[data-cloud-veil]');
+    if (veil) new MutationObserver(() => {
+      if (veil.dataset.userPaused !== 'true' || tl.progress() === 1) return;
+      tl.progress(1);
+      if (mark) gsap.getTweensOf(mark).forEach((tw) => tw.progress(1));
+      // and the hero's text, which waits for the intro, is shown at once
+      gsap.getTweensOf(hero.querySelectorAll('[data-reveal-delay], [data-reveal-delay] [data-char]')).forEach((tw) => tw.progress(1));
+    }).observe(veil, { attributes: true, attributeFilter: ['data-user-paused'] });
   }
   let queued = false;
   const move = () => {

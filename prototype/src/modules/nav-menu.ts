@@ -4,7 +4,8 @@
 // state is .is-open on [data-nav-root] and on G | Nav W (for the backdrop).
 // Markup: [data-nav] › [data-nav-root] › button[data-nav-toggle] (one per
 // layout, aria-controls → [data-nav-menu]), [data-nav-close] on anything that
-// closes it (backdrop, anchors). Escape closes it and returns focus.
+// closes it (backdrop, anchors), [data-nav-anchor] on the "On this page"
+// links. Escape closes it and returns focus.
 export function initNavMenu() {
   const wrap = document.querySelector<HTMLElement>('[data-nav]');
   const root = wrap?.querySelector<HTMLElement>('[data-nav-root]');
@@ -27,6 +28,14 @@ export function initNavMenu() {
 
   toggles.forEach((t) => t.addEventListener('click', () => set(!root.classList.contains('is-open'), t)));
   wrap.querySelectorAll('[data-nav-close]').forEach((el) => el.addEventListener('click', () => set(false)));
+  // "On this page" (a[data-nav-anchor]) lists Home's sections: the nav is
+  // one partial on every page. A section this page doesn't have is linked
+  // on Home instead of doing nothing. In Webflow each page sets its own
+  // list (a component prop), see HANDOFF › Open decisions.
+  menu.querySelectorAll<HTMLAnchorElement>('a[data-nav-anchor][href^="#"]').forEach((a) => {
+    const target = decodeURIComponent(a.hash.slice(1));
+    if (target && !document.getElementById(target)) a.setAttribute('href', `/${a.hash}`);
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && root.classList.contains('is-open')) set(false);
   });

@@ -32,10 +32,20 @@
    Designer). */
 .about-hero-arch-w { position: relative; z-index: 1; flex: none; height: 23.25em; margin: auto calc(-1 * var(--_layout---section--padding-h)) 0; }
 .about-hero-arch { --arch-ratio: 0.4542; position: absolute; left: 50%; bottom: 0; width: 75em; height: 34em; overflow: hidden; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: translateX(-50%); }
-.about-hero-arch-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* The photo (about-hero-bridge, 2000 × 1125): the module rides its top
+   just above the window, which on its own shows only palms and the
+   railing. It runs 16% taller than the box and starts 16% of the box
+   above it (top, not translate: the module writes transform), so
+   the small arch frames the deck and the arch, and the opened window the
+   whole bridge over the canal. */
+.about-hero-arch-media { position: relative; top: -16%; display: block; width: 100%; height: 116%; object-fit: cover; object-position: 50% 45%; }
 /* Figma's grade on the arch: clear at the top, navy 10% at the middle,
    75% at the foot. */
 .about-hero-arch-grade { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(180deg, #182e5000 0%, #182e501a 51%, #182e50bf 93%); }
+/* repo-css: js-state — before the arch module runs (html.is-loading), the
+   arch is held at the fifth of its size it grows in from (the module's
+   ∩ → ∪ clip then takes over). */
+html.is-loading .about-hero-arch { clip-path: ellipse(10% 20% at 50% 100%); }
 .about-hero-ring { position: absolute; left: 50%; bottom: 0; width: 100%; transform: translateX(-50%); pointer-events: none; }
 /* Portrait tablets and phones: a taller arch fills the hero; room left
    over is shared above and below the text. */
@@ -51,42 +61,41 @@
   .about-hero-arch { --arch-ratio: 0.95; }
 }
 
-/* ── 02 Our story (367:2713): navy with the shade and a glow; the title
-   holds while the photos scroll up over it ─────────────────────────── */
+/* ── 02 Our story (367:2713): navy with the shade and a glow; the title,
+   three photos and the story text on the 12-column grid ─────────────── */
 .about-story { padding-top: calc(var(--_spacing---100) + var(--_spacing---48) + var(--_spacing---2)); padding-bottom: calc(var(--_spacing---64) + var(--_spacing---16)); }
 /* The glow: a soft Navy 600 ellipse (1338 × 860) low behind the photos. */
 .about-story-glow { position: absolute; left: calc(50% - 41.8125em); top: 25.375em; z-index: 0; width: 83.625em; height: 53.75em; pointer-events: none; background-image: radial-gradient(50% 50% at 50% 50%, #2b425ae6 0%, #182e5000 100%); }
-.about-story-grid { display: grid; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); align-items: start; }
+.about-story-grid { display: grid; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); row-gap: 0; align-items: start; }
 /* Render and text: 560 of the 591 that columns 7–12 span at 1440; the
-   detail: 300 of columns 1–4 (387). */
-/* The lead: the giant word and the office photo (columns 1–4, rows 1–2).
-   The word is sticky under the nav, behind the photo (z 0): the photo
-   scrolls up over it, and it comes to rest under the photo, since the
-   block ends at the photo's foot (the caption hangs below it). */
-.about-story-lead { position: relative; display: flex; grid-column: 1 / span 4; grid-row: 1 / span 2; flex-direction: column; align-items: flex-start; padding-bottom: var(--_spacing---26); }
-.about-story-title { position: sticky; top: calc(var(--_layout---nav--top) + var(--_layout---nav--height) + var(--_spacing---40)); z-index: 0; }
+   detail: 300 of columns 1–4 (387). The office photo is 387 wide (400 in
+   the frame), so the third row's gap is 155, not 132: it starts at 1010
+   as in the frame. */
+/* The title (row 1) and the office photo under it (row 2, 330 from the
+   section's top at 1440); the render spans both rows on the right. */
+.about-story-title { grid-column: 1 / span 6; grid-row: 1; }
 .about-story-figure { position: relative; z-index: 1; margin: 0; }
 .about-story-photo { position: relative; overflow: hidden; border-radius: var(--_radius---10); }
-.about-story-figure.is-office { width: 100%; margin-top: 7em; }
+.about-story-figure.is-office { grid-column: 1 / span 4; grid-row: 2; margin-top: 6.5em; }
 .about-story-figure.is-office .about-story-photo { aspect-ratio: 400 / 520; }
-.about-story-caption { position: absolute; left: 0; top: 100%; }
 .about-story-figure.is-render { grid-column: 7 / -1; grid-row: 1 / span 2; justify-self: end; width: 94.78%; }
 .about-story-figure.is-render .about-story-photo { aspect-ratio: 1; }
-.about-story-figure.is-detail { grid-column: 1 / span 4; grid-row: 3; justify-self: end; width: 77.59%; margin-top: 8.25em; }
+.about-story-figure.is-detail { grid-column: 1 / span 4; grid-row: 3; justify-self: end; width: 77.59%; margin-top: 9.6875em; }
 .about-story-figure.is-detail .about-story-photo { aspect-ratio: 300 / 240; }
-.about-story-text { position: relative; z-index: 1; display: flex; grid-column: 7 / -1; grid-row: 3; justify-self: end; width: 94.78%; margin-top: 8.25em; flex-direction: column; align-items: flex-start; gap: var(--_spacing---22); }
+.about-story-text { position: relative; z-index: 1; display: flex; grid-column: 7 / -1; grid-row: 3; justify-self: end; width: 94.78%; margin-top: 9.6875em; flex-direction: column; align-items: flex-start; gap: var(--_spacing---22); }
 @media screen and (max-width: 991px) {
+  .about-story-title { grid-column: 1 / span 4; }
   .about-story-figure.is-render { grid-column: 5 / -1; width: 100%; margin-top: 5em; }
   .about-story-figure.is-detail { grid-column: 1 / span 4; margin-top: 5em; }
   .about-story-text { grid-column: 5 / -1; width: 100%; margin-top: 5em; }
 }
 @media screen and (max-width: 767px) {
   .about-story-grid { row-gap: var(--_spacing---40); }
-  .about-story-figure.is-render { grid-column: 1 / -1; grid-row: 2; margin-top: var(--_spacing---24); }
-  .about-story-lead { grid-column: 1 / -1; grid-row: 1; }
-  .about-story-figure.is-office { width: 75%; margin-top: var(--_spacing---40); }
-  .about-story-figure.is-detail { grid-column: 2 / -1; grid-row: 3; width: 100%; margin-top: var(--_spacing---24); }
-  .about-story-text { grid-column: 1 / -1; grid-row: 4; margin-top: 0; }
+  .about-story-title { grid-column: 1 / -1; }
+  .about-story-figure.is-render { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
+  .about-story-figure.is-office { grid-column: 1 / span 3; grid-row: 3; margin-top: 0; }
+  .about-story-figure.is-detail { grid-column: 2 / -1; grid-row: 4; width: 100%; margin-top: 0; }
+  .about-story-text { grid-column: 1 / -1; grid-row: 5; margin-top: 0; }
 }
 
 /* ── 04 Track record (367:2763): the aerial (760 at 1440) fading to navy
