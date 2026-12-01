@@ -349,7 +349,13 @@ export function initHeroScene() {
   const mark = scene.querySelector<HTMLElement>('[data-hero-wordmark]');
   const hero = scene.closest<HTMLElement>('section') ?? scene;
   const root = document.documentElement;
-  const FINAL = { zoom: 1.3, alpha: 0.35 };
+  // The bridge's camera, measured from the client's final animation: its
+  // zoom accelerates as exp(0.035 t + 0.0055 t^2) over 6 s (1.04 at 1 s,
+  // 1.26 at 4 s, 1.50 at 6 s); it holds full strength to 3.3 s, then fades
+  // to a quarter by 5.3 s.
+  const zoomAt = (t: number) => Math.exp(0.035 * t + 0.0055 * t * t);
+  const alphaAt = (t: number) => { const u = Math.min(1, Math.max(0, (t - 3.3) / 2)); return 1 - 0.75 * u * u * (3 - 2 * u); };
+  const FINAL = { zoom: zoomAt(6), alpha: alphaAt(6) };
   if (reducedMotion()) { B?.set(FINAL); }
   else {
     // The intro runs on every load: always from the top.
@@ -357,17 +363,11 @@ export function initHeroScene() {
     window.scrollTo(0, 0);
     root.classList.add('is-intro');
     const d = wait();
-    const settled = Number(veil?.dataset.cloudCover ?? 0.3);
-    const st = { zoom: 1, alpha: 0 };
-    const push = () => B?.set(st);
+    const clock = { t: 0 };
+    const push = () => B?.set({ zoom: zoomAt(clock.t), alpha: alphaAt(clock.t) });
     push();
-    const tl = gsap.timeline({ delay: d, onUpdate: push });
-    veil?.cloudVeil?.part(1.6, d, settled);
-    tl.to(st, { alpha: 1, duration: 1.2, ease }, 0)
-      .to(st, { zoom: 1.06, duration: 4, ease: 'none' }, 0)
-      .to(st, { alpha: 0.5, duration: 0.8, ease }, 4.1)
-      .to(st, { zoom: FINAL.zoom, duration: 2.4, ease }, 4.4)
-      .to(st, { alpha: FINAL.alpha, duration: 1.6, ease }, 4.8);
+    const tl = gsap.timeline({ delay: d });
+    tl.to(clock, { t: 6, duration: 6, ease: 'none', onUpdate: push }, 0);
     const logo = document.querySelector<HTMLElement>('.g-nav-w .nav-logo .logo, [data-nav] .logo');
     if (mark) {
       tl.fromTo(mark, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.9, ease }, 4.1);

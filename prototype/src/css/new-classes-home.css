@@ -23,11 +23,10 @@
    behind the text. The bridge covers the screen (cropped like a cover
    image), its deck a little below the middle, dimmed so the text reads. */
 .home-hero-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-/* The bridge: the Ponta bridge drawing, inline (hero-bridge module); its
-   framing, camera and fades are set by the intro. */
-.home-hero-bridge { --bridge-ink: var(--_colors---brand--cream); position: absolute; inset: 0; }
-.home-hero-bridge-art { position: absolute; will-change: transform, opacity; }
-.home-hero-bridge-art svg { display: block; width: 100%; height: 100%; }
+/* The bridge: a three.js scene (hero-bridge module): the bridge in 3D over
+   its water; the camera and fades are set by the intro. */
+.home-hero-bridge { --bridge-ink: #D9E1EA; position: absolute; inset: 0; }
+.home-hero-bridge canvas { display: block; width: 100%; height: 100%; }
 /* The cloud's colours: its body close to the navy, its lit tops cream. */
 .home-hero-clouds { --cloud-dark: var(--_colors---brand--navy-600); --cloud-light: var(--_colors---brand--cream); position: absolute; inset: 0; }
 .home-hero-clouds canvas { display: block; width: 100%; height: 100%; }
