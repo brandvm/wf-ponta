@@ -26,7 +26,7 @@ current during the build. Agents read it after `AGENTS.md` and `GOTCHAS.md`.
 
 | URL | Design source | Webflow page | Notes |
 | --- | --- | --- | --- |
-| `/` | `prototype/index.html` · Figma 367:2047 (FINAL Home Page) | Home | Built 2026-11-30, awaiting approval. Sections: hero (video arch), eras (pinned), the bridge (pinned arc), two models, what we do, partners (CMS), our home, contact. |
+| `/` | `prototype/index.html` · Figma 367:2047 (FINAL Home Page) | Home | Built 2026-11-30, awaiting approval. Sections: hero (video arch; pinned while it opens as a round window), eras (pinned), the bridge (pinned arc), two models, what we do, partners (CMS), our home, contact. |
 | `/<page>` | | | |
 | `/<collection>/<item>` | | <Collection> template | CMS template |
 | `/design/style-guide` | | Style guide (folder `design`) | first page built; excluded from search |

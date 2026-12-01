@@ -473,6 +473,6 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
   .g-grid-col:nth-child(n + 5) { display: none; }
 }
 /* G | Grid Frame — the edges of the 1440 design frame (90em, centred):
-   dashed blue lines, so they read apart from the red columns. On screens up
-   to 1440 they sit on the window's edges. */
+   dashed blue lines, so they read apart from the red columns. The frame
+   scales with the window up to 2240, so they sit on its edges until then. */
 .g-grid-frame { position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 90em); padding: 0; border-right: 1px dashed #3e63dd99; border-left: 1px dashed #3e63dd99; transform: translateX(-50%); font-size: inherit; }

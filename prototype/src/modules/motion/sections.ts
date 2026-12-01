@@ -88,34 +88,46 @@ export function initArc(root: ParentNode = document) {
   });
 }
 
-// Hero arch: grows in on load, then opens out to the full width as the hero
-// scrolls away (Figma layer: "Arch window — bridge (expands to full-bleed on
-// scroll)"). [data-arch-expand] on the arch box, inside a wrapper at the
-// hero's foot; [data-arch-media] the video or photo filling it;
-// [data-arch-ring] the outline around it; [data-arch-frame] the content
+// Hero arch: grows in on load, then opens like a round window coming closer
+// while the hero is pinned (Figma layer: "Arch window — bridge (expands to
+// full-bleed on scroll)"). [data-arch-expand] on the arch box, inside a
+// wrapper at the hero's foot; [data-arch-media] the video or photo filling
+// it; [data-arch-ring] the outline around it; [data-arch-frame] the content
 // box whose width the arch takes (1200 at 1440: data-arch-width ×
 // data-arch-height = 1200 × 545); data-arch-crop the share of the arch
 // below the fold (173/545 in the design).
 //
-// The box is anchored at its base and sized by script. Scrolling the hero
-// away (over 60% of its height) grows it from the arch's size to the full
-// window width at the same proportions; its rounded top stays a full arch
-// for the first half and eases flat over the second (border radius 50% /
-// 100% → 0), so it reads as an arch growing, then a full-bleed band; the media fills it (object-fit cover) and the ring fades.
-// On load the arch grows in from a fifth of its size: an ellipse clip on the
-// base (rx 50% × ry 100% is the arch itself), removed when done. Reduced
-// motion: the arch, still; a video shows its poster.
+// [data-hero-pin] is a track a screen taller than the window with a sticky
+// stage inside: its scroll drives the opening (done at 85% of it, then a
+// short hold). Without a track the hero's own scroll-away (60% of it) does.
+//
+// The box is the full window width and reaches the stage's top, anchored
+// at the arch's base; the media fills it (object-fit cover). What shows is
+// an ellipse clip on the base (rx 50% × ry 100% of the arch is the arch
+// itself). The opening scales that ellipse, keeping its shape, until it
+// covers the whole box: the window stays round as it grows, eased so it
+// starts and lands gently. Behind it the media's top rides just above the
+// window's top (so the arch frames the bridge, never the picture's edge)
+// and rises with it into place, zooming in a little (1 → 1.08) (depth);
+// the hero text lifts and fades as the window passes it; the ring grows
+// with the window and fades. Once the hero scrolls on, the media trails
+// the page at a third of its speed (parallax). On load the arch grows in from a fifth of its size
+// with the media settling from 1.12. Reduced motion: the arch, still; a
+// video shows its poster.
 export function initArchExpand() {
   document.querySelectorAll<HTMLElement>('[data-arch-expand]').forEach((box) => {
     const wrap = box.parentElement;
     if (!wrap) return;
     const ring = wrap.querySelector<HTMLElement>('[data-arch-ring]');
     const media = box.querySelector<HTMLElement>('[data-arch-media]');
-    const frame = box.closest('section')?.querySelector<HTMLElement>('[data-arch-frame]');
+    const section = box.closest<HTMLElement>('section') ?? box;
+    const track = section.querySelector<HTMLElement>('[data-hero-pin]');
+    const frame = section.querySelector<HTMLElement>('[data-arch-frame]');
     const ratio = (Number(box.dataset.archHeight) || 545) / (Number(box.dataset.archWidth) || 1200);
     const crop = Number(box.dataset.archCrop) || 0;
     const delay = Number(box.dataset.revealDelay) || 0;
-    const state = { s: reducedMotion() ? 1 : 0.2, e: 0 };
+    const reduced = reducedMotion();
+    const state = { s: reduced ? 1 : 0.2, z: reduced ? 1 : 1.12, e: 0, after: 0 };
     const draw = () => {
       const full = wrap.clientWidth;
       const archW = frame?.clientWidth ?? full;
@@ -123,41 +135,63 @@ export function initArchExpand() {
       // portrait screen gets a taller arch; else data-arch-height / -width.
       const r = parseFloat(getComputedStyle(box).getPropertyValue('--arch-ratio')) || ratio;
       const archH = archW * r;
-      const e = state.e;
-      const w = archW + (full - archW) * e;
-      const h = w * r;
+      const stageH = wrap.parentElement?.clientHeight ?? window.innerHeight;
+      // Tall enough to reach the stage's top from the arch's base.
+      const boxH = Math.max(archH, wrap.offsetTop + wrap.offsetHeight + archH * crop);
       wrap.style.height = `${archH * (1 - crop)}px`;
-      box.style.width = `${w}px`;
-      box.style.height = `${h}px`;
+      box.style.width = `${full}px`;
+      box.style.height = `${boxH}px`;
       box.style.bottom = `${-archH * crop}px`;
-      // The top stays a full arch for the first half, then eases flat.
-      const f = Math.max(0, Math.min(1, (e - 0.5) / 0.5));
-      const k = 1 - f * f * (3 - 2 * f);
-      box.style.borderRadius = `${50 * k}% ${50 * k}% 0 0 / ${100 * k}% ${100 * k}% 0 0`;
-      box.style.clipPath = state.s < 1 ? `ellipse(${((w / 2) * state.s).toFixed(1)}px ${(h * state.s).toFixed(1)}px at 50% 100%)` : '';
+      box.style.borderRadius = '0';
+      // The scale at which the ellipse reaches the box's top corners.
+      const cover = Math.hypot(full / archW, boxH / archH) * 1.02;
+      const e = state.e;
+      const eased = e * e * (3 - 2 * e);
+      const g = state.s * (1 + (cover - 1) * eased);
+      box.style.clipPath = `ellipse(${((archW / 2) * g).toFixed(1)}px ${(archH * g).toFixed(1)}px at 50% 100%)`;
+      if (media) {
+        media.style.transformOrigin = '50% 100%';
+        // The picture's top rides just above the window's top, so the arch
+        // always frames the bridge (never the picture's edge); as the window
+        // opens the picture rises with it into place and zooms in a little.
+        const pan = Math.max(0, boxH - archH * Math.max(g, 1)) * 0.94;
+        media.style.transform = `translate3d(0, ${(pan + state.after / 3).toFixed(1)}px, 0) scale(${(state.z * (1 + 0.08 * eased)).toFixed(4)})`;
+      }
+      if (frame && !reduced) {
+        const t = Math.min(1, e * 1.6);
+        frame.style.opacity = (1 - t).toFixed(3);
+        frame.style.transform = t ? `translate3d(0, ${(-t * stageH * 0.06).toFixed(1)}px, 0)` : '';
+      }
       if (ring) {
-        ring.style.width = `${w * (1306 / 1200)}px`;
-        ring.style.bottom = `${-archH * crop - w * (24 / 1200)}px`;
-        ring.style.opacity = String(Math.max(0, 1 - e * 2.5));
+        ring.style.width = `${archW * (1306 / 1200) * g}px`;
+        ring.style.bottom = `${-archH * crop - archW * (24 / 1200) * g}px`;
+        ring.style.opacity = String(Math.max(0, 1 - e * 2.5) * Math.min(1, state.s));
       }
     };
     draw();
     new ResizeObserver(draw).observe(wrap);
+    window.addEventListener('resize', draw);
     // A video plays only while on screen; with reduced motion its poster
     // (the first frame) shows instead.
     if (media instanceof HTMLVideoElement) {
-      if (reducedMotion()) { media.removeAttribute('autoplay'); media.pause(); }
+      if (reduced) { media.removeAttribute('autoplay'); media.pause(); }
       else new IntersectionObserver(([en]) => { if (en.isIntersecting) media.play().catch(() => {}); else media.pause(); }).observe(box);
     }
-    if (reducedMotion()) return;
-    const zoom = media ? gsap.fromTo(media, { scale: 1.12 }, { scale: 1, duration: 2.4, ease, delay, transformOrigin: '50% 100%' }) : null;
+    if (reduced) return;
     const grow = gsap.to(state, { s: 1, duration: 2, ease, delay, onUpdate: draw, onComplete: draw });
-    const hero = box.closest<HTMLElement>('section') ?? box;
+    const zoom = gsap.to(state, { z: 1, duration: 2.4, ease, delay, onUpdate: draw });
     let queued = false;
     const read = () => {
       queued = false;
-      const r = hero.getBoundingClientRect();
-      state.e = Math.max(0, Math.min(1, -r.top / (r.height * 0.6)));
+      if (track) {
+        const r = track.getBoundingClientRect();
+        const travel = r.height - window.innerHeight;
+        state.e = travel > 0 ? Math.max(0, Math.min(1, -r.top / (travel * 0.85))) : 0;
+        state.after = Math.max(0, -r.top - travel);
+      } else {
+        const r = section.getBoundingClientRect();
+        state.e = Math.max(0, Math.min(1, -r.top / (r.height * 0.6)));
+      }
       draw();
     };
     window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
@@ -165,7 +199,7 @@ export function initArchExpand() {
     // position now, and again once the browser has restored it, so the arch
     // starts where it should instead of snapping on the first scroll.
     // Opened past the top: no grow-in on an arch that is already opening.
-    const settle = () => { read(); if (state.e > 0.02 && state.s < 1) { grow.progress(1); zoom?.progress(1); draw(); } };
+    const settle = () => { read(); if (state.e > 0.02 && state.s < 1) { grow.progress(1); zoom.progress(1); draw(); } };
     settle();
     window.addEventListener('load', settle);
     window.addEventListener('pageshow', settle);

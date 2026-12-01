@@ -5,7 +5,12 @@
    Gap). Rules the Designer can't hold carry their repo-css tag. */
 
 /* ── 01 Hero (367:2048): navy, leaf shade, centred stack, the arch ──────── */
-.home-hero { height: 100vh; height: 100svh; min-height: 40em; justify-content: flex-start; padding-bottom: 0; }
+/* The hero is a track one screen taller than the window; its stage sticks
+   while the arch opens (the arch module reads the track), then scrolls on.
+   The section's padding moves onto the stage, which clips the arch's foot. */
+.home-hero { min-height: 0; padding: 0; justify-content: flex-start; }
+.home-hero-track { position: relative; height: 200vh; height: 200svh; }
+.home-hero-stage { position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; min-height: 40em; box-sizing: border-box; padding: calc(var(--_layout---nav--height) + var(--_layout---section--padding-v)) var(--_layout---section--padding-h) 0; flex-direction: column; justify-content: flex-start; overflow: clip; }
 .home-hero-content { position: relative; z-index: 1; align-items: center; gap: var(--_spacing---32); text-align: center; }
 .home-hero-text { display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---24); }
 /* Breaks after "from" as in the design: the title is held to 7em. */
@@ -13,8 +18,10 @@
 /* The arch: anchored at its base in a full-width wrapper at the foot of
    the hero (it bleeds over the section's side padding when it opens). The
    arch module sizes it from the content's width (1200 × 545 at 1440), cuts
-   it at the bottom edge as in the design (372 of 545 px showing), grows it
-   to the full width on scroll and places the ring. */
+   it at the bottom edge as in the design (372 of 545 px showing), and on
+   scroll grows it as a round window until it fills the screen, the video
+   zooming in behind; it places the ring. These sizes are the look before
+   the script runs (and in the Designer). */
 .home-hero-arch-w { position: relative; z-index: 1; flex: none; height: 23.25em; margin: auto calc(-1 * var(--_layout---section--padding-h)) 0; }
 .home-hero-arch { position: absolute; left: 50%; bottom: 0; width: 75em; height: 34em; overflow: hidden; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: translateX(-50%); }
 .home-hero-arch-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
