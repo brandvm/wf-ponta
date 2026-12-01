@@ -1,0 +1,139 @@
+/* About page classes (Figma "FINAL About Page", 367:2659), written as the
+   Designer can hold them. The Figma frame is desktop 1440 only: tablet and
+   mobile follow Home's patterns. Shared pieces (Arch ring, Photo, Stat,
+   Press Row, Partner Card, Contact Card, buttons) are in new-classes.css;
+   the Partners and Contact sections are Home's (new-classes-home.css), one
+   section component each in Webflow. Every size comes from a variable, the
+   12-column grid or the 1440 frame in em (16px = 1em at 1440). */
+
+/* ── 01 Hero (367:2660): cream with the leaf shade; the centred stack, the
+   bridge arch at the foot, opening to full-bleed while the hero is pinned
+   (arch-expand module) ─────────────────────────────────────────────── */
+/* .section.is-hero sets a top padding and min-height (two classes): this
+   combo matches it so the stage carries the spacing. */
+.section.is-hero.about-hero { min-height: 0; padding: 0; justify-content: flex-start; }
+/* A track one screen taller than the window; its stage sticks while the
+   arch opens (the module reads the track), then scrolls on. */
+.about-hero-track { position: relative; height: 200vh; height: 200svh; }
+/* Any screen shape: the stage is exactly one screen, and its type and
+   spacing scale with the screen's height below 16:9 (tablet 900, phones
+   844: their own base), never under 70%; the module fits the arch into
+   the space left. The title sits 80 below the nav, as in the frame. */
+.about-hero-stage { --hero-h: 50.625; position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; font-size: clamp(0.7em, calc(100svh / var(--hero-h)), 1em); box-sizing: border-box; padding: calc(var(--_layout---nav--top) + var(--_layout---nav--height) + var(--_spacing---56) + var(--_spacing---24)) var(--_layout---section--padding-h) 0; flex-direction: column; justify-content: flex-start; overflow: clip; }
+.about-hero-content { position: relative; z-index: 1; align-items: center; gap: var(--_spacing---32); text-align: center; }
+.about-hero-text { display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---24); }
+/* 908 px wide in the frame: three lines at 1440. */
+.about-hero-title { max-width: 11.35em; text-wrap: balance; }
+.about-hero-intro { max-width: 36.8em; }
+/* The arch (1200 × 545 at 1440, 372 px of it above the fold): anchored at
+   its base in a full-width wrapper at the hero's foot (it bleeds over the
+   side padding when it opens). The module sizes and clips it, and places
+   the ring; these sizes are the look before the script runs (and in the
+   Designer). */
+.about-hero-arch-w { position: relative; z-index: 1; flex: none; height: 23.25em; margin: auto calc(-1 * var(--_layout---section--padding-h)) 0; }
+.about-hero-arch { --arch-ratio: 0.4542; position: absolute; left: 50%; bottom: 0; width: 75em; height: 34em; overflow: hidden; border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform: translateX(-50%); }
+.about-hero-arch-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* Figma's grade on the arch: clear at the top, navy 10% at the middle,
+   75% at the foot. */
+.about-hero-arch-grade { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(180deg, #182e5000 0%, #182e501a 51%, #182e50bf 93%); }
+.about-hero-ring { position: absolute; left: 50%; bottom: 0; width: 100%; transform: translateX(-50%); pointer-events: none; }
+/* Portrait tablets and phones: a taller arch fills the hero; room left
+   over is shared above and below the text. */
+@media screen and (orientation: portrait) {
+  .about-hero-arch { --arch-ratio: 0.75; }
+  .about-hero-content { margin-top: auto; }
+}
+@media screen and (max-width: 991px) {
+  .about-hero-stage { --hero-h: 56.25; padding-top: calc(var(--_layout---nav--top) + var(--_layout---nav--height) + var(--_spacing---56)); }
+}
+@media screen and (max-width: 767px) {
+  .about-hero-stage { --hero-h: 52.75; }
+  .about-hero-arch { --arch-ratio: 0.95; }
+}
+
+/* ── 02 Our story (367:2713): navy with the shade and a glow; the title
+   holds while the photos scroll up over it ─────────────────────────── */
+.about-story { padding-top: calc(var(--_spacing---100) + var(--_spacing---48) + var(--_spacing---2)); padding-bottom: calc(var(--_spacing---64) + var(--_spacing---16)); }
+/* The glow: a soft Navy 600 ellipse (1338 × 860) low behind the photos. */
+.about-story-glow { position: absolute; left: calc(50% - 41.8125em); top: 25.375em; z-index: 0; width: 83.625em; height: 53.75em; pointer-events: none; background-image: radial-gradient(50% 50% at 50% 50%, #2b425ae6 0%, #182e5000 100%); }
+.about-story-grid { display: grid; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); align-items: start; }
+/* Render and text: 560 of the 591 that columns 7–12 span at 1440; the
+   detail: 300 of columns 1–4 (387). */
+/* The lead: the giant word and the office photo (columns 1–4, rows 1–2).
+   The word is sticky under the nav, behind the photo (z 0): the photo
+   scrolls up over it, and it comes to rest under the photo, since the
+   block ends at the photo's foot (the caption hangs below it). */
+.about-story-lead { position: relative; display: flex; grid-column: 1 / span 4; grid-row: 1 / span 2; flex-direction: column; align-items: flex-start; padding-bottom: var(--_spacing---26); }
+.about-story-title { position: sticky; top: calc(var(--_layout---nav--top) + var(--_layout---nav--height) + var(--_spacing---40)); z-index: 0; }
+.about-story-figure { position: relative; z-index: 1; margin: 0; }
+.about-story-photo { position: relative; overflow: hidden; border-radius: var(--_radius---10); }
+.about-story-figure.is-office { width: 100%; margin-top: 7em; }
+.about-story-figure.is-office .about-story-photo { aspect-ratio: 400 / 520; }
+.about-story-caption { position: absolute; left: 0; top: 100%; }
+.about-story-figure.is-render { grid-column: 7 / -1; grid-row: 1 / span 2; justify-self: end; width: 94.78%; }
+.about-story-figure.is-render .about-story-photo { aspect-ratio: 1; }
+.about-story-figure.is-detail { grid-column: 1 / span 4; grid-row: 3; justify-self: end; width: 77.59%; margin-top: 8.25em; }
+.about-story-figure.is-detail .about-story-photo { aspect-ratio: 300 / 240; }
+.about-story-text { position: relative; z-index: 1; display: flex; grid-column: 7 / -1; grid-row: 3; justify-self: end; width: 94.78%; margin-top: 8.25em; flex-direction: column; align-items: flex-start; gap: var(--_spacing---22); }
+@media screen and (max-width: 991px) {
+  .about-story-figure.is-render { grid-column: 5 / -1; width: 100%; margin-top: 5em; }
+  .about-story-figure.is-detail { grid-column: 1 / span 4; margin-top: 5em; }
+  .about-story-text { grid-column: 5 / -1; width: 100%; margin-top: 5em; }
+}
+@media screen and (max-width: 767px) {
+  .about-story-grid { row-gap: var(--_spacing---40); }
+  .about-story-figure.is-render { grid-column: 1 / -1; grid-row: 2; margin-top: var(--_spacing---24); }
+  .about-story-lead { grid-column: 1 / -1; grid-row: 1; }
+  .about-story-figure.is-office { width: 75%; margin-top: var(--_spacing---40); }
+  .about-story-figure.is-detail { grid-column: 2 / -1; grid-row: 3; width: 100%; margin-top: var(--_spacing---24); }
+  .about-story-text { grid-column: 1 / -1; grid-row: 4; margin-top: 0; }
+}
+
+/* ── 04 Track record (367:2763): the aerial (760 at 1440) fading to navy
+   under cream fog; the two figures, the validation rows, two calls ──── */
+.about-record { padding-top: 19.75em; }
+.about-record-media { position: absolute; left: 0; right: 0; top: 0; z-index: 0; height: 47.5em; overflow: hidden; }
+/* Fog: the design's four soft cream ellipses over the sky, placed on the
+   1440 frame (centred, so they keep their place at any width). */
+.about-record-fog { position: absolute; inset: 0; pointer-events: none; }
+.about-fog { position: absolute; max-width: none; height: auto; }
+.about-fog.is-1 { left: calc(50% - 95em); top: -27.3125em; width: 102.9375em; }
+.about-fog.is-2 { left: calc(50% - 13.3125em); top: -30.9375em; width: 112.0625em; }
+.about-fog.is-3 { left: calc(50% - 51.0625em); top: -30.9375em; width: 112.0625em; }
+.about-fog.is-4 { left: calc(50% - 49.5625em); top: -12.8125em; width: 93.8125em; }
+.about-record-grid { gap: 0; }
+/* Labels are 12 px (Label text): their spacing ÷ 0.75. */
+.about-record-label { margin-bottom: calc(var(--_spacing---26) / 0.75); }
+/* Wide first figure ($4 billion, 660 at 1440), the line 100 after it, the
+   second figure 100 after the line. */
+.stat-row.about-record-stats { grid-template-columns: minmax(0, 66fr) 1px minmax(0, 34fr); }
+.about-record-stats .stat-divider { margin-top: var(--_spacing---20); margin-bottom: calc(-1 * var(--_spacing---56)); opacity: 0.8; }
+.about-record-label.is-press { margin-top: calc((var(--_spacing---100) + var(--_spacing---100)) / 0.75); margin-bottom: calc((var(--_spacing---40) + var(--_spacing---6)) / 0.75); }
+.about-record-press { width: 100%; }
+.about-record-press .press-row { grid-template-columns: minmax(0, 1fr) 32.5em; padding: var(--_spacing---30) 0 var(--_spacing---32); border-color: var(--_colors---cream-tint--cream-30); }
+.about-record-cta { justify-content: center; align-self: stretch; margin-top: calc(var(--_spacing---56) + var(--_spacing---4)); gap: var(--_spacing---10); }
+@media screen and (max-width: 991px) {
+  .about-record { padding-top: 14em; }
+  .stat-row.about-record-stats { grid-template-columns: minmax(0, 1fr); }
+  .about-record-label.is-press { margin-top: calc(var(--_spacing---100) / 0.75); }
+  .about-record-press .press-row { grid-template-columns: minmax(0, 1fr) 22em; }
+}
+@media screen and (max-width: 767px) {
+  .about-record { padding-top: 10em; }
+  .about-record-media { height: 40em; }
+  .about-record-press .press-row { grid-template-columns: minmax(0, 1fr); }
+  .about-record-cta { justify-content: flex-start; }
+}
+
+/* ── Any screen shape: a phone on its side (landscape, under 450 px tall)
+   is too short to pin the hero readably: it scrolls as a normal section
+   (at least a screen tall). Last in the file so it wins. ──────────── */
+/* Reduced motion: nothing opens, so nothing is pinned. */
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-track { height: auto; }
+  .about-hero-stage { position: relative; }
+}
+@media screen and (orientation: landscape) and (max-height: 450px) {
+  .about-hero-track { height: auto; }
+  .about-hero-stage { position: relative; height: auto; min-height: 100svh; font-size: 1em; }
+}

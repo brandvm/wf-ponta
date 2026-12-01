@@ -16,6 +16,8 @@ const hasKit = existsSync(resolve(kit, 'packages/components/src/index.ts'));
 // 'work/example-item/index.html'.
 const pages = {
   home: 'index.html',
+  about: 'about/index.html',
+  contact: 'contact/index.html',
   // Ponta design reference (bespoke; wf-ponta/docs/design-system/)
   styleGuide: 'design/style-guide/index.html',
   sgComponents: 'design/style-guide/components/index.html',

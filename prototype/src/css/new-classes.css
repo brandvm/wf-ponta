@@ -473,9 +473,9 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
 
 /* repo-css: designer-cant — pressed state for every control (the template's
    check:states): a slight press while held. */
-:is(.pill-button, .nav-button, .icon-button, .bio-pill, .chip, .era-item) { transition-property: scale, background-color, color, border-color, opacity, padding; }
-:is(.pill-button, .nav-button, .icon-button, .bio-pill, .chip, .era-item):active { scale: 0.97; }
-@media (prefers-reduced-motion: reduce) { :is(.pill-button, .nav-button, .icon-button, .bio-pill, .chip, .era-item):active { scale: none; opacity: 0.85; } }
+:is(.pill-button, .nav-button, .nav-menu-button, .icon-button, .bio-pill, .chip, .era-item) { transition-property: scale, background-color, color, border-color, opacity, padding; }
+:is(.pill-button, .nav-button, .nav-menu-button, .icon-button, .bio-pill, .chip, .era-item):active { scale: 0.97; }
+@media (prefers-reduced-motion: reduce) { :is(.pill-button, .nav-button, .nav-menu-button, .icon-button, .bio-pill, .chip, .era-item):active { scale: none; opacity: 0.85; } }
 
 /* G | Grid W — the 12-column layout grid over the page (design aid). Fixed
    over everything, never takes clicks; lined up with S Wrapper: the section's

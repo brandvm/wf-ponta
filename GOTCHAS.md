@@ -108,3 +108,21 @@ collected from client repos into those files.
 - Fix: Each pinned stage scales its type and spacing with the screen's height when shorter than the design's: `font-size: clamp(0.62em, calc(100svh / var(--stage-h)), 1em)` with `--stage-h` = design height ÷ 16 (56.25 for 900; 52.75 on phones); no min-height on the stage. The hero arch is fitted by script into the space left. Landscape phones under 450 px tall unpin (track height auto, stage relative), since nothing pinned is readable there. New check: `pnpm ratios` (prototype/scripts/ratio-audit.mjs) loads 14 screen shapes and reports any pinned stage whose content spills past the screen.
 - Status: open
 - Found by: human
+
+### 2026-12-01 · A sticky grid item travels the whole grid, not its own rows
+- Area: css
+- Scope: template-candidate
+- Symptom: About › Our story: the sticky title (grid-row 1 / span 2) kept sliding down past the office photo and came to rest beside the detail photo in row 3, half covered.
+- Cause: In Chrome a sticky grid item is held inside the grid container, not inside its own grid area, so spanning rows does not limit how far it travels.
+- Fix: Wrap the sticky element and what should cover it in their own block (a div placed on the grid); the block's foot is where it stops. Hang anything below the cover (a caption) out of the block with position: absolute; top: 100%, so the block ends at the cover's foot.
+- Status: open
+- Found by: claude
+
+### 2026-12-01 · Spacing in em on a 12 px label comes out 25% short
+- Area: css
+- Scope: project
+- Symptom: About › Track record: the "Third-party validation" label sat 60 px higher than the frame, its rule 14 px too close.
+- Cause: Spacing variables are in em, and an em margin on a Label text element (12 px) resolves against 12 px, not 16 px.
+- Fix: Divide by the text's size, as the shared classes do: calc(var(--_spacing---26) / 0.75) on 12 px labels, / 0.875 on 14 px links.
+- Status: open
+- Found by: claude

@@ -1,0 +1,72 @@
+/* Contact page classes (Figma "FINAL Contact Page", 367:3037), written as
+   the Designer can hold them. The Figma frame is desktop 1440 only: tablet
+   and mobile follow Home's patterns. Shared pieces (the form: Form Card,
+   Field, Chip, Consent, Checkbox; Contact Card; buttons) are in
+   new-classes.css; the form's feedback in motion.css. Sizes come from
+   variables, the 12-column grid or the 1440 frame in em. */
+
+/* ── 01 Hero (367:3038): split in halves, the interior photo and title on
+   the left, the form on cream on the right (900 tall at 1440) ────────── */
+/* .section.is-hero sets a top padding and min-height (two classes): this
+   combo matches it. The section is cream (the form's side); the photo
+   side sets its own cream text. */
+.section.is-hero.contact-hero { display: grid; min-height: 56.25em; padding: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; }
+.contact-hero-side { position: relative; display: flex; padding: 0 4.25em 4.4375em; flex-direction: column; justify-content: flex-end; overflow: hidden; background-color: var(--_colors---brand--navy); color: var(--_colors---brand--cream); }
+.contact-hero-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+/* Figma's grade: clear to 42%, navy 92% from 79% down, so the title reads. */
+.contact-hero-grade { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(180deg, #182e501a 41.679%, #182e50eb 78.556%); }
+.contact-hero-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--_spacing---24); }
+/* The form side: the form starts 210 from the top (119 under the nav), 56
+   in from the sides, 608 wide at 1440. */
+.contact-hero-form { display: flex; padding: calc(var(--_layout---nav--top) + var(--_layout---nav--height) + var(--_spacing---100) + var(--_spacing---18)) var(--_spacing---56) var(--_spacing---64); flex-direction: column; justify-content: flex-start; }
+.contact-hero-form > .form-card, .contact-hero-form > .form-done { width: 100%; max-width: 38em; }
+/* The message field is 150 tall in the frame (÷ 15 px, its own size). */
+.form-input.is-area.contact-message { min-height: 10em; }
+.contact-reset { padding: 0; border: 0; background-color: transparent; font-family: inherit; cursor: pointer; }
+@media screen and (max-width: 991px) {
+  .section.is-hero.contact-hero { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .contact-hero-side { min-height: 40em; padding: calc(var(--_layout---nav--top) + var(--_layout---nav--height) + var(--_spacing---64)) var(--_layout---section--padding-h) var(--_spacing---56); }
+  .contact-hero-form { padding: var(--_layout---section--padding-v) var(--_layout---section--padding-h); }
+}
+@media screen and (max-width: 767px) {
+  .contact-hero-side { min-height: 32em; padding-bottom: var(--_spacing---40); }
+}
+
+/* ── 02 Visit us (367:3122): the styled map with the Ponta pin; the visit
+   card on the right ───────────────────────────────────────────────── */
+/* The bottom padding is the frame's 56 less the extra height of the
+   site's H3 and H5 line heights (the card runs 34 taller than Figma's), so
+   the section stays within the map at 1440. */
+.contact-map { padding-top: calc(var(--_spacing---48) + var(--_spacing---2)); padding-bottom: var(--_spacing---36); }
+.contact-map-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+/* The map is placed by its pin (41.42% across, 51.22% down the image): the
+   pin sits 145 left of the centre and 461 down at 1440, as in the frame.
+   At 1440 the map is 1690 wide (Figma's crop); wider screens get a larger
+   map so it still reaches both edges. */
+.contact-map-canvas { position: absolute; left: 50%; top: 28.8125em; width: max(105.6em, 85.35vw + 15.47em); margin-left: -9.0625em; aspect-ratio: 2456 / 1308; transform: translate(-41.42%, -51.22%); }
+.contact-map-img { display: block; width: 100%; height: auto; }
+/* The pin: a 140 glass ring, a 70 core, the 56 cream disc with the logo. */
+.contact-map-pin { position: absolute; left: 41.42%; top: 51.22%; width: 8.75em; height: 8.75em; transform: translate(-50%, -50%); }
+.contact-map-pin-ring { position: absolute; inset: 0; border-radius: var(--_radius---pill); background-color: var(--_colors---cream-tint--cream-10); -webkit-backdrop-filter: blur(27px); backdrop-filter: blur(27px); }
+.contact-map-pin-core { position: absolute; inset: 25%; border-radius: var(--_radius---pill); background-color: var(--_colors---cream-tint--cream-20); }
+.contact-map-pin-mark { position: absolute; left: 50%; top: 50%; display: flex; width: 3.5em; height: 3.5em; margin: -1.75em 0 0 -1.75em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); }
+.contact-map-pin-mark img { display: block; width: 2.53em; height: auto; margin-top: -0.1875em; }
+/* Tablet and phones only: the map fades into navy behind the stacked card. */
+.contact-map-grade { display: none; }
+.contact-map-grid { display: grid; grid-template-columns: repeat(var(--grid-n), minmax(0, 1fr)); grid-template-rows: auto; column-gap: var(--_layout---grid--gap); }
+.contact-map-card { grid-column: 7 / -1; justify-self: end; padding-top: var(--_spacing---36); padding-bottom: var(--_spacing---36); }
+.contact-card-title { margin-top: 0; margin-bottom: var(--_spacing---16); }
+/* Tablet and phones: the map is a band with the pin centred, the card
+   below it over navy. */
+@media screen and (max-width: 991px) {
+  .contact-map { padding-top: 22em; }
+  .contact-map-canvas { top: 11em; width: 70em; margin-left: 0; }
+  .contact-map-grade { display: block; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(180deg, #182e5000 16em, #182e50 30em); }
+  .contact-map-card { grid-column: 1 / -1; justify-self: start; }
+}
+@media screen and (max-width: 767px) {
+  .contact-map { padding-top: 18em; }
+  .contact-map-canvas { top: 9em; }
+  .contact-map-grade { background-image: linear-gradient(180deg, #182e5000 13em, #182e50 26em); }
+  .contact-map-card { padding: var(--_spacing---28) var(--_spacing---24); }
+}
