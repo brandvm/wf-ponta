@@ -214,7 +214,7 @@ collected from client repos into those files.
 - Symptom: `texImage2D … cross-origin data`; the shade stayed empty on staging.
 - Cause: the image is on another origin; the prototype served it from its own.
 - Fix: `img.crossOrigin = 'anonymous'` before `src` (the CDN sends access-control-allow-origin: *).
-- Status: fixed in src, not pushed yet
+- Status: fixed fb04ad0
 - Found by: claude
 
 ### 2026-12-02 · Import preparation: what broke, what worked
@@ -225,3 +225,12 @@ collected from client repos into those files.
 - Fix: keep paragraphs free of blocks; after the import set_image_asset per Image; carry data-* over; only rewrite inside tags. `insert_in_slot` with an `element_schema` seeds an empty slot (no helper component needed). `asset_tool` needs the MCP Bridge app open in the Designer.
 - Status: worked around
 - Found by: claude
+
+### 2026-12-02 · Layout in repo CSS broke the style guide wherever that CSS wasn't loaded
+- Area: css
+- Scope: template-candidate
+- Symptom: published style guide pages (before the push) and the canvas showed specimen boxes one column wide.
+- Cause: `wf:styles` sorts every child or structural selector into repo CSS, and it was ported as is. Nearly all of it was Designer-expressible: a class or combo on the child, `first-child`, hover and `::before` through the API, calc() with cqw and no variables.
+- Fix: moved into Webflow classes (Sg Th, Sg Td, Sg Spec Term, Sg Spec Text, Sg Media Img, Sg Icon Img, Is Radius, Is Link, Is Light); one rule left (the Current dot). Check every page with the repo stylesheet blocked before calling it done.
+- Status: fixed in Webflow and src
+- Found by: human
