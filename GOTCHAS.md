@@ -187,7 +187,7 @@ collected from client repos into those files.
 - Symptom: After Home was imported as raw prototype HTML, Webflow had new combo classes (`.icon-glyph.ph`, `.ph-play`, `.section.is-hero.is-dark`, `.section.is-white.home-partners`, `.button-label.is-icon-end`, …), every `<button>` was a Link, images had no asset, and the sections sat outside the main slot.
 - Cause: The importer lessons were not followed: no `<i data-wftag>` stand-ins, no image placeholders, no check of class chains against existing combos before the import. A class chain that doesn't exist as a combo is created.
 - Fix: Not done yet. Re-import Home with the lessons' steps (mcp.md: "Importing buttons and form controls", "Building a page in a slot"), then remove the stray combos. Compare the style list before and after every import.
-- Status: open
+- Status: fixed in Webflow 2026-12-02 (re-imported; the stray combos are still to clean up)
 - Found by: claude
 
 ### 2026-12-02 · Filled buttons kept the light theme's colour on dark sections
@@ -268,5 +268,23 @@ collected from client repos into those files.
 - Symptom: inputs and the consent text were semibold or bold and each field 5px taller than the prototype.
 - Cause: webflow.css styles `label` as bold with a 5px bottom margin; Field and Consent are labels.
 - Fix: font-weight inherit and margin-bottom 0 on Field and Consent.
+- Status: fixed in Webflow
+- Found by: claude
+
+### 2026-12-02 · The hero intro never moved the bridge in Webflow
+- Area: js
+- Scope: project
+- Symptom: on staging the camera stayed still and the bridge never dimmed; a still-picture comparison (reduced motion) showed 0%.
+- Cause: the intro keeps the loader's stand-in `heroBridge`; when hero-bridge.js arrived it replaced the object, so the intro kept setting the old one.
+- Fix: the chunk reuses the stand-in's state object and forwards its set(). Compare animations with motion on as well as still pictures.
+- Status: fixed in src
+- Found by: claude
+
+### 2026-12-02 · Setting unset grid gaps to 0 removed a gap the element got from another class
+- Area: designer
+- Scope: template-candidate
+- Symptom: four Home grids lost a 32px row gap.
+- Cause: they also carry S Wrapper, which sets the gap; the second class's 0 won.
+- Fix: removed the 0. Before filling an unset grid property, check every class the element has.
 - Status: fixed in Webflow
 - Found by: claude

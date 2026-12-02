@@ -111,7 +111,10 @@ export function initHeroBridge() {
     // The main bundle's loader leaves a stand-in that has collected the
     // state set before this chunk arrived (the intro starts at once).
     if (host.heroBridge && !host.heroBridge.proxy) return;
-    const state: State = { zoom: 1, alpha: 1, ...host.heroBridge?.state };
+    // The hero intro may hold the loader's stand-in: keep its state object, so
+    // what it sets later reaches this scene (set() is forwarded below).
+    const standIn = host.heroBridge;
+    const state: State = Object.assign(standIn?.state ?? ({} as State), { zoom: 1, alpha: 1, ...standIn?.state });
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -241,5 +244,6 @@ export function initHeroBridge() {
       window.addEventListener('pointermove', (e) => { mouseTo = (e.clientX / window.innerWidth - 0.5) * 2; }, { passive: true });
     }
     host.heroBridge = { state, scene, set(next) { Object.assign(state, next); render(); } };
+    if (standIn) standIn.set = host.heroBridge.set;
   });
 }
