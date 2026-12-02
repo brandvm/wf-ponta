@@ -23,7 +23,7 @@
 .about-hero-content { position: relative; z-index: 1; align-items: center; gap: var(--_spacing---32); text-align: center; }
 .about-hero-text { display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---24); }
 /* 908 px wide in the frame: three lines at 1440. */
-.about-hero-title { max-width: 11.35em; text-wrap: balance; }
+.about-hero-title { max-width: 15.13em; text-wrap: balance; }
 .about-hero-intro { max-width: 36.8em; }
 /* The arch (1200 × 545 at 1440, 372 px of it above the fold): anchored at
    its base in a full-width wrapper at the hero's foot (it bleeds over the

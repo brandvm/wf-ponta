@@ -18,7 +18,7 @@
 .home-hero-content { position: relative; z-index: 1; align-items: center; gap: var(--_spacing---32); text-align: center; }
 .home-hero-text { display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---24); }
 /* Breaks after "from" as in the design: the title is held to 7em. */
-.home-hero-title { max-width: 7em; text-wrap: balance; }
+.home-hero-title { max-width: 9.33em; text-wrap: balance; }
 /* The scene: the bridge, the cloud over it and the intro wordmark, all
    behind the text. The bridge covers the screen (cropped like a cover
    image), its deck a little below the middle, dimmed so the text reads. */
@@ -58,7 +58,7 @@ html.is-intro-logo .g-nav-w .logo { opacity: 0; }
 @media screen and (max-width: 767px) {
   .home-eras-stage, .home-bridge-stage { --stage-h: 52.75; }
   .home-hero-stage { --hero-h: 52.75; }
-  .home-hero-title { max-width: 6em; }
+  .home-hero-title { max-width: 8em; }
 }
 
 /* ── 02 Timeline (367:2102): cream; a pinned stage holds the header and the
@@ -135,7 +135,7 @@ html.is-intro-logo .g-nav-w .logo { opacity: 0; }
 .home-models-cards > .compare-card:last-of-type { grid-column: 7 / -1; }
 /* "vs": a round badge over the gap between the cards (the grid's 20 px gap
    has no room for the word between them). */
-.home-models-vs { position: absolute; left: 50%; top: 50%; z-index: 3; display: flex; width: 1.5em; height: 1.5em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); transform: translate(-50%, -50%); }
+.home-models-vs { position: absolute; left: 50%; top: 50%; z-index: 3; display: flex; width: 2em; height: 2em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); transform: translate(-50%, -50%); }
 .home-models .compare-card { min-height: 21.1875em; }
 .home-models .compare-card { position: relative; padding-top: var(--_spacing---40); }
 .home-models .compare-label { padding-bottom: calc(var(--_spacing---48) / 0.75); }
@@ -264,7 +264,7 @@ html.is-intro-logo .g-nav-w .logo { opacity: 0; }
 .home-bridge-stage { --stage-h: 50.625; font-size: clamp(0.62em, calc(100svh / var(--stage-h)), 1em); position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; flex-direction: column; justify-content: flex-start; gap: clamp(var(--_spacing---20), calc(100svh - 53.4375em), calc(var(--_spacing---100) + var(--_spacing---12) + 1px)); padding: var(--_layout---section--padding-v) var(--_layout---section--padding-h) 0; box-sizing: border-box; }
 .home-bridge-head { align-items: center; gap: var(--_spacing---30); text-align: center; }
 .home-bridge-head > .label-text { margin-bottom: calc(var(--_spacing---24) / 0.75 - var(--_spacing---30) / 0.75); }
-.home-bridge-title { max-width: 13.3em; }
+.home-bridge-title { max-width: 17.73em; }
 .home-bridge-lede { max-width: 38em; }
 /* The arc: 1140 × 330 at 1440 (the container less 30 px a side), from the
    fee coin to the partnership photo, both centred on the deck line. */
@@ -290,7 +290,7 @@ html.is-intro-logo .g-nav-w .logo { opacity: 0; }
 .home-arc-text { opacity: 0.65; }
 .home-arc .arc-step.is-on .home-arc-text { opacity: 0.65; }
 .home-bridge-close { position: relative; z-index: 1; align-items: center; padding-top: var(--_spacing---64); text-align: center; }
-.home-bridge-earned { max-width: 9.1em; }
+.home-bridge-earned { max-width: 12.13em; }
 .home-bridge-close { position: relative; z-index: 1; }
 @media screen and (max-width: 991px) {
   .home-arc .arc-step { width: 11em; }

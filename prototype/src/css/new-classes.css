@@ -279,7 +279,7 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
   .nav-menu-head { margin-bottom: 0; }
   .nav-anchor { gap: var(--_spacing---14); padding: 0; opacity: 1; }
   .nav-anchor-num { width: auto; opacity: 0.55; }
-  .nav-anchor-title { font-size: var(--_typography-scale---size--40); line-height: var(--_typography-role---line-height--h3); letter-spacing: var(--_typography-scale---letter-spacing--snug); }
+  .nav-anchor-title { font-size: var(--_typography-scale---size--30); line-height: var(--_typography-role---line-height--h3); letter-spacing: var(--_typography-scale---letter-spacing--snug); }
   .nav-menu-col.is-side { width: 100%; padding-top: var(--_spacing---30); border-top: 1px solid var(--_colors---cream-tint--cream-10); }
   .nav-menu-col.is-side .nav-menu-head { display: none; }
   .nav-menu-links { flex-direction: row; flex-wrap: wrap; gap: var(--_spacing---24); }

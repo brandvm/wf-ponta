@@ -142,7 +142,7 @@ html.is-arriving .transition__logo { opacity: 1; }
 .arc-path { fill: none; stroke: var(--_colors---cream-tint--cream-30); stroke-dasharray: 2000; stroke-dashoffset: 2000; stroke-width: 1px; }
 .arc-start, .arc-step, .arc-end { position: absolute; display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---10); text-align: center; }
 .arc-start { left: 0; top: 100%; translate: -50% -1.75em; }
-.arc-coin { display: flex; width: 3.5em; height: 3.5em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); color: var(--_colors---brand--navy); font-family: var(--_typography-scale---family--serif); font-size: 1.25em; }
+.arc-coin { display: flex; width: 3.5em; height: 3.5em; justify-content: center; align-items: center; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); color: var(--_colors---brand--navy); font-family: var(--_typography-scale---family--display); font-size: 1.25em; }
 .arc-step { width: 12em; translate: -50% -0.25em; }
 .arc-dot { width: 0.5em; height: 0.5em; border-radius: var(--_radius---pill); background-color: var(--_colors---brand--cream); box-shadow: 0 0 0 0.375em var(--_colors---cream-tint--cream-10); }
 .arc-step-text { color: var(--_colors---brand--navy-200); }
@@ -162,7 +162,7 @@ html.is-arriving .transition__logo { opacity: 1; }
 .motion-home-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--_spacing---20); }
 .motion-home-grade { position: absolute; inset: 0; background-image: linear-gradient(180deg, #182e5033 0%, #182e5080 55%, #182e50 100%); }
 .wordmark-w { position: relative; z-index: 1; overflow: hidden; padding: 0 var(--_layout---section--padding-h) var(--_spacing---40); }
-.wordmark { font-family: var(--_typography-scale---family--serif); font-size: min(17em, 19vw); line-height: 0.95; letter-spacing: -0.02em; white-space: nowrap; text-align: center; }
+.wordmark { font-family: var(--_typography-scale---family--display); font-size: min(12.75em, 14.25vw); line-height: 1.27; letter-spacing: -0.02em; white-space: nowrap; text-align: center; }
 @media screen and (max-width: 767px) { .motion-home-inner { grid-template-columns: minmax(0, 1fr); } }
 
 /* Pill Button Is Cream: the pill on navy and photos (Our home). */
