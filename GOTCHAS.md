@@ -189,3 +189,39 @@ collected from client repos into those files.
 - Fix: Not done yet. Re-import Home with the lessons' steps (mcp.md: "Importing buttons and form controls", "Building a page in a slot"), then remove the stray combos. Compare the style list before and after every import.
 - Status: open
 - Found by: claude
+
+### 2026-12-02 · Filled buttons kept the light theme's colour on dark sections
+- Area: designer
+- Scope: template-candidate
+- Symptom: A filled Pill Button on navy had a navy fill, so only its label showed.
+- Cause: `--_button---bg` (an alias of a Colors Semantic variable) was declared only on :root, so it resolved there, before a dark section changes the semantic colours.
+- Fix: a Primary mode in the Button collection, same aliases as base, set on Pill Button: the alias is then declared, and resolved, on the button. Any collection that aliases themed variables needs its base mode set on the class too.
+- Status: fixed in Webflow
+- Found by: claude
+
+### 2026-12-02 · Typing calc(var(--…)) in a Designer padding field wrote 0 on all four sides
+- Area: designer
+- Scope: template-candidate
+- Symptom: `calc(var(--_spacing---26) / 0.75)` typed in Button Label's right padding became 0px on every side, including a correct top value.
+- Cause: not confirmed; the typed variable name was not accepted.
+- Fix: values restored through the API as plain em. Read a class back after every Designer edit; insert variables with the picker.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-02 · The leaf shade failed with the texture on Webflow's CDN
+- Area: js
+- Scope: template-candidate
+- Symptom: `texImage2D … cross-origin data`; the shade stayed empty on staging.
+- Cause: the image is on another origin; the prototype served it from its own.
+- Fix: `img.crossOrigin = 'anonymous'` before `src` (the CDN sends access-control-allow-origin: *).
+- Status: fixed in src, not pushed yet
+- Found by: claude
+
+### 2026-12-02 · Import preparation: what broke, what worked
+- Area: mcp
+- Scope: template-candidate
+- Symptom: paragraphs came in split; images had no asset even with their CDN URL; image data-* attributes and some note texts were altered.
+- Cause: spans turned into divs inside `<p>` (a div closes a p); the importer never links an asset; a preparation script rewrote `<img>` without its data-* attributes, and its attribute fix also hit text.
+- Fix: keep paragraphs free of blocks; after the import set_image_asset per Image; carry data-* over; only rewrite inside tags. `insert_in_slot` with an `element_schema` seeds an empty slot (no helper component needed). `asset_tool` needs the MCP Bridge app open in the Designer.
+- Status: worked around
+- Found by: claude

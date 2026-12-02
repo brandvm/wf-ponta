@@ -185,6 +185,7 @@ export function initLeafShade(root: ParentNode = document) {
     const t0 = performance.now() - 40000 * Math.random(); // a different moment per section
 
     const img = new Image();
+    img.crossOrigin = 'anonymous'; // the texture is on Webflow's CDN; WebGL refuses it otherwise
     img.decoding = 'async';
 
     const setColours = (c: Gl) => {
