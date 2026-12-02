@@ -306,3 +306,12 @@ collected from client repos into those files.
 - Fix: none yet: a design change goes into the prototype first.
 - Status: open
 - Found by: claude
+
+### 2026-12-02 · A lazy image below a clipped section's edge never loaded
+- Area: designer
+- Scope: template-candidate
+- Symptom: the office drawing in Home › Contact was missing on staging; the pixel comparison showed no difference.
+- Cause: the Image publishes lazy and without width/height, so it had no height until loaded; it hangs from a negative bottom offset inside overflow: clip, so it never came on screen and was never requested. The comparison script set every image to eager, which hid it.
+- Fix: aspect-ratio 1 / 1 on Home Contact Drawing Img. Check images by scrolling normally, without forcing them to load.
+- Status: fixed in Webflow
+- Found by: human
