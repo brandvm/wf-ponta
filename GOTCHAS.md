@@ -342,3 +342,12 @@ collected from client repos into those files.
 - Fix: the intro jumps to its end after 8 s of real time with the page on screen (src and prototype motion/sections.ts). A scroll lock must never depend only on an animation finishing. Test with and without a GPU.
 - Status: fixed in src
 - Found by: human
+
+### 2026-12-02 · Changing a variable's base value also changed smaller screens
+- Area: mcp
+- Scope: template-candidate
+- Symptom: after H2 and H5 letter spacing got new base values, tablet and phone had them too, although those modes were meant to keep the old value and `query_variables` had listed it under each mode.
+- Cause: a mode without its own value follows the base; `query_variables` lists the inherited value under that mode, so it looks set.
+- Fix: set every mode explicitly, also the ones that don't change, then compare the published variables at all four breakpoints.
+- Status: fixed in Webflow
+- Found by: claude
