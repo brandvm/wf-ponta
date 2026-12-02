@@ -434,14 +434,27 @@ export function initHeroScene() {
     // The pause button (data-user-paused on the cloud, which the bridge
     // reads too) stops the intro as well: it jumps to its end, the logo
     // already in the nav, so nothing moves on and the page scrolls.
-    const veil = scene.querySelector<HTMLElement>('[data-cloud-veil]');
-    if (veil) new MutationObserver(() => {
-      if (veil.dataset.userPaused !== 'true' || tl.progress() === 1) return;
+    const end = () => {
+      if (tl.progress() === 1) return;
       tl.progress(1);
+      root.classList.remove('is-intro');
       if (mark) gsap.getTweensOf(mark).forEach((tw) => tw.progress(1));
       // and the hero's text, which waits for the intro, is shown at once
       gsap.getTweensOf(hero.querySelectorAll('[data-reveal-delay], [data-reveal-delay] [data-char]')).forEach((tw) => tw.progress(1));
-    }).observe(veil, { attributes: true, attributeFilter: ['data-user-paused'] });
+    };
+    const veil = scene.querySelector<HTMLElement>('[data-cloud-veil]');
+    if (veil) new MutationObserver(() => { if (veil.dataset.userPaused === 'true') end(); }).observe(veil, { attributes: true, attributeFilter: ['data-user-paused'] });
+    // The page is locked while the intro runs, and GSAP slows it down when the
+    // bridge draws slowly (lag smoothing): after 8 s of real time on screen it
+    // jumps to its end, so the page always scrolls.
+    let seen = 0, last = performance.now();
+    const guard = window.setInterval(() => {
+      const now = performance.now();
+      if (!document.hidden) seen += now - last;
+      last = now;
+      if (tl.progress() === 1) window.clearInterval(guard);
+      else if (seen > (d + 8) * 1000) { window.clearInterval(guard); end(); }
+    }, 250);
   }
   let queued = false;
   const move = () => {

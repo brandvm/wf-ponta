@@ -43,6 +43,8 @@ written approval of Home and the style guide (checked at 1440, 820, 667 and
 
 2026-12-02 (transition) — **Page transition built**: the panel (data-transition-wrap) is the last child of G | Page W; `data-transition-page` is on G | Main W, so the nav doesn't drift with the page; the arriving script (is-arriving before the first paint, released after 4 s) is an Embed in G | Components, not the site head code. Checked on staging at 1440 (and phone to Home): leave and arrive, Home's intro afterwards, back button, same-page links, reduced motion, and a blocked bundle (the page is released). The fix for #section links needs the transition.ts change in the bundle.
 
+2026-12-02 (scroll lock) — The #section transition fix is live (5767ff6). **Home's intro has a time limit**: it unlocked only when its animation ended (over 40 s without a GPU); it now ends after 8 s of real time on screen. Checked on staging pages with the local bundle swapped in, with and without a GPU, 1440 and 390, opened directly and from About. Not live until pushed.
+
 ## Ground rules for this project
 
 - Webflow writes only after the person's go-ahead in the session, one batch

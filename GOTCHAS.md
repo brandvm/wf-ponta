@@ -333,3 +333,12 @@ collected from client repos into those files.
 - Fix: the panel is in G | Page W; only the arriving script is an Embed in G | Components.
 - Status: fixed in Webflow
 - Found by: claude
+
+### 2026-12-02 · Home stayed locked while the bridge drew slowly
+- Area: js
+- Scope: template-candidate
+- Symptom: Home could not be scrolled on staging; reproduced without a GPU, where it stayed locked for over 40 s.
+- Cause: the scroll lock (`html.is-intro`) was removed only by a step in the GSAP intro timeline; GSAP's lag smoothing slows that timeline when frames are slow.
+- Fix: the intro jumps to its end after 8 s of real time with the page on screen (src and prototype motion/sections.ts). A scroll lock must never depend only on an animation finishing. Test with and without a GPU.
+- Status: fixed in src
+- Found by: human
