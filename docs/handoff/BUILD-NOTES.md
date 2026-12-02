@@ -11,7 +11,7 @@ conditional on which field, and each component's props.
 
 | Collection / component | How to edit | Notes |
 | --- | --- | --- |
-| Partners (`partners`, id `6b0f4b7551baf4515be320a3`) | CMS › Partners: Name, Position, Bio, Headshot. One item per partner; the Home › Our team list shows every published item. | Created 2026-12-01 with 4 draft placeholders (`partner-1` … `partner-4`, copy marked [TBC], no headshots). Replace with the client's partners, then publish the items. Order: decide at the Home build (curated list, or a sort field). |
+| Partners (`partners`, id `6b0f4b7551baf4515be320a3`) | CMS › Partners: Name, Position, Bio, Headshot. One item per partner; the Home › Our team list shows every published item. | Sorted by Name (A–Z) on Home since 2026-12-02: to choose the order, change the list's sort, or add a number field. Created 2026-12-01 with 4 placeholders (published on staging 2026-12-02) (`partner-1` … `partner-4`, copy marked [TBC], no headshots). Replace with the client's partners, then publish the items. Order: decide at the Home build (curated list, or a sort field). |
 | | | |
 
 ## Integrations
