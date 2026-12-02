@@ -288,3 +288,21 @@ collected from client repos into those files.
 - Fix: removed the 0. Before filling an unset grid property, check every class the element has.
 - Status: fixed in Webflow
 - Found by: claude
+
+### 2026-12-02 · A drag on the Designer canvas moves elements
+- Area: designer
+- Scope: template-candidate
+- Symptom: dragging where the canvas scrollbar should be, through browser automation, moved the hero into a paragraph on /design/components.
+- Cause: the pointer was over the page, not the scrollbar; a drag there is an edit and saves at once.
+- Fix: undone with cmd+z and read back through the API (nothing was published). Scroll the canvas with the wheel only; never drag on it.
+- Status: fixed (same session)
+- Found by: claude
+
+### 2026-12-02 · The phone menu covers only the top 144px
+- Area: css
+- Scope: project
+- Symptom: at 390 the open menu is 390 by 144, not the full screen, in the prototype and on staging.
+- Cause: not confirmed; probably `backdrop-filter` on G | Nav makes it the containing block of the fixed Nav Menu.
+- Fix: none yet: a design change goes into the prototype first.
+- Status: open
+- Found by: claude
