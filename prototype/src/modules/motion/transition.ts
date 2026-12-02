@@ -65,7 +65,9 @@ export function initPageTransition() {
       tl.fromTo(bottom, { scaleY: 1 }, { scaleY: 0, duration: 1 }, '<');
       tl.to(paths, { yPercent: -130, duration: 1.2, ease: 'expo.inOut', stagger: { amount: -0.06 } }, 'startEnter-=0.4');
       tl.set(logo, { autoAlpha: 0 });
-      if (page) tl.from(page, { y: '25dvh', duration: 1, clearProps: 'transform' }, 'startEnter');
+      // Not when opened at a #section: the browser measures it while the page
+      // is 25dvh low, and lands that much too far down.
+      if (page && !location.hash) tl.from(page, { y: '25dvh', duration: 1, clearProps: 'transform' }, 'startEnter');
     }
   }
   html.classList.remove('is-arriving');

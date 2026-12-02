@@ -41,6 +41,8 @@ written approval of Home and the style guide (checked at 1440, 820, 667 and
 
 2026-12-02 (partners) — **Home › Our team is a CMS list** of Partners (source Partners, sorted by Name ascending; the card's name, position, bio and the bio's id / the button's aria-controls are bound). The four [TBC] placeholders are published on staging with the person's OK. "Publish this Collection Template page" is off, so partners have no pages of their own. Checked on staging: card positions match the prototype at 1440, 820, 390; all four bios open; no duplicate ids. Not done: the Headshot field isn't on the card (the prototype's card has no photo element); C | Partner Card isn't a component (a component can't hold the bindings through the API). New classes: Home Partners List, List Empty.
 
+2026-12-02 (transition) — **Page transition built**: the panel (data-transition-wrap) is the last child of G | Page W; `data-transition-page` is on G | Main W, so the nav doesn't drift with the page; the arriving script (is-arriving before the first paint, released after 4 s) is an Embed in G | Components, not the site head code. Checked on staging at 1440 (and phone to Home): leave and arrive, Home's intro afterwards, back button, same-page links, reduced motion, and a blocked bundle (the page is released). The fix for #section links needs the transition.ts change in the bundle.
+
 ## Ground rules for this project
 
 - Webflow writes only after the person's go-ahead in the session, one batch

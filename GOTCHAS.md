@@ -315,3 +315,21 @@ collected from client repos into those files.
 - Fix: aspect-ratio 1 / 1 on Home Contact Drawing Img. Check images by scrolling normally, without forcing them to load.
 - Status: fixed in Webflow
 - Found by: human
+
+### 2026-12-02 · A page opened at a #section landed 225px off under the page transition
+- Area: js
+- Scope: project
+- Symptom: from About's menu to Home › Our team, the section's top was at -225 instead of 0.
+- Cause: the enter animation starts the page 25dvh low; the browser jumps to the section while it is there, then the page rises.
+- Fix: no page drift when the URL has a hash (src and prototype transition.ts).
+- Status: fixed in src
+- Found by: claude
+
+### 2026-12-02 · G | Components can't hold anything visible
+- Area: designer
+- Scope: template-candidate
+- Symptom: the page transition was planned inside G | Components.
+- Cause: the class is a hidden box (0 by 0, opacity 0, overflow hidden).
+- Fix: the panel is in G | Page W; only the arriving script is an Embed in G | Components.
+- Status: fixed in Webflow
+- Found by: claude
