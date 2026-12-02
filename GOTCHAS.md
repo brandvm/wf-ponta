@@ -180,3 +180,12 @@ collected from client repos into those files.
 - Fix: copy the file to `src/assets/` and give esbuild a `file` loader for it (build.mjs), so it ships next to the bundle; or use the Webflow asset URL.
 - Status: fixed (same session)
 - Found by: claude
+
+### 2026-12-01 · A rushed WHTML import left stray combo classes and the wrong tags
+- Area: mcp
+- Scope: project
+- Symptom: After Home was imported as raw prototype HTML, Webflow had new combo classes (`.icon-glyph.ph`, `.ph-play`, `.section.is-hero.is-dark`, `.section.is-white.home-partners`, `.button-label.is-icon-end`, …), every `<button>` was a Link, images had no asset, and the sections sat outside the main slot.
+- Cause: The importer lessons were not followed: no `<i data-wftag>` stand-ins, no image placeholders, no check of class chains against existing combos before the import. A class chain that doesn't exist as a combo is created.
+- Fix: Not done yet. Re-import Home with the lessons' steps (mcp.md: "Importing buttons and form controls", "Building a page in a slot"), then remove the stray combos. Compare the style list before and after every import.
+- Status: open
+- Found by: claude

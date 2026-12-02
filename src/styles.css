@@ -1175,6 +1175,59 @@ html.is-loading [data-reveal="grow"] { clip-path: ellipse(10% 20% at 50% 100%); 
 /* repo-css: js-state */
 .expertise-grid.is-on-grid .expertise-fill { left: 0; right: 0; }
 
+/* Motion classes (batch 2026-12-01): the properties of Designer classes
+   that the Designer has no control for (individual transforms, SVG paint,
+   clip-path, will-change). The rest of each class is a Webflow class.
+   repo-css: designer-cant — rotate/scale/translate, fill/stroke, clip-path,
+   will-change. */
+.motion-media, .marquee-track { will-change: transform; }
+.expertise-fill { clip-path: circle(0px at 50% 100%); }
+.arc-path { fill: none; stroke: var(--_colors---cream-tint--cream-30); stroke-dasharray: 2000; stroke-dashoffset: 2000; stroke-width: 1px; }
+.arc-dot { scale: 0; }
+.arc-photo { scale: 0.6; }
+.nav-menu-icon.is-close { rotate: -90deg; scale: 0.6; }
+@media screen and (max-width: 767px) {
+  .nav-menu { translate: 0 0; }
+}
+
+/* The tilt card's glare follows the pointer: --glare-x / --glare-y are set
+   by the tilt module.
+   repo-css: js-state — custom properties written by initTilt. */
+.tilt-glare { background-image: radial-gradient(60% 70% at var(--glare-x, 50%) var(--glare-y, 50%), #ffffff59 0%, #ffffff14 45%, #ffffff00 70%), linear-gradient(115deg, #ffffff00 35%, #ffffff12 50%, #ffffff00 65%); }
+
+/* Style guide › Foundations (prototype sg-ponta.css): only what the
+   Designer can't hold. The rest of each Sg class is a Webflow class.
+   repo-css: designer-cant — child and structural selectors, ::before,
+   :has(), container units, table cell styles. */
+@media screen and (min-width: 768px) {
+  .sg-content { --sg-col: calc((100cqw - 8 * var(--_layout---grid--gap)) / 9); }
+  .sg-panel { padding-right: calc(var(--sg-col) + var(--_layout---grid--gap)); padding-left: calc(var(--sg-col) + var(--_layout---grid--gap)); }
+}
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .sg-content { --sg-col: calc((100cqw - 7 * var(--_layout---grid--gap)) / 8); }
+}
+.sg-rows > .sg-row > .sg-meta { grid-column: 1 / span 3; }
+.sg-rows > .sg-row > :not(.sg-meta) { grid-column: 4 / -1; }
+.sg-rows > .sg-row:first-child, .sg-rows > .sg-type:first-child { border-top: 0; padding-top: 0; }
+.sg-type > .sg-type-meta { grid-column: 1 / span 2; }
+.sg-type > .sg-type-sample { grid-column: 3 / -1; }
+.sg-type-meta strong { font-weight: var(--_typography-scale---weight--semibold); }
+.sg-index-link::before { content: ""; width: 0.375em; height: 0.375em; flex: none; border-radius: var(--_radius---pill); background-color: currentColor; box-shadow: 0 0 0 0.1875em transparent; transition: box-shadow 300ms cubic-bezier(0.64, 0.05, 0, 1); }
+.sg-index-link.w--current::before { box-shadow: 0 0 0 0.1875em var(--_colors---brand--cream), 0 0 0 0.25em currentColor; }
+a.sg-card:hover { transform: translateY(calc(var(--_spacing---4) * -1)); box-shadow: 0 1.5em 3em #182e5014; }
+.sg-card.is-navy .sg-card-text { color: var(--_colors---brand--navy-200); }
+.sg-table th { padding: calc(var(--_spacing---12) / 0.75) calc(var(--_spacing---16) / 0.75) calc(var(--_spacing---12) / 0.75) 0; border-bottom: 1px solid var(--_colors---navy-tint--navy-20); color: var(--_colors-semantic---text--muted); font-size: var(--_typography-role---size--label); font-weight: var(--_typography-scale---weight--medium); line-height: var(--_typography-role---line-height--label); letter-spacing: var(--_typography-role---letter-spacing--label); text-align: left; text-transform: uppercase; white-space: nowrap; }
+.sg-table td { padding: calc(var(--_spacing---14) / 0.875) calc(var(--_spacing---16) / 0.875) calc(var(--_spacing---14) / 0.875) 0; border-bottom: 1px solid var(--_colors-semantic---border--subtle); vertical-align: top; }
+.sg-table td:first-child { font-weight: var(--_typography-scale---weight--semibold); white-space: nowrap; }
+.sg-panel:has(> .sg-radius) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--_spacing---24) var(--_layout---grid--gap); }
+@media screen and (max-width: 991px) {
+  .sg-panel:has(> .sg-radius) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 767px) {
+  .sg-rows > .sg-row > *, .sg-rows > .sg-row > :not(.sg-meta), .sg-rows > .sg-row > .sg-meta, .sg-rows > .sg-type > * { grid-column: 1 / -1; }
+  .sg-panel:has(> .sg-radius) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ============================================================
    06. UTILITIES
    ============================================================ */
