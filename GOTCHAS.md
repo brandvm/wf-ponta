@@ -234,3 +234,21 @@ collected from client repos into those files.
 - Fix: moved into Webflow classes (Sg Th, Sg Td, Sg Spec Term, Sg Spec Text, Sg Media Img, Sg Icon Img, Is Radius, Is Link, Is Light); one rule left (the Current dot). Check every page with the repo stylesheet blocked before calling it done.
 - Status: fixed in Webflow and src
 - Found by: human
+
+### 2026-12-02 · The Designer canvas breaks grids that staging shows correctly
+- Area: designer
+- Scope: template-candidate
+- Symptom: style guide columns collapsed to one and buttons showed both layers with empty space, on the canvas only.
+- Cause: the canvas reads `repeat(12, …)` as one column; a grid class without columns or rows gets Webflow's default (2 columns, 2 rows, 16px gaps).
+- Fix: every grid and inline-grid class sets columns and rows as full track lists (never `repeat()`) and both gaps. After a class batch, query styles with `display: grid` and check all four, then look at the canvas.
+- Status: fixed in Webflow
+- Found by: human
+
+### 2026-12-02 · The Motion page's full-width demos were 0px wide
+- Area: designer
+- Scope: project
+- Symptom: six `.sg-bleed` demos on /design/motion were not visible on staging; the width checks passed (nothing overflowed).
+- Cause: a prototype-only script (sg-bleed) sets their width.
+- Fix: width 100% on Sg Bleed in Webflow; they fill the content column instead of the screen. Check for zero-width blocks, not only overflow.
+- Status: fixed in Webflow
+- Found by: claude
