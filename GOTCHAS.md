@@ -302,9 +302,9 @@ collected from client repos into those files.
 - Area: css
 - Scope: project
 - Symptom: at 390 the open menu is 390 by 144, not the full screen, in the prototype and on staging.
-- Cause: not confirmed; probably `backdrop-filter` on G | Nav makes it the containing block of the fixed Nav Menu.
-- Fix: none yet: a design change goes into the prototype first.
-- Status: open
+- Cause: `backdrop-filter` on G | Nav makes it the containing block of the fixed Nav Menu (with it off the menu is 844px tall).
+- Fix: at Mobile Landscape the blur is on G | Nav's ::before (z-index -1) and off the bar; Sg Nav Stage Is Open has a transform so the Components sample stays in its box. Prototype, Webflow and src/styles.css (-webkit-).
+- Status: fixed in Webflow, prototype and src
 - Found by: claude
 
 ### 2026-12-02 · A lazy image below a clipped section's edge never loaded

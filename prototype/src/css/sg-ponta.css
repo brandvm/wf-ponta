@@ -184,7 +184,8 @@ a.sg-card:hover { transform: translateY(calc(var(--_spacing---4) * -1)); box-sha
 /* Nav specimens (components page): the pill over a photo, the panel open. */
 .sg-nav-stage { position: absolute; left: 0; right: 0; top: var(--_layout---nav--top); z-index: 2; display: flex; justify-content: center; padding: 0 var(--_spacing---16); }
 .sg-nav-stage .g-nav-w, .sg-nav-stage .g-nav { position: relative; }
-.sg-nav-stage.is-open { position: relative; top: 0; padding: var(--_spacing---28) var(--_spacing---16) 24em; }
+/* transform: the sample's fixed phone menu fills this stage, not the screen. */
+.sg-nav-stage.is-open { transform: translate(0, 0); position: relative; top: 0; padding: var(--_spacing---28) var(--_spacing---16) 24em; }
 .sg-nav-photo { background-image: linear-gradient(var(--_colors---navy-tint--navy-45), var(--_colors---navy-tint--navy-45)), url("/images/photos/hero-bridge.webp"); background-position: center 70%; background-size: cover; }
 
 /* Wrapping: balanced titles, no orphans in copy, labels that never break. */

@@ -603,7 +603,8 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
 
 /* repo-css: designer-cant */
 @media screen and (max-width: 767px) {
-  .g-nav { -webkit-backdrop-filter: blur(12px); }
+  .g-nav { -webkit-backdrop-filter: none; }
+  .g-nav::before { -webkit-backdrop-filter: blur(12px); }
   .nav-menu-col.is-side .nav-menu-head { display: none; }
 }
 

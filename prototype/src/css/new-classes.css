@@ -267,7 +267,10 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
 .g-nav-w.is-open .nav-backdrop { display: block; }
 
 @media screen and (max-width: 767px) {
-  .g-nav { width: 100%; padding: 0 var(--_spacing---14) 0 var(--_spacing---10); border-radius: 0; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .g-nav { width: 100%; padding: 0 var(--_spacing---14) 0 var(--_spacing---10); border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* The bar's blur sits on a layer behind it: a blur on the bar itself makes
+     the bar the box the fixed menu fills, so the menu was 144px tall. */
+  .g-nav::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
   .nav-desktop-only { display: none; }
   .nav-mobile-only { display: flex; }
   .nav-logo { width: 4.5625em; }
