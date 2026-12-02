@@ -249,6 +249,24 @@ collected from client repos into those files.
 - Scope: project
 - Symptom: six `.sg-bleed` demos on /design/motion were not visible on staging; the width checks passed (nothing overflowed).
 - Cause: a prototype-only script (sg-bleed) sets their width.
-- Fix: width 100% on Sg Bleed in Webflow; they fill the content column instead of the screen. Check for zero-width blocks, not only overflow.
+- Fix: Sg Bleed is 100vw wide with a calc margin-left (per breakpoint) in Webflow. Check for zero-width blocks, not only overflow.
+- Status: fixed in Webflow
+- Found by: claude
+
+### 2026-12-02 · The pixel comparison counted the prototype's grid overlay
+- Area: ci
+- Scope: template-candidate
+- Symptom: the first per-section pixel comparison showed differences in sections that match.
+- Cause: the prototype's layout grid (`[data-grid-overlay]`) is on by default and was in the screenshots.
+- Fix: hide it, the fixed bars and the Webflow badge first; compare section by section (one height difference shifts everything below); check the method by comparing the prototype with itself (0%).
+- Status: fixed (same session)
+- Found by: claude
+
+### 2026-12-02 · Webflow's label default made form fields bold
+- Area: designer
+- Scope: template-candidate
+- Symptom: inputs and the consent text were semibold or bold and each field 5px taller than the prototype.
+- Cause: webflow.css styles `label` as bold with a 5px bottom margin; Field and Consent are labels.
+- Fix: font-weight inherit and margin-bottom 0 on Field and Consent.
 - Status: fixed in Webflow
 - Found by: claude

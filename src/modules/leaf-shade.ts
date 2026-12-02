@@ -10,11 +10,11 @@
 //   data-shade-soft="1"     edge softness, in texture pixels × 2.5
 //   data-shade-sticky       on a tall (pinned) section: the canvas is a
 //                           screen tall and stays on screen (CSS sticky)
-// Colours come from the element's CSS custom properties, so a combo class
-// sets them in the Designer:
-//   --shade-light  where light falls between the leaves
-//   --shade-ink    the leaves' shadow
-//   --shade-amount how dark the shadow gets (0–1)
+// Colours come from the Shade variable collection in Webflow (base = light,
+// mode Dark on S Shade Is Dark):
+//   Light   where light falls between the leaves
+//   Ink     the leaves' shadow
+//   Amount  how dark the shadow gets (0–1)
 //
 // The texture: white = light, grey = shadow. The shader
 //   1. covers the canvas with it (like background-size: cover), with a
@@ -189,9 +189,9 @@ export function initLeafShade(root: ParentNode = document) {
     img.decoding = 'async';
 
     const setColours = (c: Gl) => {
-      c.gl.uniform3fv(c.u('uLight'), colour(host, '--shade-light', [0.17, 0.26, 0.35]));
-      c.gl.uniform3fv(c.u('uInk'), colour(host, '--shade-ink', [0.09, 0.18, 0.31]));
-      c.gl.uniform1f(c.u('uAmount'), Number(getComputedStyle(host).getPropertyValue('--shade-amount')) || 1);
+      c.gl.uniform3fv(c.u('uLight'), colour(host, '--_shade---light', [0.17, 0.26, 0.35]));
+      c.gl.uniform3fv(c.u('uInk'), colour(host, '--_shade---ink', [0.09, 0.18, 0.31]));
+      c.gl.uniform1f(c.u('uAmount'), Number(getComputedStyle(host).getPropertyValue('--_shade---amount')) || 1);
     };
     const resize = (c: Gl) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
