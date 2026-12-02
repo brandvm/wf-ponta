@@ -43,6 +43,8 @@
 // motion the still frame is copied to a plain 2D canvas and the context
 // given back at once (the prototype canvas's Full page view runs pages so).
 
+import { hasGpu } from './gpu';
+
 const VERT = `
 attribute vec2 aPos;
 varying vec2 vUv;
@@ -163,7 +165,8 @@ type Gl = {
 };
 
 export function initLeafShade(root: ParentNode = document) {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // No graphics chip: one still frame, drawn small (soft shadows hide it).
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasGpu();
   root.querySelectorAll<HTMLElement>('[data-leaf-shade]').forEach((host) => {
     const speed = Number(host.dataset.shadeSpeed ?? 1);
     const soft = Number(host.dataset.shadeSoft ?? 1) * 2.5;
@@ -194,7 +197,7 @@ export function initLeafShade(root: ParentNode = document) {
       c.gl.uniform1f(c.u('uAmount'), Number(getComputedStyle(host).getPropertyValue('--_shade---amount')) || 1);
     };
     const resize = (c: Gl) => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = hasGpu() ? Math.min(window.devicePixelRatio || 1, 2) : 0.35;
       // Full width at the photo's own proportions, never taller than the
       // section: a tall section gets the leaves at their natural size along
       // its top (data-shade-fit: the foot fades out) instead of a blown-up
@@ -295,7 +298,13 @@ export function initLeafShade(root: ParentNode = document) {
     const start = () => { if (cur && !raf && !reduced) raf = requestAnimationFrame(loop); };
 
     img.onload = () => { loaded = true; if (near) mount(); };
-    img.src = host.dataset.leafShade || '/images/textures/leaf-shade-hd.webp';
+    // The texture is large: asked for once the page has loaded, and only
+    // when the shade is near.
+    const load = () => {
+      if (img.src) return;
+      const get = () => { img.src = host.dataset.leafShade || '/images/textures/leaf-shade-hd.webp'; };
+      if (document.readyState === 'complete') get(); else window.addEventListener('load', get, { once: true });
+    };
 
     // Resizing can cross a breakpoint where the class sets other colours;
     // a still frame is drawn again.
@@ -308,7 +317,7 @@ export function initLeafShade(root: ParentNode = document) {
     // give it back. Visible: animate.
     new IntersectionObserver(([e]) => {
       near = e.isIntersecting;
-      if (near) mount();
+      if (near) { load(); mount(); }
       else if (!reduced) unmount();
     }, { rootMargin: '50% 0px' }).observe(host);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(host);

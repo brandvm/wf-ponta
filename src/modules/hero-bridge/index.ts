@@ -68,6 +68,7 @@ uniform sampler2D tDiffuse;
 uniform float uTime;
 uniform float uAlpha;
 uniform vec3 uInk;
+uniform float uShore;
 varying vec4 vUv;
 varying vec3 vWorld;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -102,6 +103,9 @@ void main() {
   float gband = 1.0 - smoothstep(0.0, 0.35, abs(fract(grow) - 0.5));
   float glen = smoothstep(0.62, 0.9, noise(vec2(vWorld.x * (0.02 - 0.012 * near) + uTime * 0.04, floor(grow) * 2.3)));
   col += uInk * gband * glen * (0.04 + 0.1 * near) * uAlpha;
+  // The water ends at the far shore: past it (above the water line, behind the
+  // hills) is sky, the plain background.
+  col = mix(col, color, smoothstep(uShore - 12.0, uShore, -z));
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
@@ -180,7 +184,7 @@ export function initHeroBridge() {
     // Water: a real mirror at y = 0.
     const waterShader = {
       name: 'PontaWater',
-      uniforms: { color: { value: navy }, tDiffuse: { value: null }, textureMatrix: { value: null }, uTime: { value: 0 }, uAlpha: { value: 1 }, uInk: { value: ink } },
+      uniforms: { color: { value: navy }, tDiffuse: { value: null }, textureMatrix: { value: null }, uTime: { value: 0 }, uAlpha: { value: 1 }, uInk: { value: ink }, uShore: { value: DEPTH.hills * D } },
       vertexShader: WATER_VERT, fragmentShader: WATER_FRAG,
     };
     const water = new Reflector(new THREE.PlaneGeometry(20000, 20000), {
@@ -237,6 +241,14 @@ export function initHeroBridge() {
     };
     const start = () => { if (!raf && !reduced) { last = performance.now(); raf = requestAnimationFrame(loop); } };
     layout(); render();
+    // The still picture (the scene's first frame) shows until now: fade over it.
+    const poster = host.querySelector<HTMLElement>('[data-hero-poster]');
+    if (poster) {
+      const c = renderer.domElement;
+      c.style.opacity = '0';
+      requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transition = 'opacity 0.5s linear'; c.style.opacity = '1'; }));
+      window.setTimeout(() => { poster.style.visibility = 'hidden'; }, 900);
+    }
     new ResizeObserver(() => { layout(); render(); }).observe(host);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(host);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) start(); });

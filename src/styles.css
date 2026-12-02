@@ -715,6 +715,12 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
 /* repo-css: designer-cant */
 .home-hero-bridge canvas { display: block; width: 100%; height: 100%; }
 
+/* Until the script runs, what the intro will bring in stays out, so the first
+   paint never shows the title and nav and then takes them away.
+   repo-css: js-state */
+html.is-loading:has([data-hero-scene]) .g-nav-w,
+html.is-loading .home-hero [data-reveal] { opacity: 0; }
+
 /* repo-css: designer-cant */
 .home-hero-clouds canvas { display: block; width: 100%; height: 100%; }
 

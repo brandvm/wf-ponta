@@ -23,6 +23,8 @@
 // WebGL nothing is drawn and what is behind shows.
 import { gsap, ease, reducedMotion } from './motion/core';
 
+import { hasGpu } from './gpu';
+
 const VERT = `
 attribute vec2 aPos;
 varying vec2 vUv;
@@ -107,7 +109,7 @@ function shader(gl: WebGLRenderingContext, type: number, src: string) {
 
 export function initCloudVeil(root: ParentNode = document) {
   root.querySelectorAll<HTMLElement>('[data-cloud-veil]').forEach((host) => {
-    if (host.querySelector('canvas')) return;
+    if (host.querySelector('canvas') || !hasGpu()) return;
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, alpha: true, powerPreference: 'low-power' });

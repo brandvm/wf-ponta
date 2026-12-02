@@ -351,3 +351,39 @@ collected from client repos into those files.
 - Fix: set every mode explicitly, also the ones that don't change, then compare the published variables at all four breakpoints.
 - Status: fixed in Webflow
 - Found by: claude
+
+### 2026-12-02 · The hero's 3D scene ruined the PageSpeed score
+- Area: perf
+- Scope: template-candidate
+- Symptom: without a graphics chip, Home scored 36–55 on phone (TBT 160 s); with one it looked fine.
+- Cause: the browser drew three.js on the processor. Chrome ignores `failIfMajorPerformanceCaveat` with its software renderer (SwiftShader).
+- Fix: `src/modules/gpu.ts` reads the renderer's name too; without a chip Home keeps a still picture and plays the intro on it, and the leaf shade draws one small still frame. Run Lighthouse with `--disable-gpu` as well as without.
+- Status: fixed in src
+- Found by: human
+
+### 2026-12-02 · Chrome does not count a full-screen picture as LCP
+- Area: perf
+- Scope: template-candidate
+- Symptom: the hero's still picture painted first, but LCP waited for the headline (after the bundle).
+- Cause: an image covering the whole viewport is treated as a background.
+- Fix: the picture ends 2px above the hero's bottom edge.
+- Status: fixed in Webflow
+- Found by: claude
+
+### 2026-12-02 · Home showed its title and nav, hid them, then the bridge popped in
+- Area: js
+- Scope: project
+- Symptom: a flicker on load.
+- Cause: the intro hid the hero's text and nav only once the bundle ran, the 3D scene arrived at full strength, and its blue differs from the section's navy.
+- Fix: both stay hidden while html.is-loading (styles.css), the still picture (an Embed in Home Hero Bridge) shows from the first paint, the 3D fades in over it, Home Hero Scene has the drawing's blue. The pictures are the scene's first frame: export them again if the scene changes.
+- Status: fixed in src and Webflow
+- Found by: human
+
+### 2026-12-02 · Water ripples in the hero's sky
+- Area: js
+- Scope: project
+- Symptom: ripples above the hills.
+- Cause: the water plane ran on past the far shore to the horizon, behind the hills.
+- Fix: the shader ends the water at the far shore (src and prototype hero-bridge/index.ts).
+- Status: fixed in src
+- Found by: human
