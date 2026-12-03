@@ -4,43 +4,50 @@
    Every size comes from a variable or from the 12-column grid (Layout/Grid
    Gap). Rules the Designer can't hold carry their repo-css tag. */
 
-/* ── 01 Hero (367:2048, reworked from the client's reference): navy, a
-   line bridge behind drifting cloud, the text centred over it ─────────── */
+/* ── 01 Hero (the designer's "Ponta Intro", 2026-12-03): navy with the leaf
+   shade, the text at the top, the photo in an arch cut by the bottom edge ── */
 /* .section.is-hero sets a top padding and min-height (two classes): this
    combo matches it so the stage carries the spacing. */
 .section.is-hero.home-hero { min-height: 0; padding: 0; justify-content: flex-start; }
-/* Any screen shape: the stage is exactly one screen, and its type and
-   spacing scale with the screen's height below 16:9 (see "Pinned stages"
-   below), never under 70%. The text sits in the lower half, as in the
-   concept: the label just under the bridge's deck, the button one section
-   padding above the bottom. */
-.home-hero-stage { --hero-h: 50.625; position: relative; display: flex; height: 100vh; height: 100svh; font-size: clamp(0.7em, calc(100svh / var(--hero-h)), 1em); box-sizing: border-box; padding: calc(var(--_layout---nav--height) + var(--_layout---section--padding-v)) var(--_layout---section--padding-h) var(--_layout---section--padding-v); flex-direction: column; justify-content: flex-end; overflow: clip; }
+/* One screen tall; type and spacing scale with the screen's height (see
+   "Pinned stages" below), never under 70%. */
+/* The track: the stage sticks while the arch opens over the screen. */
+.home-hero-track { position: relative; height: 200vh; height: 200svh; }
+.home-hero-stage { --hero-h: 50.625; position: sticky; top: 0; overflow: clip; display: flex; height: 100vh; height: 100svh; font-size: clamp(0.7em, calc(100svh / var(--hero-h)), 1em); box-sizing: border-box; padding: 9.5em var(--_layout---section--padding-h) 0; flex-direction: column; justify-content: flex-start; align-items: center; }
 .home-hero-content { position: relative; z-index: 1; align-items: center; gap: var(--_spacing---32); text-align: center; }
 .home-hero-text { display: flex; flex-direction: column; align-items: center; gap: var(--_spacing---24); }
-/* Breaks after "from" as in the design: the title is held to 7em. */
+/* Breaks after "from" as in the design. */
 .home-hero-title { max-width: 9.33em; text-wrap: balance; }
-/* The scene: the bridge, the cloud over it and the intro wordmark, all
-   behind the text. The bridge covers the screen (cropped like a cover
-   image), its deck a little below the middle, dimmed so the text reads. */
-.home-hero-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-/* The bridge: a three.js scene (hero-bridge module): the bridge in 3D over
-   its water; the camera and fades are set by the intro. */
-.home-hero-bridge { --bridge-ink: #D9E1EA; position: absolute; inset: 0; }
-.home-hero-bridge canvas { display: block; width: 100%; height: 100%; }
-/* The cloud's colours: its body close to the navy, its lit tops cream. */
-.home-hero-clouds { --cloud-dark: var(--_colors---brand--navy-600); --cloud-light: var(--_colors---brand--cream); position: absolute; inset: 0; }
-.home-hero-clouds canvas { display: block; width: 100%; height: 100%; }
-/* The PONTA wordmark the intro shows on the bridge's deck, then lifts away. */
-.home-hero-wordmark { position: absolute; left: 50%; top: calc(50% - 9.0517em); width: 35em; margin-left: -17.5em; opacity: 0; transform-origin: 50% 50%; }
-@media screen and (max-width: 767px) { .home-hero-wordmark { top: calc(50% - 5.1724em); width: 20em; margin-left: -10em; } }
-/* The intro (a preloader): the page holds still and the nav waits.
-   repo-css: js-state — is-intro is set by the hero-scene module. */
-html.is-intro { overflow: hidden; }
-html.is-intro .g-nav-w { opacity: 0; pointer-events: none; }
-/* While the intro's lockup flies into the nav, the nav's own logo waits. */
-html.is-intro-logo .g-nav-w .logo { opacity: 0; }
-.g-nav-w { transition: opacity 0.9s cubic-bezier(0.64, 0.05, 0, 1); }
-.home-hero-wordmark img { display: block; width: 100%; height: auto; }
+/* The arch: 1306 × 606 with its dotted outline, the photo 1200 × 545 inside;
+   a third of it under the bottom edge. Its width follows the space left
+   under the text (30em). */
+.home-hero-arch-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.home-hero-arch-w { position: absolute; left: 50%; bottom: 0; width: max(22em, min(90.7vw, 81.625em, (100svh - 30em) * 3.19)); aspect-ratio: 1306 / 606; transform: translate(-50%, 32.5%); }
+.home-hero-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* repo-css: designer-cant — the arch's shape is a mask. */
+.home-hero-arch { position: absolute; left: 4.06%; top: 6.1%; width: 91.88%; height: 89.94%; overflow: hidden; background-color: var(--_colors---brand--navy-600); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 545' preserveAspectRatio='none'%3E%3Cpath d='M0 545C0 335 160 0 600 0C1040 0 1200 335 1200 545Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 545' preserveAspectRatio='none'%3E%3Cpath d='M0 545C0 335 160 0 600 0C1040 0 1200 335 1200 545Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.home-hero-arch-media { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0%; transform: scale(1.03); transform-origin: 50% 40%; }
+.home-hero-arch-shade { position: absolute; inset: 0; background-image: linear-gradient(180deg, #182e5000, #182e501a 55%, #182e50bf); }
+/* Large portrait tablets: the tablet's bigger arch.
+   repo-css: designer-cant — orientation query. */
+@media screen and (min-width: 992px) and (orientation: portrait) {
+  .home-hero-arch-w { width: max(22em, min(130vw, (100svh - 30em) * 2.2)); transform: translate(-50%, 8%); }
+}
+/* Reduced motion: nothing opens, so nothing is pinned.
+   repo-css: designer-cant — media query. */
+@media (prefers-reduced-motion: reduce) { .home-hero-track { height: auto; } }
+/* The intro layer: only while html.is-hero-intro is on. */
+.home-intro { position: fixed; inset: 0; z-index: 1000; display: none; overflow: hidden; pointer-events: none; }
+.home-intro-stage { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 0 0; }
+/* Cloud white before (and without) WebGL. */
+.home-intro-clouds { position: absolute; inset: 0; width: 100%; height: 100%; background-image: radial-gradient(120% 90% at 50% 45%, #fdfcf8, #c9d1de); }
+/* repo-css: js-state — is-hero-intro (head script), is-hero-intro-nav and is-hero-intro-logo
+   (hero-intro module): the page holds still, the nav and its logo wait. */
+html.is-hero-intro { overflow: hidden; }
+html.is-hero-intro .home-intro, html.is-hero-intro-logo .home-intro { display: block; }
+html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w { opacity: 0; pointer-events: none; }
+html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w .logo, html.is-hero-intro-logo .g-nav-w .logo { opacity: 0; }
+html.is-loading .home-hero-content, html.is-loading .home-hero-arch-w { visibility: hidden; }
 /* The pause / play control for the hero's motion, bottom right. */
 .home-hero-video-toggle { position: absolute; right: var(--_layout---section--padding-h); bottom: var(--_spacing---24); z-index: 2; }
 /* Pinned stages (hero, eras, the model) are exactly one screen. On desktop
@@ -53,12 +60,15 @@ html.is-intro-logo .g-nav-w .logo { opacity: 0; }
    phone on its side: see the end of this file. */
 @media screen and (max-width: 991px) {
   .home-hero-stage { --hero-h: 56.25; }
+  .home-hero-arch-w { width: max(22em, min(130vw, (100svh - 30em) * 2.2)); transform: translate(-50%, 20%); }
   .home-eras-stage, .home-bridge-stage { --stage-h: 56.25; }
 }
 @media screen and (max-width: 767px) {
   .home-eras-stage, .home-bridge-stage { --stage-h: 52.75; }
   .home-hero-stage { --hero-h: 52.75; }
   .home-hero-title { max-width: 8em; }
+  .home-hero-stage { padding-top: 8em; }
+  .home-hero-arch-w { width: max(22em, min(170vw, (100svh - 29em) * 2.2)); transform: translate(-50%, 8%); }
 }
 
 /* ── 02 Timeline (367:2102): cream; a pinned stage holds the header and the
@@ -325,4 +335,7 @@ html.is-intro-logo .g-nav-w .logo { opacity: 0; }
   .home-eras-track, .home-bridge-track { height: auto; }
   .home-eras-stage, .home-bridge-stage { position: relative; height: auto; min-height: 100svh; font-size: 1em; }
   .home-eras-grid { flex: none; height: 34em; max-height: none; }
+  .home-hero-track { height: auto; }
+  .home-hero-stage { position: relative; height: auto; min-height: 44em; }
+  .home-hero-arch-w { width: 30em; transform: translate(-50%, 12%); }
 }

@@ -12,6 +12,11 @@
 <!-- Page shell (conventions.md §1). G | Components sits directly under
      body in Webflow; the prototype has nothing to put in it. G | Page W is
      one component in Webflow; main#main is its slot. -->
+<!-- Before the first paint (first Embed in G | Components in Webflow): the
+     intro plays once per visit, not at a #section or with reduced motion
+     (?intro plays it again). Released after 6 s if the script never runs. -->
+<script>(function(h){try{var q=/[?&]intro\b/.test(location.search);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(q||(!sessionStorage.getItem('ponta-intro')&&(!location.hash||location.hash==='#top'))))h.classList.add('is-hero-intro')}catch(e){}setTimeout(function(){if(!h.hasAttribute('data-intro-run'))h.classList.remove('is-hero-intro')},6000)})(document.documentElement)</script>
+<!-- @include partials/home-intro.html -->
 <div class="g-page-w">
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -21,31 +26,41 @@
   <div class="g-main-w">
     <main class="g-main" id="main">
 
-      <!-- 01 Hero (Figma 367:2048, reworked from the client's reference,
-           Assets/reference/hero-reference-2026-11-27.mp4): the Ponta bridge
-           drawing (ponta-bridge.svg, with its rippling water) on navy,
-           cloud drifting left to right in front. It opens the page
-           like a preloader, timed 1:1 with the video: mist clears off the
-           bridge, the PONTA lockup fades in over it, the camera pushes in
-           as the bridge dims, then the lockup goes to the nav and the
-           title, intro and button arrive with the bridge faint and close
-           behind. Motion can be paused (round button, bottom right). -->
+      <!-- 01 Hero (the designer's "Ponta Intro" artifact, 2026-12-03; replaces
+           the three.js bridge): navy with the leaf shade, the text at the top,
+           the bridge photo in an arch rising from the bottom edge with a
+           dotted outline. The intro (partials/home-intro.html) plays once per
+           visit. Motion can be paused (round button, bottom right). -->
       <section class="section is-hero is-dark home-hero" id="top">
+        <div class="home-hero-track" data-hero-pin>
         <div class="home-hero-stage">
-          <div class="home-hero-scene" aria-hidden="true" data-hero-scene>
-            <div class="home-hero-bridge" data-hero-bridge data-motion-target="hero-clouds"></div>
-            <div class="home-hero-clouds" id="hero-clouds" data-cloud-veil data-cloud-cover="0" data-cloud-band="0.25 0.8"></div>
-            <div class="home-hero-wordmark" data-hero-wordmark><img src="/images/brand/logo.svg" alt="" width="116" height="60"></div>
-          </div>
-          <div class="s-wrapper home-hero-content">
-            <div class="home-hero-text">
-              <p class="label-text" data-reveal="blur" data-reveal-delay="6.6">Winter Park, Florida</p>
-              <h1 class="d1 home-hero-title" data-reveal="chars" data-reveal-delay="6.7">The Bridge from Client to Partner</h1>
-              <p class="body-m" data-reveal="blur" data-reveal-delay="7">[Intro line TBC — independent wealth management, one sentence]</p>
+          <div class="s-shade is-dark" data-leaf-shade="/images/textures/leaf-shade-hd.webp"></div>
+          <div class="home-hero-arch-stage" aria-hidden="true">
+            <div class="home-hero-arch-w" data-hero-arch>
+              <svg class="home-hero-ring" viewBox="0 0 1306 606" fill="none">
+                <defs>
+                  <linearGradient id="ring-dots" x1="653" y1="0" x2="653" y2="606" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3F2ED" stop-opacity=".7"/><stop offset="1" stop-color="#F3F2ED" stop-opacity=".22"/></linearGradient>
+                  <linearGradient id="ring-flow" x1="0" y1="-400" x2="0" y2="-140" gradientUnits="userSpaceOnUse" data-ring-flow><stop offset="0" stop-color="#F3F2ED" stop-opacity="0"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F2ED" stop-opacity="0"/></linearGradient>
+                  <mask id="ring-pour" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1386" height="700"><path d="M653 0C174.13 0 0 372.5 0 606" pathLength="1" stroke="#fff" stroke-width="14" stroke-dasharray="1 1" data-ring-pour /><path d="M653 0C1131.87 0 1306 372.5 1306 606" pathLength="1" stroke="#fff" stroke-width="14" stroke-dasharray="1 1" data-ring-pour /></mask>
+                </defs>
+                <g mask="url(#ring-pour)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 9">
+                  <path d="M653 0C174.13 0 0 372.5 0 606" stroke="url(#ring-dots)" data-ring-path /><path d="M653 0C1131.87 0 1306 372.5 1306 606" stroke="url(#ring-dots)"/>
+                  <path d="M653 0C174.13 0 0 372.5 0 606" stroke="url(#ring-flow)"/><path d="M653 0C1131.87 0 1306 372.5 1306 606" stroke="url(#ring-flow)"/>
+                </g>
+              </svg>
+              <div class="home-hero-arch" id="hero-arch" data-hero-arch-frame><img class="home-hero-arch-media" src="/images/photos/hero-bridge-poster.webp" alt="" width="1920" height="1080" data-hero-arch-media><div class="home-hero-arch-shade" data-hero-arch-shade></div></div>
             </div>
-            <a class="pill-button is-cream" href="#the-model" data-reveal="blur" data-reveal-delay="7.15" data-hover-dir><span class="button-inner"><span class="button-default"><div class="button-bg"></div><span class="button-label">See how ownership works</span></span><span class="button-hover" aria-hidden="true"><div class="button-hover-bg"></div><span class="button-label">See how ownership works</span></span></span></a>
           </div>
-          <button class="icon-button is-media home-hero-video-toggle" type="button" aria-controls="hero-clouds" aria-label="Pause motion" data-video-toggle data-toggle-label="motion"><i class="icon-glyph ph ph-pause icon-button-glyph is-pause" aria-hidden="true">&nbsp;</i><i class="icon-glyph ph ph-play icon-button-glyph is-play" aria-hidden="true">&nbsp;</i></button>
+          <div class="s-wrapper home-hero-content" data-hero-content>
+            <div class="home-hero-text">
+              <p class="label-text" data-reveal="blur" data-reveal-delay="3.4">Winter Park, Florida</p>
+              <h1 class="d1 home-hero-title" data-reveal="chars" data-reveal-delay="3.45">The Bridge from Client to Partner</h1>
+              <p class="body-m" data-reveal="blur" data-reveal-delay="3.8">[Intro line TBC — independent wealth management, one sentence]</p>
+            </div>
+            <a class="pill-button is-cream" href="#the-model" data-reveal="blur" data-reveal-delay="3.95" data-hover-dir><span class="button-inner"><span class="button-default"><div class="button-bg"></div><span class="button-label">See how ownership works</span></span><span class="button-hover" aria-hidden="true"><div class="button-hover-bg"></div><span class="button-label">See how ownership works</span></span></span></a>
+          </div>
+          <button class="icon-button is-media home-hero-video-toggle" type="button" aria-controls="hero-arch" aria-label="Pause motion" data-video-toggle data-toggle-label="motion"><i class="icon-glyph ph ph-pause icon-button-glyph is-pause" aria-hidden="true">&nbsp;</i><i class="icon-glyph ph ph-play icon-button-glyph is-play" aria-hidden="true">&nbsp;</i></button>
+        </div>
         </div>
       </section>
 
