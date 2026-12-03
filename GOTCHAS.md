@@ -405,3 +405,21 @@ collected from client repos into those files.
 - Fix: scroll through pinned stages at each width; compare the text's right edge with the photo beside it and with the screen.
 - Status: fixed in Webflow and prototype (2026-12-03)
 - Found by: claude
+
+### 2026-12-03 · A new first-paint state can break staging before the push
+- Area: loader
+- Scope: template-candidate
+- Symptom: none (avoided): the Webflow part of the new hero went live before its code; the old bundle's rules for `is-intro` would have locked the page and hidden the nav for 6 s.
+- Cause: Webflow publishes at once, the bundle only after a push.
+- Fix: a new state class (`is-hero-intro`) that the old bundle and stylesheet do not know; test with the local dist/ swapped in for the staging files.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-03 · "id" is a reserved attribute name in the element builder
+- Area: mcp
+- Scope: template-candidate
+- Symptom: a nested element with `set_attributes` id was not created; its siblings were (partial success).
+- Cause: the API takes ids only as a setting.
+- Fix: `settings: [{key: "domId", …}]`; read the tree back after a nested build.
+- Status: worked around
+- Found by: claude
