@@ -387,3 +387,21 @@ collected from client repos into those files.
 - Fix: the shader ends the water at the far shore (src and prototype hero-bridge/index.ts).
 - Status: fixed in src
 - Found by: human
+
+### 2026-12-03 · set_style fails on a class pair that has no combo yet
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `set_style` with ["D1", "Home Era Title"] answered "styles not found", although both classes exist.
+- Cause: a second class after D1 is a combo of D1, and that combo did not exist.
+- Fix: `create_style` for the combo first (parent D1, no properties), then `set_style`.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-03 · "No sideways scroll" missed cut-off and covered text
+- Area: css
+- Scope: template-candidate
+- Symptom: after the type update the width checks passed, but at 390 an era title ran under a photo and the arc's end label was cut off.
+- Cause: the sections clip sideways, so nothing scrolls; full-page pictures don't show the pinned states.
+- Fix: scroll through pinned stages at each width; compare the text's right edge with the photo beside it and with the screen.
+- Status: fixed in Webflow and prototype (2026-12-03)
+- Found by: claude
