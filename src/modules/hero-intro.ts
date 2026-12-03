@@ -93,8 +93,8 @@ function clouds(cv: HTMLCanvasElement) {
 // screen, its stage sticky) the dome rises, flattens halfway, turns into a cap
 // hanging into the photo and pulls up until the photo fills the screen.
 // Without the script or with reduced motion the CSS arch stays as it is. The
-// module lays the frame over the whole stage and cuts it with one clip-path
-// path(), written whole each frame; the photo grows with it.
+// module cuts the frame with one clip-path path(), written whole each frame and
+// reaching outside its box; the photo grows with it.
 const inOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 function heroArch() {
   const wrap = document.querySelector<HTMLElement>('[data-hero-arch]');
@@ -126,7 +126,9 @@ function heroArch() {
     const ax = wo.left - so.left + wo.width * 0.0406;
     const ay = wo.top - so.top + wo.height * 0.061 + ah * st.rise;
     const q = st.q, cx = ax + aw / 2;
-    Object.assign(frame.style, { left: `${so.left - wo.left}px`, top: `${so.top - wo.top}px`, width: `${W}px`, height: `${H}px` });
+    // The frame keeps its CSS box: the path and the photo reach outside it
+    // (a box that moves or resizes counts as a layout shift, transforms don't).
+    const fo = frame.getBoundingClientRect(), fx = fo.left - so.left, fy = fo.top - so.top;
     const top1 = -H * 0.06;
     const yC = lerp(ay, top1, q);
     const yE = yC + (1 - 2 * inOutCubic(q)) * (q < 0.5 ? ah : Math.min(H * 0.26, W * 0.18));
@@ -137,7 +139,8 @@ function heroArch() {
     // Home's arch is pointier than an ellipse; it eases into About's curve.
     const m = sstep(0, 0.5, q), kv = lerp(0.385, 0.5523, m), kh = lerp(0.733, 0.5523, m);
     const f = (n: number) => n.toFixed(1);
-    frame.style.clipPath = `path('M${f(-far)} ${f(y0)}L${f(left)} ${f(y0)}L${f(left)} ${f(yE)}C${f(left)} ${f(yE + (yC - yE) * kv)} ${f(cx - (cx - left) * kh)} ${f(yC)} ${f(cx)} ${f(yC)}C${f(cx + (right - cx) * kh)} ${f(yC)} ${f(right)} ${f(yE + (yC - yE) * kv)} ${f(right)} ${f(yE)}L${f(right)} ${f(y0)}L${f(W + far)} ${f(y0)}L${f(W + far)} ${f(H + 10)}L${f(-far)} ${f(H + 10)}Z')`;
+    const X = (n: number) => f(n - fx), Y = (n: number) => f(n - fy);
+    frame.style.clipPath = `path('M${X(-far)} ${Y(y0)}L${X(left)} ${Y(y0)}L${X(left)} ${Y(yE)}C${X(left)} ${Y(yE + (yC - yE) * kv)} ${X(cx - (cx - left) * kh)} ${Y(yC)} ${X(cx)} ${Y(yC)}C${X(cx + (right - cx) * kh)} ${Y(yC)} ${X(right)} ${Y(yE + (yC - yE) * kv)} ${X(right)} ${Y(yE)}L${X(right)} ${Y(y0)}L${X(W + far)} ${Y(y0)}L${X(W + far)} ${Y(H + 10)}L${X(-far)} ${Y(H + 10)}Z')`;
     // The photo: from filling the arch to filling the screen, always ahead of
     // the shape's edges.
     const iw = media.naturalWidth || 1920, ih = media.naturalHeight || 1080;
@@ -149,8 +152,12 @@ function heroArch() {
     // Its top rides with the dome's crown, so the bridge stays in view, and is
     // in place before the cap's ends come in.
     const y = lerp(Math.min(ay - (h - ih * rest) * 0.3 * (1 - t), yC), yC, t) * (1 - sstep(0.3, 0.6, q)) + (H - h) * 0.4 * sstep(0.3, 0.6, q) + st.after / 3;
-    if (shade) Object.assign(shade.style, { top: `${f(lerp(yC, 0, sstep(0.3, 0.6, q)))}px`, height: `${f(lerp(Math.max(ah, H - yC), H, sstep(0.3, 0.6, q)))}px`, bottom: 'auto' });
-    Object.assign(media.style, { width: `${iw}px`, height: `${ih}px`, transform: `translate3d(${f(x)}px, ${f(y)}px, 0) scale(${k.toFixed(5)})` });
+    if (shade) {
+      const down = sstep(0.3, 0.6, q);
+      const high = lerp(Math.max(ah, H - yC), H, down);
+      shade.style.transform = `translate(${X(0)}px, ${Y(lerp(yC, 0, down))}px) scale(${(W / fo.width).toFixed(4)}, ${(high / fo.height).toFixed(4)})`;
+    }
+    Object.assign(media.style, { width: `${iw}px`, height: `${ih}px`, transform: `translate3d(${X(x)}px, ${Y(y)}px, 0) scale(${k.toFixed(5)})` });
     dots.setAttribute('opacity', String(Math.max(0, 1 - q * 6)));
     if (content) {
       const c = Math.min(1, q * 2.2);
@@ -161,7 +168,8 @@ function heroArch() {
   };
   // Hands the arch over from CSS to the module.
   const take = () => {
-    Object.assign(frame.style, { maskImage: 'none', webkitMaskImage: 'none' });
+    Object.assign(frame.style, { maskImage: 'none', webkitMaskImage: 'none', overflow: 'visible' });
+    if (shade) shade.style.transformOrigin = '0 0';
     Object.assign(media.style, { position: 'absolute', left: '0', top: '0', maxWidth: 'none', transformOrigin: '0 0' });
     draw();
     new ResizeObserver(draw).observe(stage);
