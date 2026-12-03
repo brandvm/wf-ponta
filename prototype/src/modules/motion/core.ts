@@ -18,6 +18,10 @@ export const dur = { fast: 0.4, base: 0.8, slow: 1.4 } as const;
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Phones (the 767 breakpoint): Home's hero shows from the first paint, with no
+// intro and no entrance (the CSS only hides it above 767), so it is fast.
+export const heroStill = () => window.matchMedia('(max-width: 767px)').matches;
+
 // Set by the page transition when a page is arrived at behind the panel:
 // reveals already in view wait until the panel has gone.
 export const arrival = { until: 0 };

@@ -43,11 +43,13 @@
 .home-intro-clouds { position: absolute; inset: 0; width: 100%; height: 100%; background-image: radial-gradient(120% 90% at 50% 45%, #fdfcf8, #c9d1de); }
 /* repo-css: js-state — is-hero-intro (head script), is-hero-intro-nav and is-hero-intro-logo
    (hero-intro module): the page holds still, the nav and its logo wait. */
-html.is-hero-intro { overflow: hidden; }
-html.is-hero-intro .home-intro, html.is-hero-intro-logo .home-intro { display: block; }
-html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w { opacity: 0; pointer-events: none; }
-html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w .logo, html.is-hero-intro-logo .g-nav-w .logo { opacity: 0; }
-html.is-loading .home-hero-content, html.is-loading .home-hero-arch-w { visibility: hidden; }
+@media screen and (min-width: 768px) {
+  html.is-hero-intro { overflow: hidden; }
+  html.is-hero-intro .home-intro, html.is-hero-intro-logo .home-intro { display: block; }
+  html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w { opacity: 0; pointer-events: none; }
+  html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w .logo, html.is-hero-intro-logo .g-nav-w .logo { opacity: 0; }
+  html.is-loading .home-hero-content, html.is-loading .home-hero-arch-w { visibility: hidden; }
+}
 /* The pause / play control for the hero's motion, bottom right. */
 .home-hero-video-toggle { position: absolute; right: var(--_layout---section--padding-h); bottom: var(--_spacing---24); z-index: 2; }
 /* Pinned stages (hero, eras, the model) are exactly one screen. On desktop

@@ -13,9 +13,9 @@
      body in Webflow; the prototype has nothing to put in it. G | Page W is
      one component in Webflow; main#main is its slot. -->
 <!-- Before the first paint (first Embed in G | Components in Webflow): the
-     intro plays once per visit, not at a #section or with reduced motion
+     intro plays once per visit, not on phones, at a #section or with reduced motion
      (?intro plays it again). Released after 6 s if the script never runs. -->
-<script>(function(h){try{var q=/[?&]intro\b/.test(location.search);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(q||(!sessionStorage.getItem('ponta-intro')&&(!location.hash||location.hash==='#top'))))h.classList.add('is-hero-intro')}catch(e){}setTimeout(function(){if(!h.hasAttribute('data-intro-run'))h.classList.remove('is-hero-intro')},6000)})(document.documentElement)</script>
+<script>(function(h){try{var q=/[?&]intro\b/.test(location.search);if(matchMedia('(min-width: 768px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&(q||(!sessionStorage.getItem('ponta-intro')&&(!location.hash||location.hash==='#top'))))h.classList.add('is-hero-intro')}catch(e){}setTimeout(function(){if(!h.hasAttribute('data-intro-run'))h.classList.remove('is-hero-intro')},6000)})(document.documentElement)</script>
 <!-- @include partials/home-intro.html -->
 <div class="g-page-w">
   <a class="skip-link" href="#main">Skip to content</a>

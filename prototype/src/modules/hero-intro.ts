@@ -9,7 +9,7 @@
 // dots until paused (data-user-paused on [data-hero-arch-frame]).
 // The hero's text waits on its own data-reveal-delay; with no intro it
 // doesn't wait. The intro always ends (6 s of real time on screen).
-import { gsap, ease, $$, reducedMotion, wait } from './motion/core';
+import { gsap, ease, $$, reducedMotion, wait, heroStill } from './motion/core';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { hasGpu } from './gpu';
 import { DRAWING } from './hero-intro-drawing';
@@ -196,7 +196,7 @@ function heroArch() {
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(stage);
     sync();
   };
-  return { frame, hide, enter, idle };
+  return { frame, hide, take, enter, idle };
 }
 
 export function initHeroIntro() {
@@ -207,6 +207,13 @@ export function initHeroIntro() {
   if (!arch || !hero) { root.classList.remove('is-hero-intro'); return; }
   root.setAttribute('data-intro-run', '');
   if (reducedMotion()) { root.classList.remove('is-hero-intro'); layer?.remove(); return; }
+  if (heroStill()) {
+    root.classList.remove('is-hero-intro');
+    layer?.remove();
+    arch.take();
+    arch.idle();
+    return;
+  }
 
   const svg = layer?.querySelector<SVGSVGElement>('[data-intro-stage]');
   if (svg && !svg.childElementCount && root.classList.contains('is-hero-intro')) svg.innerHTML = DRAWING;

@@ -2,7 +2,10 @@
 // Each init takes a root so a demo can be replayed (style guide › Replay).
 // Visible-at-load elements: gsap.set() then gsap.to(), never gsap.from().
 // With reduced motion nothing is hidden and nothing moves.
-import { gsap, ease, $$, within, reducedMotion, onEnter, wait } from './core';
+import { gsap, ease, $$, within as all, reducedMotion, onEnter, wait, heroStill } from './core';
+
+const within = (sel: string, root: ParentNode = document) =>
+  all(sel, root).filter((el) => !(el.closest('[data-hero-content]') && heroStill()));
 
 // Headline line reveal. [data-reveal="lines"] on a heading whose lines are
 // written in the markup, each a .line-mask holding a [data-line] span (so
