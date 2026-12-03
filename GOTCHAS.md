@@ -423,3 +423,12 @@ collected from client repos into those files.
 - Fix: `settings: [{key: "domId", …}]`; read the tree back after a nested build.
 - Status: worked around
 - Found by: claude
+
+### 2026-12-03 · A script resizing a visible box cost the phone score 20 points
+- Area: perf
+- Scope: template-candidate
+- Symptom: phone score 95 on a local copy of the page, 70–76 live, with CLS 0.25; nothing visibly moved.
+- Cause: the hero script changed the arch frame's left, top, width and height after the first paint. On the local copy it ran before the first paint, so nothing counted.
+- Fix: keep the box; change only transforms and clip-path (which may reach outside the box). Measure with the code arriving late (delay the bundle), not only from localhost.
+- Status: fixed in src
+- Found by: claude
