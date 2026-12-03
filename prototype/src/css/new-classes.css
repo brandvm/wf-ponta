@@ -441,7 +441,7 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
 
 
 /* Press Row — "Third-party validation": serif name left, award right, cream rules. */
-.press-row { display: grid; grid-template-columns: 1fr 32.5em; grid-template-rows: auto; align-items: center; padding: var(--_spacing---28) 0; border-top: 1px solid currentColor; }
+.press-row { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 32.5em); grid-template-rows: auto; align-items: center; padding: var(--_spacing---28) 0; border-top: 1px solid currentColor; }
 .press-row:last-child { border-bottom: 1px solid currentColor; }
 @media screen and (max-width: 767px) { .press-row { grid-template-columns: minmax(0, 1fr); gap: var(--_spacing---12); } }
 
