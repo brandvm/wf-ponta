@@ -729,14 +729,16 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
 /* The intro: the page holds still, the nav and its logo wait.
    repo-css: js-state — is-hero-intro (first Embed in G | Components),
    is-hero-intro-nav and is-hero-intro-logo (hero-intro module). */
-html.is-hero-intro { overflow: hidden; }
-html.is-hero-intro .home-intro, html.is-hero-intro-logo .home-intro { display: block; }
-html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w { opacity: 0; pointer-events: none; }
-html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w .logo, html.is-hero-intro-logo .g-nav-w .logo { opacity: 0; }
+@media screen and (min-width: 768px) {
+  html.is-hero-intro { overflow: hidden; }
+  html.is-hero-intro .home-intro, html.is-hero-intro-logo .home-intro { display: block; }
+  html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w { opacity: 0; pointer-events: none; }
+  html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w .logo, html.is-hero-intro-logo .g-nav-w .logo { opacity: 0; }
 
-/* Until the script runs, what it will bring in stays out.
-   repo-css: js-state */
-html.is-loading .home-hero [data-reveal], html.is-loading .home-hero-arch-w { opacity: 0; }
+  /* Until the script runs, what it will bring in stays out.
+     repo-css: js-state */
+  html.is-loading .home-hero [data-reveal], html.is-loading .home-hero-arch-w { opacity: 0; }
+}
 
 /* Figma: 14 px, 22 px apart; the line runs from the first dot to the last.
    repo-css: designer-cant */
