@@ -14,9 +14,8 @@ import { initPageTransition } from './modules/motion/transition';
 import { initLineReveal, initCharReveal, initFadeUp, initUnveil, initCounters, initBlurIn, initRise, initGrow, initLineCard } from './modules/motion/reveal';
 import { initParallax, initBgShift, initNavHide, initScrollCue, initFooterParallax } from './modules/motion/scroll';
 import { initMenuMotion, initEra, initMarquee, initHoverDir, initFormDemo, initTilt, initExpand, initIconDraw, initShimmer, initVideoToggle } from './modules/motion/components';
-import { initArc, initArchExpand, initEraScroll, initHeroScene } from './modules/motion/sections';
-import { initCloudVeil } from './modules/cloud-veil';
-import { initHeroBridgeLoader } from './modules/hero-bridge-loader';
+import { initArc, initArchExpand, initEraScroll } from './modules/motion/sections';
+import { initHeroIntro } from './modules/hero-intro';
 
 // Each module runs in isolation: one that throws is logged and skipped,
 // and every module after it still initializes.
@@ -72,10 +71,7 @@ function boot() {
   run('video-toggle', initVideoToggle);
   run('arc', initArc);
   run('arch-expand', initArchExpand);
-  run('cloud-veil', () => initCloudVeil());
-  // three.js on Home only: a separate chunk (dist/hero-bridge.js).
-  run('hero-bridge', initHeroBridgeLoader);
-  run('hero-scene', initHeroScene);
+  run('hero-intro', initHeroIntro);
   run('era-scroll', initEraScroll);
   run('scroll-to', initScrollTo);
   run('chip-groups', initChipGroups);

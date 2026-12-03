@@ -19,7 +19,7 @@ const stamp = process.argv.includes('--stamp');
 const version = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8')).version ?? '0.0.0';
 
 const config = {
-  entryPoints: ['src/index.ts', 'src/hero-bridge.ts', 'src/styles.css'],
+  entryPoints: ['src/index.ts', 'src/styles.css'],
   bundle: true,
   outdir: 'dist',
   // Icon fonts (src/phosphor/) are copied next to the stylesheet, with a

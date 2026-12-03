@@ -712,31 +712,31 @@ a:is(:hover, :focus-visible) .link-line { background-position: 0 100%; backgroun
 
 /* ── from prototype/src/css/new-classes-home.css ── */
 
-/* repo-css: designer-cant */
-.home-hero-bridge canvas { display: block; width: 100%; height: 100%; }
+/* Home hero: the arch's shape is a mask.
+   repo-css: designer-cant */
+.home-hero-arch { -webkit-mask: url("./assets/hero-arch.svg") 0 0 / 100% 100% no-repeat; mask: url("./assets/hero-arch.svg") 0 0 / 100% 100% no-repeat; }
 
-/* Until the script runs, what the intro will bring in stays out, so the first
-   paint never shows the title and nav and then takes them away.
+/* Large portrait tablets: the tablet's bigger arch.
+   repo-css: designer-cant — orientation query. */
+@media screen and (min-width: 992px) and (orientation: portrait) {
+  .home-hero-arch-w { width: max(22em, min(130vw, (100svh - 30em) * 2.2)); transform: translate(-50%, 8%); }
+}
+
+/* Reduced motion: the hero doesn't open, so nothing is pinned.
+   repo-css: designer-cant — media query. */
+@media (prefers-reduced-motion: reduce) { .home-hero-track { height: auto; } }
+
+/* The intro: the page holds still, the nav and its logo wait.
+   repo-css: js-state — is-hero-intro (first Embed in G | Components),
+   is-hero-intro-nav and is-hero-intro-logo (hero-intro module). */
+html.is-hero-intro { overflow: hidden; }
+html.is-hero-intro .home-intro, html.is-hero-intro-logo .home-intro { display: block; }
+html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w { opacity: 0; pointer-events: none; }
+html.is-hero-intro:not(.is-hero-intro-nav) .g-nav-w .logo, html.is-hero-intro-logo .g-nav-w .logo { opacity: 0; }
+
+/* Until the script runs, what it will bring in stays out.
    repo-css: js-state */
-html.is-loading:has([data-hero-scene]) .g-nav-w,
-html.is-loading .home-hero [data-reveal] { opacity: 0; }
-
-/* repo-css: designer-cant */
-.home-hero-clouds canvas { display: block; width: 100%; height: 100%; }
-
-/* The intro (a preloader): the page holds still and the nav waits.
-   repo-css: js-state — is-intro is set by the hero-scene module. */
-html.is-intro { overflow: hidden; }
-
-/* repo-css: js-state */
-html.is-intro .g-nav-w { opacity: 0; pointer-events: none; }
-
-/* While the intro's lockup flies into the nav, the nav's own logo waits.
-   repo-css: js-state */
-html.is-intro-logo .g-nav-w .logo { opacity: 0; }
-
-/* repo-css: designer-cant */
-.home-hero-wordmark img { display: block; width: 100%; height: auto; }
+html.is-loading .home-hero [data-reveal], html.is-loading .home-hero-arch-w { opacity: 0; }
 
 /* Figma: 14 px, 22 px apart; the line runs from the first dot to the last.
    repo-css: designer-cant */
@@ -892,9 +892,6 @@ html.is-intro-logo .g-nav-w .logo { opacity: 0; }
 .home-arc-coin img { width: 1.344em; height: auto; }
 
 /* repo-css: designer-cant */
-.arc-end .home-arc-photo { display: block; flex: none; width: 8.75em; height: 8.75em; max-width: none; aspect-ratio: 1; border-radius: var(--_radius---pill); object-fit: cover; box-shadow: none; }
-
-/* repo-css: designer-cant */
 .home-arc .arc-step { width: 14.375em; gap: var(--_spacing---8); translate: -50% -0.5em; }
 
 /* repo-css: designer-cant */
@@ -925,6 +922,9 @@ html.is-intro-logo .g-nav-w .logo { opacity: 0; }
   .home-eras-track, .home-bridge-track { height: auto; }
   .home-eras-stage, .home-bridge-stage { position: relative; height: auto; min-height: 100svh; font-size: 1em; }
   .home-eras-grid { flex: none; height: 34em; max-height: none; }
+  .home-hero-track { height: auto; }
+  .home-hero-stage { position: relative; height: auto; min-height: 44em; }
+  .home-hero-arch-w { width: 30em; transform: translate(-50%, 12%); }
 }
 
 /* ── from prototype/src/css/motion.css ── */
