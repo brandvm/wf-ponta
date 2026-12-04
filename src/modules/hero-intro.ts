@@ -9,7 +9,7 @@
 // dots until paused (data-user-paused on [data-hero-arch-frame]).
 // The hero's text waits on its own data-reveal-delay; with no intro it
 // doesn't wait. The intro always ends (6 s of real time on screen).
-import { gsap, ease, $$, reducedMotion, wait, heroStill } from './motion/core';
+import { gsap, ease, $$, reducedMotion, wait, heroStill, lightMotion } from './motion/core';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { hasGpu } from './gpu';
 import { DRAWING } from './hero-intro-drawing';
@@ -194,6 +194,7 @@ function heroArch() {
     .to(st, { z: 1.03, duration: 1.8, ease: 'power3.out', onUpdate: draw }, 0)
     .to(st, { pour: 1, duration: 1.4, ease: 'power2.inOut', onUpdate: drawRing }, 0.35);
   const idle = () => {
+    if (lightMotion()) return; // still photo, no light along the dots
     const tl = gsap.timeline()
       .to(st, { z: 1.08, dx: -14, duration: 14, ease: 'sine.inOut', repeat: -1, yoyo: true, onUpdate: draw }, 0)
       .fromTo(st, { glint: 0 }, { glint: 1, duration: 3.8, ease: 'sine.inOut', repeat: -1, repeatDelay: 0.9, onUpdate: () => light(-170 + 960 * st.glint) }, 0);

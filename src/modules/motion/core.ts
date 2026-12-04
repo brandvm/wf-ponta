@@ -16,6 +16,12 @@ export const ease = CustomEase.create('ponta', '0.64,0.05,0,1');
 
 export const dur = { fast: 0.4, base: 0.8, slow: 1.4 } as const;
 
+// A page with [data-motion="light"] (Home's /reduced-animation copy) keeps
+// the entrances and pinned scenes but drops the background motion (leaf
+// shade, photo drift, parallax, tilt, shimmer), the long hero intro and the
+// letter and line reveals, which fade up instead.
+export const lightMotion = () => !!document.querySelector('[data-motion="light"]');
+
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Phones (the 767 breakpoint): Home's hero shows from the first paint, with no

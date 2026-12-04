@@ -166,7 +166,8 @@ type Gl = {
 
 export function initLeafShade(root: ParentNode = document) {
   // No graphics chip: one still frame, drawn small (soft shadows hide it).
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasGpu();
+  // Light motion (data-motion="light") draws one still frame, as reduced motion does.
+  const reduced = !!document.querySelector('[data-motion="light"]') || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasGpu();
   root.querySelectorAll<HTMLElement>('[data-leaf-shade]').forEach((host) => {
     const speed = Number(host.dataset.shadeSpeed ?? 1);
     const soft = Number(host.dataset.shadeSoft ?? 1) * 2.5;
