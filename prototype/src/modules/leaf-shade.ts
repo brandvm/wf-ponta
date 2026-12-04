@@ -163,7 +163,8 @@ type Gl = {
 };
 
 export function initLeafShade(root: ParentNode = document) {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Light motion (data-motion="light") draws one still frame, as reduced motion does.
+  const reduced = !!document.querySelector('[data-motion="light"]') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.querySelectorAll<HTMLElement>('[data-leaf-shade]').forEach((host) => {
     const speed = Number(host.dataset.shadeSpeed ?? 1);
     const soft = Number(host.dataset.shadeSoft ?? 1) * 2.5;

@@ -2,7 +2,7 @@
 // Each init takes a root so a demo can be replayed (style guide › Replay).
 // Visible-at-load elements: gsap.set() then gsap.to(), never gsap.from().
 // With reduced motion nothing is hidden and nothing moves.
-import { gsap, ease, $$, within as all, reducedMotion, onEnter, wait, heroStill } from './core';
+import { gsap, ease, $$, within as all, reducedMotion, onEnter, wait, heroStill, lightMotion } from './core';
 
 const within = (sel: string, root: ParentNode = document) =>
   all(sel, root).filter((el) => !(el.closest('[data-hero-content]') && heroStill()));
@@ -14,6 +14,7 @@ const within = (sel: string, root: ParentNode = document) =>
 export function initLineReveal(root: ParentNode = document) {
   const els = within('[data-reveal="lines"]', root);
   if (!els.length || reducedMotion()) return;
+  if (lightMotion()) return fadeInstead(els);
   els.forEach((el) => gsap.set($$('[data-line]', el), { yPercent: 110 }));
   onEnter(els, (el) => gsap.to($$('[data-line]', el), { yPercent: 0, duration: 1.2, ease, stagger: 0.09, delay: wait() }), 0.3);
 }
@@ -29,6 +30,7 @@ export function initLineReveal(root: ParentNode = document) {
 export function initCharReveal(root: ParentNode = document) {
   const els = within('[data-reveal="chars"]', root);
   if (!els.length || reducedMotion()) return;
+  if (lightMotion()) return fadeInstead(els);
   els.forEach((el) => {
     if (el.dataset.split) return;
     const text = el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
@@ -52,6 +54,12 @@ export function initCharReveal(root: ParentNode = document) {
     gsap.set($$('[data-char]', el), { yPercent: 110 });
   });
   onEnter(els, (el) => gsap.to($$('[data-char]', el), { yPercent: 0, duration: 0.9, ease, stagger: { amount: 0.3 }, delay: wait() + (Number(el.dataset.revealDelay) || 0) }), 0.3);
+}
+
+// Light motion: a headline rises 16px and fades in, whole.
+function fadeInstead(els: HTMLElement[]) {
+  els.forEach((el) => gsap.set(el, { autoAlpha: 0, y: 16 }));
+  onEnter(els, (el) => gsap.to(el, { autoAlpha: 1, y: 0, duration: 1, ease, delay: wait() + (Number(el.dataset.revealDelay) || 0) }), 0.3);
 }
 
 // Fade-up. [data-reveal="up"]: the element rises 16px and fades in.

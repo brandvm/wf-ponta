@@ -1,7 +1,7 @@
 // Motion on components: menu, era timeline, marquee, button direction,
 // form feedback, card tilt, column expand. Each finds its elements by
 // data-* hooks and is a no-op when they are absent.
-import { gsap, ease, $$, within, reducedMotion, onEnter } from './core';
+import { gsap, ease, $$, within, reducedMotion, onEnter, lightMotion } from './core';
 
 // Menu open. Listens to the nav:toggle event G | Nav W sends (nav-menu.ts):
 // the menu's [data-menu-item]s rise in one after another. The panel's fade
@@ -159,7 +159,7 @@ export function initFormDemo() {
 // glossy card would; everything settles back flat when the cursor leaves.
 // Mouse and trackpad only.
 export function initTilt(root: ParentNode = document) {
-  if (reducedMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (reducedMotion() || lightMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   within('[data-tilt]', root).forEach((card) => {
     const max = Number(card.dataset.tilt) || 8;
     let glare = card.querySelector<HTMLElement>('[data-tilt-glare]');
@@ -270,7 +270,7 @@ export function initIconDraw(root: ParentNode = document) {
 // glint (CSS keyframes: 2.4 s across, 3.6 s still) runs only while on screen
 // (is-shimmering), so it costs nothing off screen. Reduced motion: none.
 export function initShimmer() {
-  if (reducedMotion()) return;
+  if (reducedMotion() || lightMotion()) return;
   $$('[data-shimmer]').forEach((el) => {
     new IntersectionObserver(([e]) => el.classList.toggle('is-shimmering', e.isIntersecting), { threshold: 0.1 }).observe(el);
   });

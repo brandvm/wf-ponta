@@ -277,7 +277,10 @@
 /* Figma's rhythm: the head, 113 px, then the arc; the stage starts 40 px
    from the top. Only that gap gives way on a short screen (down to 20 px),
    so the whole diagram stays on screen while it is pinned. */
-.home-bridge-stage { --stage-h: 50.625; font-size: clamp(0.62em, calc(100svh / var(--stage-h)), 1em); position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; flex-direction: column; justify-content: flex-start; gap: clamp(var(--_spacing---20), calc(100svh - 53.4375em), calc(var(--_spacing---100) + var(--_spacing---12) + 1px)); padding: var(--_layout---section--padding-v) var(--_layout---section--padding-h) 0; box-sizing: border-box; }
+/* Desktop: scaled to the design's own 16:10 height (900 at 1440), so on a
+   shorter screen (a 16:9 laptop window) the whole stage shrinks a little and
+   the arc keeps its width and its distance from the text. */
+.home-bridge-stage { --stage-h: 56.25; font-size: clamp(0.62em, calc(100svh / var(--stage-h)), 1em); position: sticky; top: 0; display: flex; height: 100vh; height: 100svh; flex-direction: column; justify-content: flex-start; gap: clamp(var(--_spacing---20), calc(100svh - 53.4375em), calc(var(--_spacing---100) + var(--_spacing---12) + 1px)); padding: var(--_layout---section--padding-v) var(--_layout---section--padding-h) 0; box-sizing: border-box; }
 .home-bridge-head { align-items: center; gap: var(--_spacing---30); text-align: center; }
 .home-bridge-head > .label-text { margin-bottom: calc(var(--_spacing---24) / 0.75 - var(--_spacing---30) / 0.75); }
 .home-bridge-title { max-width: 17.73em; }

@@ -1,13 +1,14 @@
 // Scroll-linked patterns. Native scroll events, read in one rAF; no
 // ScrollTrigger. With reduced motion: no parallax, no hiding nav; colour
 // shifts and the cue still work but without transitions (CSS).
-import { $$, reducedMotion, gsap } from './core';
+import { $$, reducedMotion, gsap, lightMotion } from './core';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // Gentle parallax. [data-parallax="8"] on the media inside a frame with
 // overflow hidden: it drifts up to 8% of its height against the scroll and
 // is scaled just enough never to show an edge.
 export function initParallax(root: ParentNode = document) {
+  if (lightMotion()) return;
   const els = $$('[data-parallax]', root);
   if (!els.length || reducedMotion()) return;
   const live = new Set<HTMLElement>();
@@ -37,6 +38,7 @@ export function initParallax(root: ParentNode = document) {
 // is-<value> of the child crossing the middle of the screen, and its
 // background and text colour ease there (transition set on the class).
 export function initBgShift(root: ParentNode = document) {
+  if (lightMotion()) return;
   $$('[data-bg-shift]', root).forEach((wrap) => {
     const parts = $$('[data-bg]', wrap);
     const names = [...new Set(parts.map((p) => `is-${p.dataset.bg}`))];

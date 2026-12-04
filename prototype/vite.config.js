@@ -18,6 +18,8 @@ const pages = {
   home: 'index.html',
   about: 'about/index.html',
   contact: 'contact/index.html',
+  // Home with lighter motion (data-motion="light"), for comparison.
+  reducedAnimation: 'reduced-animation/index.html',
   // Ponta design reference (bespoke; wf-ponta/docs/design-system/)
   styleGuide: 'design/style-guide/index.html',
   sgComponents: 'design/style-guide/components/index.html',
