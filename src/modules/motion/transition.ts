@@ -25,7 +25,7 @@
 // right. [data-transition-page] on the page wrapper that drifts.
 // Skipped for: #anchors on the same page, other sites, new tabs (target,
 // modifier keys), downloads, [data-no-transition], reduced motion.
-import { gsap, ease, arrival, reducedMotion } from './core';
+import { gsap, ease, arrival, reducedMotion, lightMotion } from './core';
 
 const KEY = 'ponta-transition';
 const START_ENTER = 0.35; // s after the new page boots (Osmo: 1.35 after the leave began)
@@ -89,6 +89,8 @@ export function initPageTransition() {
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin) return;
     if (url.pathname === location.pathname && url.search === location.search) return; // same page (anchors)
+    // Light motion: no panel to or from /reduced-animation, a plain page load.
+    if (lightMotion() || url.pathname.replace(/\/$/, '') === '/reduced-animation') return;
     e.preventDefault();
     leaving = true;
     store.set('1');

@@ -33,6 +33,7 @@ function boot() {
   // the scroll height at init and get ~0 while body is still locked. The
   // head snippet also has a fallback timeout.
   document.documentElement.classList.remove('is-loading');
+  if (document.querySelector('[data-motion="light"]')) document.documentElement.classList.add('is-motion-light');
 
   // Starter fixes for markup Webflow publishes (conventions.md §9–11).
   run('aria-roles', initAriaRoles);

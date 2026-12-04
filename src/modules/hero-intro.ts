@@ -216,6 +216,15 @@ export function initHeroIntro() {
   if (!arch || !hero) { root.classList.remove('is-hero-intro'); return; }
   root.setAttribute('data-intro-run', '');
   if (reducedMotion()) { root.classList.remove('is-hero-intro'); layer?.remove(); return; }
+  // Light motion (/reduced-animation): no intro, no pin, no takeover; the
+  // hero's text and arch fade in together, the dotted line already drawn.
+  if (lightMotion()) {
+    root.classList.remove('is-hero-intro');
+    layer?.remove();
+    const parts = [...Array.from(arch.frame.parentElement?.children ?? []), ...hero.querySelectorAll<HTMLElement>('[data-hero-content] [data-reveal]')];
+    gsap.fromTo(parts, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7, ease: 'power1.out', delay: wait() + 0.1 });
+    return;
+  }
   if (heroStill()) {
     root.classList.remove('is-hero-intro');
     layer?.remove();
