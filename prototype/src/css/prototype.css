@@ -23,10 +23,14 @@
      holds above that; mirror in the repo's src/styles.css §01 (proposal P1).
      It follows the width or the height × 16/9, whichever is tighter, so a
      short wide window scales the whole site evenly (agreed 2026-12-01). */
-  --size-container-ideal: 1440;
+  --size-container-ideal: 1440; /* Ponta: Figma desktop frame */
   --size-container-min: 992px;
-  --size-container-max: 1920px;
-  --size-container: clamp(var(--size-container-min), min(100vw, 100svh * 16 / 9), var(--size-container-max));
+  --size-container-max: 1680px; /* Ponta (2026-12-04): see below */
+  /* Ponta (2026-12-04): the site grows with the screen up to 1440, holds the
+     1440 size up to 1920 wide, grows again from 1920 to 2240 (75vw: 1440 at
+     1920, 1680 at 2240, no jump) and holds the 1680 size beyond. A screen
+     shorter than 16:9 sizes by its height instead. */
+  --size-container: clamp(var(--size-container-min), min(max(min(100vw, 1440px), min(75vw, 1680px)), 100svh * 16 / 9), var(--size-container-max));
   --size-font: calc(var(--size-container) / (var(--size-container-ideal) / var(--size-unit)));
 }
 @media screen and (max-width: 991px) { :root { --size-font: 1rem; } }

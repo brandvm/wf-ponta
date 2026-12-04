@@ -8,7 +8,7 @@ import { gsap, ease, $$, within, reducedMotion, onEnter, lightMotion } from './c
 // and the icon morph are CSS (is-open).
 export function initMenuMotion() {
   const wrap = document.querySelector<HTMLElement>('[data-nav]');
-  if (!wrap || reducedMotion()) return;
+  if (!wrap || reducedMotion() || lightMotion()) return;
   const items = $$('[data-menu-item]', wrap);
   wrap.addEventListener('nav:toggle', (e) => {
     if (!(e as CustomEvent<{ open: boolean }>).detail.open) return;
@@ -113,7 +113,7 @@ export function initMarquee() {
 // bottom) and leaves by the edge it went out of. Web Animations override the
 // CSS transition only while they run; at rest the CSS state holds.
 export function initHoverDir(root: ParentNode = document) {
-  if (reducedMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (reducedMotion() || lightMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const opts = { duration: 450, easing: 'cubic-bezier(0.64, 0.05, 0, 1)' };
   within('[data-hover-dir]', root).forEach((btn) => {
     const layer = btn.querySelector<HTMLElement>('.button-hover');
@@ -253,7 +253,7 @@ export function initExpand() {
 // icon's groups (.ic-*). Reduced motion: the icon shows as it is.
 export function initIconDraw(root: ParentNode = document) {
   const icons = within<SVGSVGElement>('[data-icon-draw]', root);
-  if (!icons.length || reducedMotion()) return;
+  if (!icons.length || reducedMotion() || lightMotion()) return;
   icons.forEach((svg) => {
     gsap.set(svg.querySelectorAll('[data-draw]'), { strokeDasharray: 1, strokeDashoffset: 1 });
     svg.querySelectorAll<SVGElement>('[data-pop]').forEach((el) => {

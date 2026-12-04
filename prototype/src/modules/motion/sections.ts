@@ -1,5 +1,5 @@
 // Section-level patterns that need their own geometry.
-import { gsap, ease, $$, reducedMotion, wait } from './core';
+import { gsap, ease, $$, reducedMotion, wait, lightMotion, onEnter } from './core';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // The model arc, pinned and driven by the scroll.
@@ -66,6 +66,13 @@ export function initArc(root: ParentNode = document) {
       if (head) { place(head, drawn); head.classList.toggle('is-on', drawn > 0.002 && drawn < 0.995); }
     };
     if (reducedMotion() || !section) { show(1); return; }
+    // Light motion: no pin (CSS); the line draws once, in 2 s, when the arc comes into view.
+    if (lightMotion()) {
+      show(0);
+      const p = { v: 0 };
+      onEnter([arc], () => gsap.to(p, { v: 1, duration: 2, ease: 'power2.inOut', onUpdate: () => show(p.v) }), 0.4);
+      return;
+    }
 
     // Scroll → progress through the section → how much of the line is drawn
     // (the first and last 10% of the scroll hold the start and end).

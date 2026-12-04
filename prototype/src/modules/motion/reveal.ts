@@ -56,10 +56,13 @@ export function initCharReveal(root: ParentNode = document) {
   onEnter(els, (el) => gsap.to($$('[data-char]', el), { yPercent: 0, duration: 0.9, ease, stagger: { amount: 0.3 }, delay: wait() + (Number(el.dataset.revealDelay) || 0) }), 0.3);
 }
 
-// Light motion: a headline rises 16px and fades in, whole.
-function fadeInstead(els: HTMLElement[]) {
-  els.forEach((el) => gsap.set(el, { autoAlpha: 0, y: 16 }));
-  onEnter(els, (el) => gsap.to(el, { autoAlpha: 1, y: 0, duration: 1, ease, delay: wait() + (Number(el.dataset.revealDelay) || 0) }), 0.3);
+// Light motion: headlines are simply there (the hero's fades with the hero).
+function fadeInstead(_els: HTMLElement[]) { /* nothing moves */ }
+
+// Light motion: a plain, quick fade, nothing rises, blurs or follows another.
+function plainFade(els: HTMLElement[]) {
+  els.forEach((el) => gsap.set(el, { autoAlpha: 0 }));
+  onEnter(els, (el) => gsap.to(el, { autoAlpha: 1, duration: 0.5, ease: 'power1.out', delay: wait() }), 0.2);
 }
 
 // Fade-up. [data-reveal="up"]: the element rises 16px and fades in.
@@ -68,6 +71,7 @@ export function initFadeUp(root: ParentNode = document) {
   if (reducedMotion()) return;
   const singles = within('[data-reveal="up"]', root);
   const groups = within('[data-reveal="stagger"]', root);
+  if (lightMotion()) return plainFade([...singles, ...groups]);
   singles.forEach((el) => gsap.set(el, { autoAlpha: 0, y: 16 }));
   groups.forEach((g) => gsap.set(g.children, { autoAlpha: 0, y: 16 }));
   onEnter(singles, (el) => gsap.to(el, { autoAlpha: 1, y: 0, duration: 1, ease, delay: wait() }));
@@ -80,6 +84,7 @@ export function initFadeUp(root: ParentNode = document) {
 export function initUnveil(root: ParentNode = document) {
   const els = within('[data-reveal="unveil"]', root);
   if (!els.length || reducedMotion()) return;
+  if (lightMotion()) return plainFade(els);
   els.forEach((el) => {
     gsap.set(el, { clipPath: 'inset(100% 0% 0% 0%)' });
     gsap.set($$('[data-unveil-media]', el), { scale: 1.08 });
@@ -96,6 +101,7 @@ export function initUnveil(root: ParentNode = document) {
 export function initBlurIn(root: ParentNode = document) {
   const els = within('[data-reveal="blur"]', root);
   if (!els.length || reducedMotion()) return;
+  if (lightMotion()) return plainFade(els.filter((el) => !el.closest('[data-hero-content]')));
   els.forEach((el) => gsap.set(el, { autoAlpha: 0, filter: 'blur(12px)', y: 8 }));
   onEnter(els, (el) => gsap.to(el, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.4, ease, delay: wait() + (Number(el.dataset.revealDelay) || 0), clearProps: 'filter' }));
 }

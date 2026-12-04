@@ -27,6 +27,7 @@ function run(name: string, init: () => void) {
 
 function boot() {
   document.documentElement.classList.remove('is-loading');
+  if (document.querySelector('[data-motion="light"]')) document.documentElement.classList.add('is-motion-light');
   run('year', () => document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear()))));
   run('grid-overlay', initGridOverlay);
   run('style-guide-nav', initStyleGuideNav);

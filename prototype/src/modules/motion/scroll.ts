@@ -65,7 +65,7 @@ export function initNavHide() {
     const y = window.scrollY;
     const delta = y - last;
     nav.classList.toggle('is-scrolled', y > 40);
-    if (!reducedMotion() && !nav.classList.contains('is-open') && Math.abs(delta) > 6) {
+    if (!reducedMotion() && !lightMotion() && !nav.classList.contains('is-open') && Math.abs(delta) > 6) {
       nav.classList.toggle('is-hidden', delta > 0 && y > nav.offsetHeight * 2);
     }
     if (Math.abs(delta) > 6) last = y;
@@ -92,7 +92,7 @@ export function initScrollCue() {
 // out over the same scroll. ScrollTrigger, as in the resource (the one
 // pattern here that uses it). Reduced motion: nothing moves.
 export function initFooterParallax() {
-  if (reducedMotion()) return;
+  if (reducedMotion() || lightMotion()) return;
   gsap.registerPlugin(ScrollTrigger);
   document.querySelectorAll<HTMLElement>('[data-footer-parallax]').forEach((el) => {
     const tl = gsap.timeline({

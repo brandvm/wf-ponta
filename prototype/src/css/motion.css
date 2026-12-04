@@ -282,3 +282,14 @@ html.is-loading [data-reveal="grow"] { clip-path: ellipse(10% 20% at 50% 100%); 
    Word: one line, clips its letters' rise) and each letter (Char). */
 .char-word { display: inline-block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; white-space: nowrap; vertical-align: top; }
 .char { display: inline-block; }
+
+
+/* Light motion (/reduced-animation; html.is-motion-light, set before the first
+   paint): no pinned hero or arc, buttons swap colour, the menu just fades.
+   repo-css: js-state */
+html.is-motion-light .home-hero-track, html.is-motion-light .home-bridge-track { height: auto; }
+html.is-motion-light .button-hover, html.is-motion-light .button-hover .button-label, html.is-motion-light .button-default .button-label { translate: none !important; scale: none !important; opacity: 1; transition: opacity 0.25s ease; }
+html.is-motion-light .button-hover { opacity: 0; }
+html.is-motion-light :is(.pill-button, .nav-button, .bio-pill):is(:hover, :focus-visible) .button-hover { opacity: 1; }
+html.is-motion-light .nav-menu { translate: none; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+html.is-motion-light .g-nav.is-open .nav-menu { transition-delay: 0s; }
