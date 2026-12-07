@@ -432,3 +432,12 @@ collected from client repos into those files.
 - Fix: keep the box; change only transforms and clip-path (which may reach outside the box). Measure with the code arriving late (delay the bundle), not only from localhost.
 - Status: fixed in src
 - Found by: claude
+
+### 2026-12-04 · The menu bar snapped instead of sliding on scroll
+- Area: designer
+- Scope: project
+- Symptom: on staging the nav hid and came back at once; in the prototype it slid.
+- Cause: G | Nav W in Webflow still had the old hero's `transition: opacity 0.9s`, and a class's transition replaces the whole list, so `translate` (from motion.css's `.g-nav-w`) had none. The prototype kept only the translate transition.
+- Fix: G | Nav W transition is `translate 0.9s cubic-bezier(0.64, 0.05, 0, 1)` in Webflow (published to staging). When a module's motion looks instant on staging only, compare the element's computed transition with the prototype's.
+- Status: fixed in Webflow
+- Found by: human

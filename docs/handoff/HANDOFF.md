@@ -85,6 +85,8 @@ written approval of Home and the style guide (checked at 1440, 820, 667 and
 
 2026-12-04 (desktop scaling, the person's rule) — The site grows with the screen up to 1440 wide, holds the 1440 size from 1440 to 1920, grows gradually from 1920 to 2240 (1440 → 1680 size, so no jump) and holds the 1680 size beyond (body 16 px up to 1920, 18.67 px from 2240; was 21.3 px at 1920). Screens shorter than 16:9 still size by their height. `--size-container` in src/styles.css §01 and prototype.css: `clamp(992px, min(max(min(100vw, 1440px), min(75vw, 1680px)), 100svh × 16/9), 1680px)`. Checked on staging with the local stylesheet and in the prototype at nine widths from 1200 to 3000 (same sizes on both), no sideways scroll on the eight pages at 1680, 2000, 2240 and 2560, `pnpm ratios` passes.
 
+2026-12-04 (menu bar slides again) — The nav hid and came back with a snap on staging: G | Nav W kept the old hero's opacity transition, so its slide had none (GOTCHAS). G | Nav W now transitions translate over 0.9 s (Webflow, published to staging). Checked live on Home and /reduced-animation at 1440 and 390: hiding and showing each take about 0.9 s; the Home intro still brings the bar in.
+
 ## Ground rules for this project
 
 - Webflow writes only after the person's go-ahead in the session, one batch
