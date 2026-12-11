@@ -19,7 +19,9 @@ const stamp = process.argv.includes('--stamp');
 const version = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8')).version ?? '0.0.0';
 
 const config = {
-  entryPoints: ['src/index.ts', 'src/styles.css'],
+  // contact-map.ts is a second script (MapLibre), loaded by the main bundle
+  // only on the Contact page.
+  entryPoints: ['src/index.ts', 'src/styles.css', 'src/contact-map.ts'],
   bundle: true,
   outdir: 'dist',
   // Icon fonts (src/phosphor/) are copied next to the stylesheet, with a

@@ -166,7 +166,7 @@ Breakpoints: 991 (tablet), 767 (mobile landscape), 479 (mobile). Checked at
 | G \| Footer W | every page | — | footer-parallax |
 | C \| Partner Card | Home (Our team list) | — (CMS-bound) | bio-cards |
 | S \| Partners (section) | Home, About | — | the Partners CMS list; bio-cards. **Not a component** (2026-12-11): a section holding a bound Collection List can't become one; each page has its own list |
-| S \| Contact (section) | Home, About | — | shimmer on the office drawing. Made 2026-12-11; Client Login is still a placeholder link (`#cards`) |
+| S \| Contact (section) | Home, About | — | shimmer on the office drawing. Made 2026-12-11; Client Login is a placeholder link (`#client-login`, as everywhere else) |
 | C \| Contact Card | Home, About, Contact | heading (Contact page only) | — |
 
 ## Modules
@@ -210,7 +210,7 @@ Prototype-only (not ported): grid-overlay, style-guide-nav, sg-tabs, sg-tools, s
 | About › Partners "Meet the partners" pill | Links to `#our-team` (its own section; Home's links to /about) | Keep, drop on About, or point elsewhere |
 | About › Track record fog | Static (the Figma layer says "drifts away on scroll"; no such pattern on the Motion page yet) | Designer adds a fog pattern to the Motion page, or it stays still |
 | About › hero arch | ∩ → ∪ while pinned (after savor.it, 2026-12-01; Figma: "expands to full-bleed on scroll") | Approve the motion; then a row on the Motion page (the designer's page) before the build |
-| Contact › map | Static image of the client's styled map (Figma export, 2456 px) | Keep static, or embed a live styled map (Google Maps / Mapbox: a key and a cookie notice) |
+| Contact › map | Live map 2026-12-11 (MapLibre + OpenFreeMap, no key or cookies), static image underneath | Decided by the person: "Styled map, no key". Colours are in `C` in contact-map-mount.ts |
 | Contact › Hours row | Not a link and no ↗ (Figma shows ↗, but it has nowhere to go) | Confirm |
 | Contact › form | Prototype shows the success state locally (form-demo); in Webflow it is a Form Block with name "Contact" | Notification address, error message and consent wording from the client |
 | Nav › menu "On this page" | The anchor list is Home's on every page (one partial) | A prop list per page in Webflow: About → Our story, Our team, Track record, Contact; Contact → Visit us |
@@ -225,7 +225,7 @@ Prototype-only (not ported): grid-overlay, style-guide-nav, sg-tabs, sg-tools, s
 - About: meta description; Our story subheading and headline; the office / team photo (stand-in: era-1, the boardroom) and the building render (from Figma, 768 px wide: a larger original needed); the detail photo is the facade (1024 px); photo captions are the designer's notes, marked [TBC]; partner names, positions, bios and headshots (as Home). All marked [TBC] on the page. Owner: client.
 - About: the Track record figures and press rows are Figma's copy: confirm the figures and the award wording before launch.
 - Contact: meta description; hero intro line; hours; the reply address (info@[domain TBC]); the success message; the consent wording (legal). Owner: client.
-- Contact: the map is a static export of Figma's styled map (`public/images/brand/winter-park-map.webp`); the pin sits on the office by its place in the image (41.42% across, 51.22% down): re-place it if the map is re-exported.
+- Contact: the map is live (src/modules/contact-map.ts loads dist/contact-map.js, ~290 KB gzipped, once the page has loaded and the map is near the screen; `data-contact-map` on Contact Map Media). It opens with the office exactly where the static pin was, at the static image's scale, and the pin rides on it as a marker. The static export (`winter-park-map.webp`) stays underneath: the first paint, the Designer canvas, and the whole map on devices without a graphics chip (gpu.ts). Its pin place (41.42% across, 51.22% down) is also where the live map puts the office: change both if the image is re-exported. Contact Map Grid has pointer-events none (the card auto) so drags reach the map.
 
 ## Video list
 

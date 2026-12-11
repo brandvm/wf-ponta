@@ -460,3 +460,29 @@ collected from client repos into those files.
 - Status: worked around
 - Found by: claude
 
+### 2026-12-11 · MapLibre's own CSS overrode the map box's position
+- Area: css
+- Scope: template-candidate
+- Symptom: the live map was loaded and "ready" but nothing showed; its box was 0 px tall.
+- Cause: maplibre-gl.css sets `.maplibregl-map { position: relative }` on the container, injected after the site stylesheet, so a one-class `position: absolute; inset: 0` lost.
+- Fix: two classes on the rule (`.contact-map-media .contact-map-live`). Any library that styles its container: check the container's computed position and size first.
+- Status: fixed in src
+- Found by: claude
+
+### 2026-12-11 · Headless Chrome has no graphics chip, so GPU-gated features never run in checks
+- Area: ci
+- Scope: template-candidate
+- Symptom: the live map never loaded in Playwright; gpu.ts reported no chip (SwiftShader), correctly.
+- Cause: headless Chromium renders WebGL in software by default.
+- Fix: launch with `--enable-gpu --use-angle=metal --ignore-gpu-blocklist` on a Mac to test the real path; keep the default launch to test the fallback.
+- Status: worked around
+- Found by: claude
+
+### 2026-12-11 · macOS `._` files on the external drive broke `pnpm check`
+- Area: ci
+- Scope: template-candidate
+- Symptom: `pnpm check` failed: "._build.mjs: does not parse".
+- Cause: the drive's file system stores macOS metadata as `._<name>` files next to every edited file; check-repo parses every .mjs it finds.
+- Fix: delete the untracked `._*` files (they are only metadata). Worth adding `._*` to .gitignore and skipping them in check-repo.mjs.
+- Status: worked around
+- Found by: claude

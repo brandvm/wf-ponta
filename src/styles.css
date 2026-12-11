@@ -950,6 +950,25 @@ html.is-motion-light .g-nav.is-open .nav-menu { transition-delay: 0s; }
    repo-css: third-party — Webflow's spam protection markup. */
 .form-card > div:has(> div > input[name="cf-turnstile-response"]) { position: absolute; }
 
+/* ── Contact › Visit us: the live map ── */
+/* The map (src/modules/contact-map-mount.ts) is drawn over the static image
+   and fades in once its tiles have drawn; the image stays as the first paint
+   and where the map doesn't load. The pin rides on the map in a zero-size
+   marker box (MapLibre moves the box; the pin centres itself on it).
+   repo-css: js-state — data-map-state and the boxes the module adds. */
+/* Two classes: MapLibre's own .maplibregl-map sets position: relative. */
+.contact-map-media .contact-map-live { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+[data-map-state="ready"] .contact-map-live.maplibregl-map { opacity: 1; }
+[data-map-state="ready"] .contact-map-canvas { visibility: hidden; }
+.contact-map-marker { width: 0; height: 0; }
+/* repo-css: third-party — MapLibre's attribution (OpenStreetMap, required)
+   and its "use Ctrl + scroll" hint, in the section's colours. */
+.contact-map-live .maplibregl-ctrl.maplibregl-ctrl-attrib, .contact-map-live .maplibregl-ctrl-attrib.maplibregl-compact { background-color: rgba(24, 46, 80, 0.7); color: #c9d3e3; font-size: 11px; }
+.contact-map-live .maplibregl-ctrl-attrib a { color: inherit; }
+.contact-map-live .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent; }
+.contact-map-live .maplibregl-ctrl-attrib.maplibregl-compact-show { padding-right: 24px; }
+.contact-map-live .maplibregl-cooperative-gesture-screen { background-color: rgba(15, 21, 35, 0.6); font-size: 1rem; }
+
 /* ── from prototype/src/css/new-classes-about.css ── */
 /* The arch's opened shape (width ÷ height), read by the arch-expand module
    (src/modules/motion/sections.ts).

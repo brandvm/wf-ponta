@@ -16,6 +16,7 @@ import { initParallax, initBgShift, initNavHide, initScrollCue, initFooterParall
 import { initMenuMotion, initEra, initMarquee, initHoverDir, initFormDemo, initTilt, initExpand, initIconDraw, initShimmer, initVideoToggle } from './modules/motion/components';
 import { initArc, initArchExpand, initEraScroll } from './modules/motion/sections';
 import { initHeroIntro } from './modules/hero-intro';
+import { initContactMap } from './modules/contact-map';
 
 // Each module runs in isolation: one that throws is logged and skipped,
 // and every module after it still initializes.
@@ -77,6 +78,7 @@ function boot() {
   run('scroll-to', initScrollTo);
   run('chip-groups', initChipGroups);
   run('bio-cards', initBioCards);
+  run('contact-map', initContactMap);
 }
 
 if (document.readyState === 'loading') {
