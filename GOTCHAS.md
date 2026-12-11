@@ -432,3 +432,31 @@ collected from client repos into those files.
 - Fix: keep the box; change only transforms and clip-path (which may reach outside the box). Measure with the code arriving late (delay the bundle), not only from localhost.
 - Status: fixed in src
 - Found by: claude
+
+### 2026-12-11 · Webflow's spam-protection block made the form card 28 px taller
+- Area: css
+- Scope: template-candidate
+- Symptom: Contact's hero was 20–28 px taller than the prototype at every width; the form card held an extra empty div after the button row.
+- Cause: on published pages Webflow appends a Cloudflare Turnstile block (a div holding a hidden `cf-turnstile-response` input) as the form's last child; in a flex or grid form with a gap it takes a gap of its own.
+- Fix: `.form-card > div:has(> div > input[name="cf-turnstile-response"]) { position: absolute; }` in src/styles.css (third-party). Compare a form's children on the published page, not the canvas.
+- Status: fixed in src (not pushed)
+- Found by: claude
+
+### 2026-12-11 · A success class with display: flex would show the form's success state at once
+- Area: designer
+- Scope: template-candidate
+- Symptom: none (caught before publishing): Form Done had display: flex as its base.
+- Cause: Webflow hides `.w-form-done` with its own display: none and webflow.js shows it with an inline display: block; a class that sets display wins over the default and shows the success text under the form from the start, and the inline block then drops the flex gap.
+- Fix: display: none on the success class (Contact Form Done) and spacing as a margin on the text inside (Body M + Contact Done Text).
+- Status: fixed in Webflow
+- Found by: claude
+
+### 2026-12-11 · A section holding a bound Collection List can't become a component
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `transform_element_to_component` on Home's Partners section failed.
+- Cause: Webflow doesn't allow a CMS-bound list inside a component.
+- Fix: build the list on each page (CMSCollection at Body level, source and sort in one set_settings call, bind, then move it into the slot). The component plan named S | Partners: it stays a per-page section.
+- Status: worked around
+- Found by: claude
+

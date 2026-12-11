@@ -943,6 +943,45 @@ html.is-motion-light .g-nav.is-open .nav-menu { transition-delay: 0s; }
   .home-hero-arch-w { width: 30em; transform: translate(-50%, 12%); }
 }
 
+/* ── Webflow forms ── */
+/* Webflow adds a Cloudflare Turnstile block (an empty div holding a hidden
+   input) as the form's last child at runtime. In a flex form card it takes
+   a gap of its own (28 px on Contact); out of the flow it takes none.
+   repo-css: third-party — Webflow's spam protection markup. */
+.form-card > div:has(> div > input[name="cf-turnstile-response"]) { position: absolute; }
+
+/* ── from prototype/src/css/new-classes-about.css ── */
+/* The arch's opened shape (width ÷ height), read by the arch-expand module
+   (src/modules/motion/sections.ts).
+   repo-css: designer-cant — a custom property the module reads, per
+   breakpoint and orientation. */
+.about-hero-arch { --arch-ratio: 0.4542; }
+@media screen and (max-width: 767px) { .about-hero-arch { --arch-ratio: 0.95; } }
+/* Portrait tablets and phones: a taller arch; the room left over is shared
+   above and below the text.
+   repo-css: designer-cant — orientation query. */
+@media screen and (orientation: portrait) {
+  .about-hero-arch { --arch-ratio: 0.75; }
+  .about-hero-content { margin-top: auto; }
+}
+@media screen and (orientation: portrait) and (max-width: 767px) {
+  .about-hero-arch { --arch-ratio: 0.95; }
+}
+/* Before the arch module runs, the first paint shows the closed arch.
+   repo-css: js-state */
+html.is-loading .about-hero-arch { clip-path: ellipse(10% 20% at 50% 100%); }
+/* Reduced motion: nothing opens, so nothing is pinned. A phone on its side
+   (under 450 px tall) scrolls the hero as a normal section.
+   repo-css: designer-cant — media queries. */
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-track { height: auto; }
+  .about-hero-stage { position: relative; }
+}
+@media screen and (orientation: landscape) and (max-height: 450px) {
+  .about-hero-track { height: auto; }
+  .about-hero-stage { position: relative; height: auto; min-height: 100svh; font-size: 1em; }
+}
+
 /* ── from prototype/src/css/motion.css ── */
 
 /* repo-css: designer-cant */

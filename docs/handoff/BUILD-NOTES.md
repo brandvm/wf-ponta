@@ -27,6 +27,9 @@ who approved them.
 
 - 2026-12-01 · Button colour variants are a Button variable collection with modes, instead of custom properties on each class (no visual change) · approved by the person in the build session
 - 2026-12-01 · Links to About and Contact go to placeholder pages until those pages are built · approved by the person
+- 2026-12-11 · About and Contact built in Webflow, replacing the placeholders (staging) · task from the build session
+- 2026-12-11 · Contact form: Webflow's own success state, without the prototype's "Send another" button (Webflow has no form reset) · open, for the person to confirm
+- 2026-12-11 · Partners on About is its own Collection List, not a shared component (Webflow can't make a section with a bound list a component); S | Contact is a shared component · no visual change
 - <Date> · <change> · <approved by>
 
 ## Redirect map
