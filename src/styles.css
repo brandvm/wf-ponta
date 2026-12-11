@@ -967,9 +967,10 @@ html.is-motion-light .g-nav.is-open .nav-menu { transition-delay: 0s; }
 @media screen and (orientation: portrait) and (max-width: 767px) {
   .about-hero-arch { --arch-ratio: 0.95; }
 }
-/* Before the arch module runs, the first paint shows the closed arch.
+/* Before the arch module runs, the first paint shows the arch at its full
+   size (no grow-in since 2026-12-11), not the box's square corners.
    repo-css: js-state */
-html.is-loading .about-hero-arch { clip-path: ellipse(10% 20% at 50% 100%); }
+html.is-loading .about-hero-arch { clip-path: ellipse(50% 100% at 50% 100%); }
 /* Reduced motion: nothing opens, so nothing is pinned. A phone on its side
    (under 450 px tall) scrolls the hero as a normal section.
    repo-css: designer-cant — media queries. */

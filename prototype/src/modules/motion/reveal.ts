@@ -4,8 +4,15 @@
 // With reduced motion nothing is hidden and nothing moves.
 import { gsap, ease, $$, within as all, reducedMotion, onEnter, wait, heroStill, lightMotion } from './core';
 
+// Heroes don't animate on load (the person's call, 2026-12-11: the page
+// transition is the entrance), except Home's, whose intro is a preloader: a
+// hero is the page's #top section; Home's holds [data-hero-content].
+const inPlainHero = (el: HTMLElement) => {
+  const hero = el.closest('#top');
+  return !!hero && !hero.querySelector('[data-hero-content]');
+};
 const within = (sel: string, root: ParentNode = document) =>
-  all(sel, root).filter((el) => !(el.closest('[data-hero-content]') && heroStill()));
+  all(sel, root).filter((el) => !(el.closest('[data-hero-content]') && heroStill()) && !inPlainHero(el));
 
 // Headline line reveal. [data-reveal="lines"] on a heading whose lines are
 // written in the markup, each a .line-mask holding a [data-line] span (so

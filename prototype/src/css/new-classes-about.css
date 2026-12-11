@@ -43,9 +43,9 @@
    75% at the foot. */
 .about-hero-arch-grade { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(180deg, #182e5000 0%, #182e501a 51%, #182e50bf 93%); }
 /* repo-css: js-state — before the arch module runs (html.is-loading), the
-   arch is held at the fifth of its size it grows in from (the module's
+   arch shows at its full size (no grow-in since 2026-12-11; the module's
    ∩ → ∪ clip then takes over). */
-html.is-loading .about-hero-arch { clip-path: ellipse(10% 20% at 50% 100%); }
+html.is-loading .about-hero-arch { clip-path: ellipse(50% 100% at 50% 100%); }
 .about-hero-ring { position: absolute; left: 50%; bottom: 0; width: 100%; transform: translateX(-50%); pointer-events: none; }
 /* Portrait tablets and phones: a taller arch fills the hero; room left
    over is shared above and below the text. */
@@ -98,8 +98,9 @@ html.is-loading .about-hero-arch { clip-path: ellipse(10% 20% at 50% 100%); }
   .about-story-text { grid-column: 1 / -1; grid-row: 5; margin-top: 0; }
 }
 
-/* ── 04 Track record (367:2763): the aerial (760 at 1440) fading to navy
-   under cream fog; the two figures, the validation rows, two calls ──── */
+/* ── 04 Who we are / What we do (230:130; was Track record): the aerial
+   (760 at 1440) fading to navy under cream fog; the two words, the four
+   service rows, two calls ──── */
 .about-record { padding-top: 19.75em; }
 .about-record-media { position: absolute; left: 0; right: 0; top: 0; z-index: 0; height: 47.5em; overflow: hidden; }
 /* Fog: the design's four soft cream ellipses over the sky, placed on the
@@ -113,13 +114,16 @@ html.is-loading .about-hero-arch { clip-path: ellipse(10% 20% at 50% 100%); }
 .about-record-grid { gap: 0; }
 /* Labels are 12 px (Label text): their spacing ÷ 0.75. */
 .about-record-label { margin-bottom: calc(var(--_spacing---26) / 0.75); }
-/* Wide first figure ($4 billion, 660 at 1440), the line 100 after it, the
-   second figure 100 after the line. */
-.stat-row.about-record-stats { grid-template-columns: minmax(0, 66fr) 1px minmax(0, 34fr); }
+/* Independent (580 at 1440), the line at x 800, Fiduciary 100 after it. */
+.stat-row.about-record-stats { grid-template-columns: minmax(0, 58fr) 1px minmax(0, 42fr); }
 .about-record-stats .stat-divider { margin-top: var(--_spacing---20); margin-bottom: calc(-1 * var(--_spacing---56)); opacity: 0.8; }
-.about-record-label.is-press { margin-top: calc((var(--_spacing---100) + var(--_spacing---100)) / 0.75); margin-bottom: calc((var(--_spacing---40) + var(--_spacing---6)) / 0.75); }
+/* What we do: 235 under the stat lines at 1440 (Figma 230:130). */
+.about-record-label.is-press { margin-top: calc((var(--_spacing---100) + var(--_spacing---100) + var(--_spacing---32)) / 0.75); margin-bottom: calc((var(--_spacing---40) + var(--_spacing---6)) / 0.75); }
 .about-record-press { width: 100%; }
-.about-record-press .press-row { grid-template-columns: minmax(0, 1fr) 32.5em; padding: var(--_spacing---30) 0 var(--_spacing---32); border-color: var(--_colors---cream-tint--cream-30); }
+/* Service titles stay on one line in the style guide's display face
+   ("Tax Preparation & Strategy" is 738 wide at 1440): the text column is
+   440, not Figma's 520. */
+.about-record-press .press-row { grid-template-columns: minmax(0, 1fr) 27.5em; padding: var(--_spacing---30) 0 var(--_spacing---32); border-color: var(--_colors---cream-tint--cream-30); }
 .about-record-cta { justify-content: center; align-self: stretch; margin-top: calc(var(--_spacing---56) + var(--_spacing---4)); gap: var(--_spacing---10); }
 @media screen and (max-width: 991px) {
   .about-record { padding-top: 14em; }

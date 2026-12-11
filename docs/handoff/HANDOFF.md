@@ -199,6 +199,7 @@ Prototype-only (not ported): grid-overlay, style-guide-nav, sg-tabs, sg-tools, s
 - 2026-12-01 · Links to About and Contact go to **simple placeholder pages** at `/about` and `/contact` in Webflow (title and a short line, excluded from search) until the real pages are final in Figma and built.
 - 2026-12-01 · **three.js is bundled in the repo and loaded on Home only**: a separate chunk the loader adds when `[data-hero-bridge]` is on the page.
 - 2026-12-01 · A page opened at a `#section` skips the home intro. The nav's "On this page" links point to Home when the section isn't on the current page.
+- 2026-12-11 · **Heroes don't animate on load, except Home's intro** (the person's call: the page transition is the entrance). In code, not markup: `reveal.ts` skips every `[data-reveal]` inside a page's `#top` that has no `[data-hero-content]` (Home and /reduced-animation keep theirs); About's arch no longer grows in (it opens on scroll as before). The `data-reveal` attributes stay in the hero markup and do nothing there. **Contact hero is full screen height**: the section on desktop, the photo half on tablet and phone (form below), in Webflow and the prototype.
 
 ## Open decisions
 

@@ -124,8 +124,8 @@ export function initArc(root: ParentNode = document) {
 //    (they swap halfway, off screen).
 // The photo drifts slowly under the shape and zooms in a little; the hero
 // text lifts and fades as the dome passes it; the ring fades. After the
-// pin the photo trails the page at a third of its speed. On load the arch
-// grows in from a fifth of its size (held in CSS under html.is-loading).
+// pin the photo trails the page at a third of its speed. No grow-in on load
+// (2026-12-11: heroes other than Home's don't animate on load).
 // Reduced motion: no arch and no pin: the photo full-bleed under the text.
 const smooth = (t: number) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
 const inOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -141,9 +141,8 @@ export function initArchExpand() {
     const frame = section.querySelector<HTMLElement>('[data-arch-frame]');
     const ratio = (Number(box.dataset.archHeight) || 545) / (Number(box.dataset.archWidth) || 1200);
     const crop = Number(box.dataset.archCrop) || 0;
-    const delay = Number(box.dataset.revealDelay) || 0;
     const reduced = reducedMotion();
-    const state = { s: reduced ? 1 : 0.2, z: reduced ? 1 : 1.12, p: 0, after: 0 };
+    const state = { s: 1, z: 1, p: 0, after: 0 };
     // The pin is off (a phone on its side, reduced motion): the arch stays.
     const pinned = () => !!track && track.offsetHeight - window.innerHeight > 10;
     const draw = () => {
@@ -185,7 +184,7 @@ export function initArchExpand() {
       const hw = (archW / 2) * state.s;
       const ah = archH * state.s;
       const q = pinned() ? Math.min(1, state.p) : 0;
-      const crown0 = H - ah; // the Figma arch's crown (with the grow-in)
+      const crown0 = H - ah; // the Figma arch's crown
       const top1 = -stageH * 0.06; // the centre's last place, just above the top
       const yC = crown0 + (top1 - crown0) * q;
       // The ends' height from the centre: the arch's full height below it at
@@ -235,8 +234,6 @@ export function initArchExpand() {
     window.addEventListener('resize', draw);
     if (reduced) return;
     gsap.registerPlugin(ScrollTrigger);
-    const grow = gsap.to(state, { s: 1, duration: 2, ease, delay, onUpdate: draw, onComplete: draw });
-    const zoom = gsap.to(state, { z: 1, duration: 2.4, ease, delay, onUpdate: draw });
     // The progress: scrubbed over 85% of the track's travel (a short hold
     // after), smoothed a little so a wheel's steps don't show.
     const pin = track ?? section;
@@ -250,9 +247,6 @@ export function initArchExpand() {
         end: () => `+=${Math.max(1, (pin.offsetHeight - window.innerHeight) * 0.85)}`,
         scrub: 0.4,
         invalidateOnRefresh: true,
-        // Opened already scrolled (reload, back, an anchor): no grow-in on
-        // an arch that is already opening.
-        onRefresh: (self) => { if (self.progress > 0.02 && state.s < 1) { grow.progress(1); zoom.progress(1); } },
       },
     });
     // After the pin the photo trails the page at a third of its speed.
